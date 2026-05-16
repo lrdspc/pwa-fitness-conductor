@@ -6,6 +6,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 export type ActionResponse = {
   success: boolean
   message: string
+  userId?: string
 }
 
 export async function inviteStudent(
@@ -78,7 +79,7 @@ export async function inviteStudent(
       }
     }
 
-    return { success: true, message: `${fullName} convidado com sucesso!` }
+    return { success: true, message: `${fullName} convidado com sucesso!`, userId: inviteData?.user?.id }
   } catch (err) {
     console.error('Action Exception:', err)
     return { success: false, message: 'Ocorreu um erro inesperado.' }

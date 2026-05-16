@@ -1,3 +1,4 @@
+import { BrutalistButton } from "@/components/ui/BrutalistButton";
 'use client';
 import { useState } from 'react';
 import { syncWorkoutLogs } from '@/lib/sync-manager';
@@ -50,7 +51,7 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
         <p>You have logged {logs.length} sets. Great job!</p>
         <button onClick={() => window.location.href = '/dashboard/student'} className="brutalist-button secondary" style={{ marginTop: '1rem' }}>
           Back to Dashboard
-        </button>
+        </BrutalistButton>
       </div>
     );
   }
@@ -80,17 +81,17 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
         }} className="exercise-row">
           <input type="number" name="weight" placeholder="Weight (kg)" required step="0.5" defaultValue={currentExercise.weight_kg} />
           <input type="number" name="reps" placeholder="Reps Done" required min="1" />
-          <button type="submit" className="brutalist-button primary" style={{ gridColumn: 'span 2' }}>Log Set</button>
+          <button type="submit" className="brutalist-button primary" style={{ gridColumn: 'span 2' }}>Log Set</BrutalistButton>
         </form>
       </div>
 
       <div style={{ display: 'flex', gap: '1rem' }}>
-        <button onClick={prevExercise} disabled={currentExerciseIndex === 0} className="brutalist-button secondary" style={{ flex: 1 }}>
+        <BrutalistButton onClick={prevExercise} disabled={currentExerciseIndex === 0} variant="secondary" style={{ flex: 1 }}>
           Previous
-        </button>
-        <button onClick={nextExercise} className="brutalist-button primary" style={{ flex: 1 }}>
+        </BrutalistButton>
+        <BrutalistButton onClick={nextExercise} variant="primary" style={{ flex: 1 }}>
           {currentExerciseIndex === exercises.length - 1 ? 'Finish Workout' : 'Next Exercise'}
-        </button>
+        </BrutalistButton>
       </div>
     </div>
   );
