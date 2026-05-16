@@ -9,10 +9,10 @@
 ## Backend & Infraestrutura
 - **Backend-as-a-Service:** Supabase.
   - **Bibliotecas:** `@supabase/supabase-js`, `@supabase/ssr`.
-  - **Inicialização:** Padrão `async createServerClient()` para Server Components/Actions.
-  - **Banco de Dados:** PostgreSQL com Row Level Security (RLS) mandatório.
-  - **Autenticação:** Supabase Auth (Links Mágicos via convite admin).
-- **Hospedagem & CI/CD:** Vercel.
+  - **Inicialização:** Padrão `async createServerClient()` mandatório para Server Components/Actions para garantir segurança e contexto de cookies.
+  - **Banco de Dados:** PostgreSQL com Row Level Security (RLS) mandatório para isolamento de dados.
+  - **Autenticação:** Supabase Auth (Links Mágicos via convite admin, proibindo auto-registro).
+- **Hospedagem & CI/CD:** Vercel (Integração Nativa com GitHub e Supabase).
 
 ## Ferramentas & Bibliotecas
 - **Busca de Dados:** TanStack Query v5 (React Query) para cache e Sincronização Offline.
