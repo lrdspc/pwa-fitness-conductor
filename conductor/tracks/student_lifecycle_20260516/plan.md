@@ -3,7 +3,7 @@
 ## Phase 1: Anamnesis & Assessment Data Model
 - [x] Task: Create `assessments` table in Supabase (student_id, trainer_id, objective, experience_level, limitations, weight, height).
 - [x] Task: Set up RLS policies for `assessments` (Trainers can read/write their students' assessments, students can read their own).
-- [ ] Task: Create TypeScript types and server actions for assessments.
+- [~] Task: Create TypeScript types and server actions for assessments.
 
 ## Phase 2: Trainer - New Student Onboarding Flow
 - [ ] Task: Create a multi-step form for creating a student in the Trainer Dashboard.
