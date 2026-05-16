@@ -1,0 +1,66 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 8px solid var(--foreground);
+  background: var(--background);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.navLinks li {
+  cursor: pointer;
+  border-bottom: 4px solid transparent;
+}
+
+.navLinks li:hover {
+  border-bottom: 4px solid var(--accent);
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+  background: #f0f0f0; /* Light gray for contrast with brutalist elements */
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .navLinks {
+    gap: 1rem;
+    font-size: 0.8rem;
+  }
+}

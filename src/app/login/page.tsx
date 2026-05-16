@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { createClient } from '@/lib/supabase'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { createClient, getUserProfile } from '@/lib/supabase'
 import styles from './login.module.css'
 
 /**
@@ -14,16 +15,30 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
 
+  const router = useRouter();
   const supabase = createClient();
+
+  const handleRedirect = async () => {
+    const profile = await getUserProfile();
+    if (!profile) {
+      router.push('/onboarding');
+    } else {
+      router.push(`/dashboard/${profile.role}`);
+    }
+  };
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setMessage('');
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setMessage(error.message);
-    else setMessage('Signed in!');
-    setLoading(false);
+    if (error) {
+      setMessage(error.message);
+      setLoading(false);
+    } else {
+      setMessage('Signed in! Redirecting...');
+      await handleRedirect();
+    }
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
