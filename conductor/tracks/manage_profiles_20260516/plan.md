@@ -13,11 +13,15 @@
 - [x] Task: Create placeholder pages for Trainer and Student dashboards. (fbd2e92)
 
 ## Phase 3: Auth Flow Refactoring (New Requirements)
-- [ ] Task: Refactor Home page (`/`) to act as Student Login (Magic Link only, no self-signup) with a footer link to the trainer portal.
-- [ ] Task: Refactor `/login` to act exclusively as the Trainer Portal.
-- [ ] Task: Restrict `/onboarding` so only Trainers use it (to set their name).
+- [x] Task: Refactor Home page (`/`) to act as Student Login (Magic Link only, no self-signup) with a footer link to the trainer portal. (45d1634)
+- [x] Task: Refactor `/login` to act exclusively as the Trainer Portal. (45d1634)
+- [x] Task: Restrict `/onboarding` so only Trainers use it (to set their name). (45d1634)
 
-## Phase 4: Verification & Polish
+## Phase 4: Student Invite Feature (Server Action)
+- [x] Task: Create a Server Action using the Supabase Service Role Key to invite users by email. (8e6a977)
+- [x] Task: Update the Trainer Dashboard to include a basic form to invite a student using the Server Action. (8e6a977)
+
+## Phase 5: Verification & Polish
 - [x] Task: Add unit tests for onboarding and dashboard redirection. (3c30db8)
 - [x] Task: Verify PWA installability and offline base on new pages. (07119b1)
 - [ ] Task: Conductor - User Manual Verification 'Gestão de Perfis e Dashboard Inicial'
