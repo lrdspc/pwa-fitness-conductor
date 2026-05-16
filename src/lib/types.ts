@@ -9,11 +9,20 @@ export type WorkoutLog = {
 export type ExerciseEntry = {
   exercise_id: string;
   sets: number;
-  reps: number;
+  reps: number | string;
   weight_kg: number;
   exercises: {
     name: string;
+    video_url?: string;
+    thumbnail_url?: string;
   };
+};
+
+export type ExerciseMetadata = {
+  id: string;
+  name: string;
+  video_url?: string;
+  thumbnail_url?: string;
 };
 
 export type Profile = {
