@@ -1,7 +1,7 @@
 # Track: Robustez Offline-First e Sincronização
 
 ## Phase 1: Infrastructure
-- [~] Task: Integrate TanStack Query for data fetching and caching.
+- [x] Task: Integrate TanStack Query for data fetching and caching. (89bffe8)
 - [ ] Task: Configure PWA service worker strategies for aggressive caching.
 
 ## Phase 2: Offline Synchronization
