@@ -19,3 +19,6 @@
     - [x] Implement Auth state listeners.
     - [x] Add protected routes middleware.
 - [x] Task: Conductor - User Manual Verification 'Supabase Integration & Authentication Flow' (Protocol in workflow.md) [d1e445d]
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions [0879677]
