@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
-import Home from './page'
+import { Home } from './page'
 
 // Mock CSS modules
 vi.mock('./page.module.css', () => ({

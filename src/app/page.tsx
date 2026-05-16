@@ -1,6 +1,10 @@
 import styles from "./page.module.css";
 
-export default function Home() {
+/**
+ * The landing page of the application.
+ * @return {JSX.Element} The rendered home page.
+ */
+export function Home() {
   return (
     <main className={styles.main}>
       <h1 className={styles.title}>PWA Personal Trainer</h1>
@@ -18,3 +22,5 @@ export default function Home() {
     </main>
   );
 }
+
+export default Home;

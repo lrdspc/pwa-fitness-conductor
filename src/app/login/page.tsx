@@ -4,33 +4,37 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
 import styles from './login.module.css'
 
-export default function LoginPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [message, setMessage] = useState('')
+/**
+ * The login page component.
+ * @return {JSX.Element} The rendered login page.
+ */
+export function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
 
-  const supabase = createClient()
+  const supabase = createClient();
 
   const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setMessage('')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setMessage(error.message)
-    else setMessage('Signed in!')
-    setLoading(false)
-  }
+    e.preventDefault();
+    setLoading(true);
+    setMessage('');
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setMessage(error.message);
+    else setMessage('Signed in!');
+    setLoading(false);
+  };
 
   const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setMessage('')
-    const { error } = await supabase.auth.signUp({ email, password })
-    if (error) setMessage(error.message)
-    else setMessage('Check your email for confirmation!')
-    setLoading(false)
-  }
+    e.preventDefault();
+    setLoading(true);
+    setMessage('');
+    const { error } = await supabase.auth.signUp({ email, password });
+    if (error) setMessage(error.message);
+    else setMessage('Check your email for confirmation!');
+    setLoading(false);
+  };
 
   return (
     <main className={styles.main}>
@@ -61,5 +65,7 @@ export default function LoginPage() {
         {message && <p className={styles.message}>{message}</p>}
       </form>
     </main>
-  )
+  );
 }
+
+export default LoginPage;

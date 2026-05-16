@@ -11,7 +11,12 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-export default function RootLayout({
+/**
+ * The root layout component for the application.
+ * @param {Readonly<{children: React.ReactNode}>} props The component props.
+ * @return {JSX.Element} The rendered layout.
+ */
+export function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -22,3 +27,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+export default RootLayout;
