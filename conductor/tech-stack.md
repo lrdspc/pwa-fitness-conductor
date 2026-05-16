@@ -2,19 +2,25 @@
 
 ## Frontend
 - **Framework:** Next.js (App Router).
-- **Linguagem:** TypeScript.
-- **Estilização:** Vanilla CSS (CSS Modules). Ideal para criar a estética Brutalista personalizada sem a sobrecarga de frameworks utilitários.
-- **Integração PWA:** `next-pwa` (Service Workers, Manifesto, suporte Offline).
+- **Linguagem:** TypeScript (Strict Mode).
+- **Estilização:** Vanilla CSS (CSS Modules). Foco em variáveis CSS para temas Brutalistas.
+- **Integração PWA:** `@ducanh2912/next-pwa` (Service Workers, Manifesto, cache NetworkFirst).
 
 ## Backend & Infraestrutura
 - **Backend-as-a-Service:** Supabase.
   - **Bibliotecas:** `@supabase/supabase-js`, `@supabase/ssr`.
-  - **Banco de Dados:** PostgreSQL.
-  - **Autenticação:** Supabase Auth (Links Mágicos, OAuth).
-  - **Storage:** Supabase Storage (para fotos/vídeos de progresso dos alunos).
-- **Hospedagem & CI/CD:** Vercel (integrado com GitHub).
+  - **Inicialização:** Padrão `async createServerClient()` para Server Components/Actions.
+  - **Banco de Dados:** PostgreSQL com Row Level Security (RLS) mandatório.
+  - **Autenticação:** Supabase Auth (Links Mágicos via convite admin).
+- **Hospedagem & CI/CD:** Vercel.
 
 ## Ferramentas & Bibliotecas
-- **Busca de Dados:** TanStack Query (React Query) para cache robusto e sincronização offline.
-- **Ícones:** Lucide React ou Phosphor Icons (para um visual bruto/funcional).
-- **Controle de Versão:** GitHub.
+- **Busca de Dados:** TanStack Query v5 (React Query) para cache e Sincronização Offline.
+- **Gráficos (Planejado):** TanStack Charts ou Recharts para evolução do aluno.
+- **Notificações (Planejado):** Web Push API.
+- **Ícones:** Lucide React ou Phosphor Icons.
+- **Qualidade de Código:** 
+  - **Linting:** ESLint (Google Style Guide).
+  - **Tipagem:** Sistema de Tipos Compartilhados (`src/lib/types.ts`).
+  - **Testes:** Vitest + React Testing Library.
+

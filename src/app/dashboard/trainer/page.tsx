@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase-server';
 import WorkoutBuilder from './WorkoutBuilder';
 
 export default async function TrainerDashboard() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   // Fetch trainer's students

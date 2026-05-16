@@ -1,32 +1,46 @@
-'use server'
+'use server';
 
-import { createClient } from '@supabase/supabase-js'
-import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { createClient } from '@supabase/supabase-js';
+import { createServerClient } from '@/lib/supabase-server';
 
 export type ActionResponse = {
-  success: boolean
-  message: string
-  userId?: string
-}
+  success: boolean;
+  message: string;
+  userId?: string;
+};
 
+/**
+ * Invites a student via email and sets their initial role to 'student'.
+ * Supports both direct object input and Server Action (FormData) input.
+ */
 export async function inviteStudent(
-  prevState: ActionResponse | null,
-  formData: FormData
+  arg1: { name: string, email: string } | ActionResponse | null,
+  arg2?: FormData
 ): Promise<ActionResponse> {
-  const email = formData.get('email') as string
-  const fullName = formData.get('full_name') as string
+  let fullName: string | null = null;
+  let email: string | null = null;
+
+  if (arg2 instanceof FormData) {
+    // Server Action signature: (prevState, formData)
+    email = arg2.get('email') as string;
+    fullName = arg2.get('full_name') as string;
+  } else if (arg1 && typeof arg1 === 'object' && 'email' in arg1) {
+    // Direct call signature: ({ name, email })
+    fullName = (arg1 as { name: string }).name;
+    email = (arg1 as { email: string }).email;
+  }
 
   if (!email || !fullName) {
-    return { success: false, message: 'E-mail e Nome são obrigatórios.' }
+    return { success: false, message: 'E-mail e Nome são obrigatórios.' };
   }
 
   try {
     // 1. Verify caller is authenticated
-    const supabase = await createServerSupabaseClient()
-    const { data: { user }, error: userError } = await supabase.auth.getUser()
+    const supabase = await createServerClient();
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
     
     if (userError || !user) {
-      return { success: false, message: 'Não autorizado. Por favor, faça login.' }
+      return { success: false, message: 'Não autorizado. Por favor, faça login.' };
     }
 
     // Verify caller is a trainer
@@ -34,18 +48,18 @@ export async function inviteStudent(
       .from('profiles')
       .select('role')
       .eq('id', user.id)
-      .single()
+      .single();
 
     if (profile?.role !== 'trainer') {
-      return { success: false, message: 'Proibido. Apenas treinadores podem convidar alunos.' }
+      return { success: false, message: 'Proibido. Apenas treinadores podem convidar alunos.' };
     }
 
     // 2. Initialize Supabase Admin client
-    const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-    const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+    const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    if (!adminKey) {
-      return { success: false, message: 'Erro de configuração do servidor: Chave de admin ausente.' }
+    if (!adminUrl || !adminKey) {
+      return { success: false, message: 'Erro de configuração do servidor: Variáveis de ambiente ausentes.' };
     }
 
     const supabaseAdmin = createClient(adminUrl, adminKey, {
@@ -53,17 +67,16 @@ export async function inviteStudent(
         autoRefreshToken: false,
         persistSession: false
       }
-    })
+    });
 
     // 3. Invite the user
-    // We pass the full_name in user_metadata so the trigger handle_new_user picks it up
     const { data: inviteData, error: inviteError } = await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
       data: { full_name: fullName }
-    })
+    });
 
     if (inviteError) {
-      console.error('Invite Error:', inviteError)
-      return { success: false, message: inviteError.message }
+      console.error('Invite Error:', inviteError);
+      return { success: false, message: inviteError.message };
     }
 
     // 4. Update the created profile to set the role to 'student'
@@ -71,17 +84,17 @@ export async function inviteStudent(
       const { error: updateError } = await supabaseAdmin
         .from('profiles')
         .update({ role: 'student' })
-        .eq('id', inviteData.user.id)
+        .eq('id', inviteData.user.id);
 
       if (updateError) {
-        console.error('Profile Update Error:', updateError)
-        return { success: false, message: 'Usuário convidado, mas falha ao definir a função.' }
+        console.error('Profile Update Error:', updateError);
+        return { success: false, message: 'Usuário convidado, mas falha ao definir a função.' };
       }
     }
 
-    return { success: true, message: `${fullName} convidado com sucesso!`, userId: inviteData?.user?.id }
+    return { success: true, message: `${fullName} convidado com sucesso!`, userId: inviteData?.user?.id };
   } catch (err) {
-    console.error('Action Exception:', err)
-    return { success: false, message: 'Ocorreu um erro inesperado.' }
+    console.error('Action Exception:', err);
+    return { success: false, message: 'Ocorreu um erro inesperado.' };
   }
 }

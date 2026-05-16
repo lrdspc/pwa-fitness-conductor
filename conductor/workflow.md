@@ -168,17 +168,18 @@ Before marking any task complete, verify:
 
 ### Before Committing
 ```bash
-# Example: Commands to run all pre-commit checks (e.g., format, lint, type check, run tests)
-# e.g., for a Node.js project: npm run check
-# e.g., for a Go project: make check (if a Makefile exists)
+# Formatação, Linting, TypeCheck e Testes
+npm run lint
+npx tsc --noEmit
+npm test
 ```
 
 ## Testing Requirements
 
 ### Unit Testing
-- Every module must have corresponding tests.
-- Use appropriate test setup/teardown mechanisms (e.g., fixtures, beforeEach/afterEach).
-- Mock external dependencies.
+- Every module must have corresponding tests using **Vitest**.
+- Use appropriate test setup/teardown mechanisms.
+- Mock external dependencies (especially Supabase).
 - Test both success and failure cases.
 
 ### Integration Testing

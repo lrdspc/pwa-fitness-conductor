@@ -1,0 +1,12 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript"
+  ],
+  "rules": {
+    "semi": ["error", "always"],
+    "@typescript-eslint/no-explicit-any": "error",
+    "quotes": ["error", "single"],
+    "indent": ["error", 2]
+  }
+}

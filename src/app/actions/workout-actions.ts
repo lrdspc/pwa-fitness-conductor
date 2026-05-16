@@ -1,4 +1,5 @@
-import 'server-only';
+'use server';
+
 import { createClient } from '@/lib/supabase-server';
 
 export async function createWorkout(data: {
@@ -7,7 +8,7 @@ export async function createWorkout(data: {
   title: string;
   description: string;
 }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: workout, error } = await supabase
     .from('workouts')
     .insert(data)
@@ -26,7 +27,7 @@ export async function addExerciseToWorkout(data: {
   weight_kg: number;
   order_index: number;
 }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: exercise, error } = await supabase
     .from('workout_exercises')
     .insert(data)

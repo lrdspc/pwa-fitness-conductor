@@ -3,7 +3,7 @@ import WorkoutPlayer from './WorkoutPlayer';
 import { notFound } from 'next/navigation';
 
 export default async function WorkoutExecutionPage({ params }: { params: { workout_id: string } }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   
   // Fetch workout and its exercises
   const { data: workout, error } = await supabase
