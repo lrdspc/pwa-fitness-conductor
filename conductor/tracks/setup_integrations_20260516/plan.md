@@ -6,10 +6,10 @@
 - [x] Task: Verify GitHub repository status and remote connection. (234e424)
 
 ## Phase 2: Deployment Configuration
-- [~] Task: Initialize Vercel project (if not exists) and link to GitHub.
-- [ ] Task: Configure Vercel environment variables via CLI or UI instructions.
-- [ ] Task: Trigger and verify first production/preview deploy.
+- [x] Task: Initialize Vercel project (if not exists) and link to GitHub. (fa08765)
+- [x] Task: Configure Vercel environment variables via CLI or UI instructions. (fa08765)
+- [x] Task: Trigger and verify first production/preview deploy. (fa08765)
 
 ## Phase 3: Validation
-- [ ] Task: Test connectivity to Supabase from the deployed environment.
+- [~] Task: Test connectivity to Supabase from the deployed environment.
 - [ ] Task: Conductor - User Manual Verification 'Configurar integração entre GitHub, Supabase e Vercel'
