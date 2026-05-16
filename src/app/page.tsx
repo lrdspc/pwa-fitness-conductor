@@ -1,42 +1,42 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { createClient } from '@/lib/supabase'
-import styles from './page.module.css'
+import { useState } from 'react';
+import Link from 'next/link';
+import { createClient } from '@/lib/supabase';
+import styles from './page.module.css';
 
 /**
  * The student login page (Home page).
  * @return The rendered student login page.
  */
 export default function Home() {
-  const [email, setEmail] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
-  const supabase = createClient()
+  const supabase = createClient();
 
   const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setMessage('')
-    setError('')
+    e.preventDefault();
+    setLoading(true);
+    setMessage('');
+    setError('');
 
     const { error: signInError } = await supabase.auth.signInWithOtp({
       email,
       options: {
         shouldCreateUser: false, // Students cannot self-register
       },
-    })
+    });
 
     if (signInError) {
-      setError(signInError.message)
+      setError(signInError.message);
     } else {
-      setMessage('Se houver uma conta, um link mágico foi enviado para o seu e-mail.')
+      setMessage('Se houver uma conta, um link mágico foi enviado para o seu e-mail.');
     }
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   return (
     <main className={styles.main}>
@@ -68,5 +68,5 @@ export default function Home() {
         </Link>
       </footer>
     </main>
-  )
+  );
 }
