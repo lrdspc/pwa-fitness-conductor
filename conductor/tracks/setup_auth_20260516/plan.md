@@ -11,9 +11,9 @@
 - [x] Task: Conductor - User Manual Verification 'Project Scaffolding & PWA Configuration' (Protocol in workflow.md) [278413b]
 
 ## Phase 2: Supabase Integration & Authentication Flow
-- [~] Task: Install and initialize Supabase client.
-    - [ ] Install `@supabase/supabase-js` and `@supabase/ssr`.
-    - [ ] Configure environment variables.
+- [x] Task: Install and initialize Supabase client. [e6cf935]
+    - [x] Install `@supabase/supabase-js` and `@supabase/ssr`.
+    - [x] Configure environment variables.
 - [ ] Task: Implement user sign-up/sign-in pages and logic.
     - [ ] Create Brutalist-style login/register forms.
     - [ ] Implement Auth state listeners.
