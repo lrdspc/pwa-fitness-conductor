@@ -14,8 +14,8 @@
 - [x] Task: Install and initialize Supabase client. [e6cf935]
     - [x] Install `@supabase/supabase-js` and `@supabase/ssr`.
     - [x] Configure environment variables.
-- [~] Task: Implement user sign-up/sign-in pages and logic.
-    - [ ] Create Brutalist-style login/register forms.
-    - [ ] Implement Auth state listeners.
-    - [ ] Add protected routes middleware.
+- [x] Task: Implement user sign-up/sign-in pages and logic. [5e46b5b]
+    - [x] Create Brutalist-style login/register forms.
+    - [x] Implement Auth state listeners.
+    - [x] Add protected routes middleware.
 - [ ] Task: Conductor - User Manual Verification 'Supabase Integration & Authentication Flow' (Protocol in workflow.md)
