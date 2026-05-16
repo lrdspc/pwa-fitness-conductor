@@ -1,12 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { createWorkout, addExerciseToWorkout } from '@/app/actions/workout-actions';
-import { Profile } from '@/lib/types';
-
-export type ExerciseMetadata = {
-  id: string;
-  name: string;
-};
+import { Profile, ExerciseMetadata } from '@/lib/types';
 
 export type WorkoutExerciseInput = {
   exercise_id: string;
