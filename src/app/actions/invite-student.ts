@@ -1,7 +1,12 @@
 'use server';
-
+import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
 import { createServerClient } from '@/lib/supabase-server';
+
+const InviteSchema = z.object({
+  fullName: z.string().min(3, 'O nome deve ter pelo menos 3 caracteres'),
+  email: z.string().email('E-mail inválido'),
+});
 
 export type ActionResponse = {
   success: boolean;
@@ -11,28 +16,32 @@ export type ActionResponse = {
 
 /**
  * Invites a student via email and sets their initial role to 'student'.
- * Supports both direct object input and Server Action (FormData) input.
  */
 export async function inviteStudent(
   arg1: { name: string, email: string } | ActionResponse | null,
   arg2?: FormData
 ): Promise<ActionResponse> {
-  let fullName: string | null = null;
-  let email: string | null = null;
+  let rawFullName: string | null = null;
+  let rawEmail: string | null = null;
 
   if (arg2 instanceof FormData) {
-    // Server Action signature: (prevState, formData)
-    email = arg2.get('email') as string;
-    fullName = arg2.get('full_name') as string;
+    rawEmail = arg2.get('email') as string;
+    rawFullName = arg2.get('full_name') as string;
   } else if (arg1 && typeof arg1 === 'object' && 'email' in arg1) {
-    // Direct call signature: ({ name, email })
-    fullName = (arg1 as { name: string }).name;
-    email = (arg1 as { email: string }).email;
+    rawFullName = (arg1 as { name: string }).name;
+    rawEmail = (arg1 as { email: string }).email;
   }
 
-  if (!email || !fullName) {
-    return { success: false, message: 'E-mail e Nome são obrigatórios.' };
+  // Validate with Zod
+  const validation = InviteSchema.safeParse({ fullName: rawFullName, email: rawEmail });
+  if (!validation.success) {
+    return { 
+      success: false, 
+      message: validation.error.issues.map(e => e.message).join(', ') 
+    };
   }
+
+  const { fullName, email } = validation.data;
 
   try {
     // 1. Verify caller is authenticated

@@ -3,8 +3,9 @@
 import { useActionState } from 'react'
 import { inviteStudent } from '@/app/actions/invite-student'
 
-export default function InviteStudentForm() {
-  const [state, formAction, isPending] = useActionState(inviteStudent, null)
+export default function InviteStudentForm({ initialTestState }: { initialTestState?: ActionResponse }) {
+  const [state, formAction, isPending] = useActionState(inviteStudent, initialTestState || null);
+
 
   return (
     <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>

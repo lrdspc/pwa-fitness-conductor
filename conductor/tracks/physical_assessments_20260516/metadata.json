@@ -1,0 +1,8 @@
+{
+  "id": "physical_assessments_20260516",
+  "title": "Módulo de Avaliações Físicas Periódicas",
+  "status": "in-progress",
+  "owner": "Gemini CLI",
+  "priority": "high",
+  "tags": ["feature", "database", "ui", "pwa"]
+}

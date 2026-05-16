@@ -11,6 +11,7 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const [loading, setLoading] = useState(true)
+  const [userRole, setUserRole] = useState<'trainer' | 'student' | null>(null)
   const router = useRouter()
   const supabase = createClient()
 
@@ -28,6 +29,7 @@ export default function DashboardLayout({
         return
       }
       
+      setUserRole(profile.role)
       setLoading(false)
     }
 
@@ -52,9 +54,18 @@ export default function DashboardLayout({
       <nav className={styles.nav}>
         <div className={styles.logo}>PWA TREINADOR</div>
         <ul className={styles.navLinks}>
-          <li>INÍCIO</li>
-          <li>TREINOS</li>
-          <li>PERFIL</li>
+          <li><a href="/dashboard">INÍCIO</a></li>
+          {userRole === 'student' && (
+            <>
+              <li><a href="/dashboard/student">MEUS TREINOS</a></li>
+              <li><a href="/dashboard/student/assessments">EVOLUÇÃO</a></li>
+            </>
+          )}
+          {userRole === 'trainer' && (
+            <>
+              <li><a href="/dashboard/trainer">ALUNOS</a></li>
+            </>
+          )}
           <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>SAIR</button></li>
         </ul>
       </nav>
@@ -64,3 +75,4 @@ export default function DashboardLayout({
     </div>
   )
 }
+

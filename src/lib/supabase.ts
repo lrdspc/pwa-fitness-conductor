@@ -1,11 +1,6 @@
 import { createBrowserClient } from '@supabase/ssr';
 import { Profile } from './types';
 
-/**
- * Creates a Supabase browser client.
- * @return The initialized Supabase client.
- * @throws {Error} If environment variables are missing.
- */
 export function createClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -17,24 +12,27 @@ export function createClient() {
   return createBrowserClient(url, key);
 }
 
-/**
- * Retrieves the profile of the currently authenticated user.
- * @return The user's profile or null if not found or not authenticated.
- */
-export async function getUserProfile(): Promise<Profile | null> {
+export async function getUserProfile(user?: { id: string }): Promise<Profile | null> {
   const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  
+  let userId = user?.id;
+  
+  if (!userId) {
+    const { data: { session } } = await supabase.auth.getSession();
+    userId = session?.user?.id;
+  }
 
-  if (!user) return null;
+  if (!userId) {
+    return null;
+  }
 
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
-    .eq('id', user.id)
+    .eq('id', userId)
     .single();
 
   if (error) {
-    console.error('Error fetching profile:', error);
     return null;
   }
 

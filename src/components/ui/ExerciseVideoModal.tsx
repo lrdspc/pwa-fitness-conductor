@@ -9,7 +9,6 @@ export function ExerciseVideoModal({
   videoUrl: string; 
   onClose: () => void;
 }) {
-  // Convert standard YouTube link to embed link if necessary
   const getEmbedUrl = (url: string) => {
     if (url.includes('youtube.com/watch?v=')) {
       return url.replace('watch?v=', 'embed/');

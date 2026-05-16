@@ -3,8 +3,6 @@ import { cookies } from 'next/headers';
 
 /**
  * Creates a Supabase server client for use in Server Components and Actions.
- * @return The initialized Supabase server client.
- * @throws {Error} If environment variables are missing.
  */
 export async function createServerClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

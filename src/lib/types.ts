@@ -32,3 +32,30 @@ export type Profile = {
   full_name: string | null;
   role: 'trainer' | 'student' | null;
 };
+
+export type PhysicalMetrics = {
+  id?: string;
+  student_id: string;
+  trainer_id: string;
+  weight_kg: number;
+  neck_cm?: number;
+  chest_cm?: number;
+  waist_cm?: number;
+  abdomen_cm?: number;
+  hip_cm?: number;
+  biceps_r_cm?: number;
+  biceps_l_cm?: number;
+  thigh_r_cm?: number;
+  thigh_l_cm?: number;
+  calf_r_cm?: number;
+  calf_l_cm?: number;
+  skinfold_chest_mm?: number;
+  skinfold_axillary_mm?: number;
+  skinfold_triceps_mm?: number;
+  skinfold_subscapular_mm?: number;
+  skinfold_abdominal_mm?: number;
+  skinfold_suprailiac_mm?: number;
+  skinfold_thigh_mm?: number;
+  created_at?: string;
+};
+

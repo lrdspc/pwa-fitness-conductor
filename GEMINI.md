@@ -55,4 +55,14 @@ The project relies on standard `npm` scripts defined in `package.json`:
     - **JavaScript (`javascript.md`):** 2-space indentation, K&R brackets.
     - **HTML/CSS (`html-css.md`):** Semantic HTML, avoid IDs for styling, prefer generic/meaningful class names.
 - **State Management & Fetching:** React Server Actions and Supabase SSR are used for server-side logic and data fetching, along with standard React hooks (`useState`, `useEffect`) on the client.
+- **Validation:** Use **Zod** for all Server Action inputs and critical data transformations to ensure schema integrity and provide consistent error messages.
+- **Localization:** The primary UI language is **Portuguese (PT-BR)**. All user-facing components, labels, and error messages must be in Portuguese for consistency.
 - **PWA Context:** Ensure components degrade gracefully or queue mutations when the application is offline, as offline usage during intensive physical activity is a core product requirement.
+
+## Technical Mandates
+
+- **Server-Side Initialization:** Always use `await createServerClient()` from `@/lib/supabase-server` for Server Components and Server Actions. This ensures proper session handling and cookie management.
+- **Type Safety:** The project uses a central type repository in `src/lib/types.ts`. **Do not use `any`.** All new components and data transformations must use strict TypeScript interfaces.
+- **Next.js 15+ Routing:** Route parameters (`params` and `searchParams`) in Page components must be treated as `Promises` and awaited.
+- **Security (RLS):** Every table in Supabase MUST have RLS enabled with specific policies for `trainer` and `student` roles.
+- **Asymmetric Onboarding:** Students cannot self-register. They are invited via the `inviteStudent` server action, which links them to a trainer.

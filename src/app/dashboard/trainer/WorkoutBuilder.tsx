@@ -53,13 +53,13 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
           });
         }
       }
-      alert('Workout created successfully!');
+      alert('Treino criado com sucesso!');
       setTitle('');
       setDescription('');
       setWorkoutExercises([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
     } catch (error) {
       console.error(error);
-      alert('Error creating workout');
+      alert('Erro ao criar treino');
     }
     setLoading(false);
   };
@@ -67,24 +67,24 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
   return (
     <form onSubmit={handleSubmit} className="brutalist-form">
       <div className="form-group">
-        <label>Student</label>
-        <select value={studentId} onChange={e => setStudentId(e.target.value)} required>
-          <option value="">Select a student...</option>
+        <label htmlFor="student-select">Aluno</label>
+        <select id="student-select" value={studentId} onChange={e => setStudentId(e.target.value)} required>
+          <option value="">Selecione um aluno...</option>
           {students.map(s => <option key={s.id} value={s.id}>{s.full_name || s.id}</option>)}
         </select>
       </div>
 
       <div className="form-group">
-        <label>Workout Title</label>
-        <input value={title} onChange={e => setTitle(e.target.value)} required placeholder="e.g., Full Body A" />
+        <label htmlFor="workout-title">Título do Treino</label>
+        <input id="workout-title" value={title} onChange={e => setTitle(e.target.value)} required placeholder="ex: Full Body A" />
       </div>
 
       <div className="form-group">
-        <label>Description</label>
-        <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="General instructions..." />
+        <label htmlFor="workout-description">Descrição</label>
+        <textarea id="workout-description" value={description} onChange={e => setDescription(e.target.value)} placeholder="Instruções gerais..." />
       </div>
 
-      <h3>Exercises</h3>
+      <h3>Exercícios</h3>
       {workoutExercises.map((we, index) => (
           <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
             {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
@@ -95,19 +95,19 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
               />
             )}
             <select value={we.exercise_id} onChange={e => handleExerciseChange(index, 'exercise_id', e.target.value)} required>
-            <option value="">Select Exercise</option>
+            <option value="">Selecionar Exercício</option>
             {exercises.map(ex => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
           </select>
-          <input type="number" placeholder="Sets" value={we.sets} onChange={e => handleExerciseChange(index, 'sets', e.target.value)} required min="1" />
-          <input type="text" placeholder="Reps (e.g. 10-12)" value={we.reps} onChange={e => handleExerciseChange(index, 'reps', e.target.value)} required />
-          <input type="number" placeholder="Weight (kg)" value={we.weight_kg} onChange={e => handleExerciseChange(index, 'weight_kg', e.target.value)} />
+          <input type="number" placeholder="Séries" value={we.sets} onChange={e => handleExerciseChange(index, 'sets', e.target.value)} required min="1" />
+          <input type="text" placeholder="Reps (ex: 10-12)" value={we.reps} onChange={e => handleExerciseChange(index, 'reps', e.target.value)} required />
+          <input type="number" placeholder="Carga (kg)" value={we.weight_kg} onChange={e => handleExerciseChange(index, 'weight_kg', e.target.value)} />
         </div>
       ))}
-      <button type="button" onClick={handleAddExercise} className="brutalist-button secondary">+ Add Exercise</button>
+      <button type="button" onClick={handleAddExercise} className="brutalist-button secondary">+ Adicionar Exercício</button>
       
       <div style={{ marginTop: '2rem' }}>
         <button type="submit" disabled={loading} className="brutalist-button primary">
-          {loading ? 'Saving...' : 'Save Workout'}
+          {loading ? 'Salvando...' : 'Salvar Treino'}
         </button>
       </div>
     </form>
