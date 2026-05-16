@@ -55,7 +55,7 @@ export default function DashboardLayout({
           <li>INÍCIO</li>
           <li>TREINOS</li>
           <li>PERFIL</li>
-          <li onClick={handleLogout}>SAIR</li>
+          <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>SAIR</button></li>
         </ul>
       </nav>
       <main className={styles.main}>
