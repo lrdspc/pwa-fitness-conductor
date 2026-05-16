@@ -2,14 +2,15 @@ import { createClient } from '@/lib/supabase-server';
 import WorkoutPlayer from './WorkoutPlayer';
 import { notFound } from 'next/navigation';
 
-export default async function WorkoutExecutionPage({ params }: { params: { workout_id: string } }) {
+export default async function WorkoutExecutionPage({ params }: { params: Promise<{ workout_id: string }> }) {
+  const { workout_id } = await params;
   const supabase = await createClient();
   
   // Fetch workout and its exercises
   const { data: workout, error } = await supabase
     .from('workouts')
     .select('*, workout_exercises(*, exercises(*))')
-    .eq('id', params.workout_id)
+    .eq('id', workout_id)
     .single();
 
   if (error || !workout) {
