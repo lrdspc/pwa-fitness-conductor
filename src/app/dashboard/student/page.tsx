@@ -1,22 +1,29 @@
-export default function StudentDashboard() {
+import { createClient } from '@/lib/supabase-server';
+
+export default async function StudentWorkoutPage() {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  const { data: workouts } = await supabase
+    .from('workouts')
+    .select('*, workout_exercises(*, exercises(name))')
+    .eq('student_id', user?.id)
+    .order('created_at', { ascending: false });
+
   return (
-    <div>
-      <h1 style={{ fontSize: '3rem', marginBottom: '2rem' }}>PAINEL DO ALUNO</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-        <div style={{ border: '6px solid black', padding: '2rem', background: '#39FF14', color: 'black' }}>
-          <h2>TREINO DE HOJE</h2>
-          <p>Prepare-se para o treino.</p>
-          <button style={{ marginTop: '1rem', padding: '1rem', background: 'black', color: 'white', fontWeight: 'bold', border: 'none' }}>COMEÇAR AGORA</button>
+    <div className="brutalist-container">
+      <h1>My Workouts</h1>
+      {workouts?.map(workout => (
+        <div key={workout.id} className="card">
+          <h2>{workout.title}</h2>
+          <p>{workout.description}</p>
+          <ul>
+            {workout.workout_exercises.map((ex: any) => (
+              <li key={ex.id}>{ex.exercises.name} - {ex.sets} sets of {ex.reps}</li>
+            ))}
+          </ul>
         </div>
-        <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
-          <h2>MEU PROGRESSO</h2>
-          <p>Veja sua consistência e ganhos.</p>
-        </div>
-        <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
-          <h2>MENSAGENS</h2>
-          <p>Converse com seu treinador.</p>
-        </div>
-      </div>
+      ))}
     </div>
-  )
+  );
 }
