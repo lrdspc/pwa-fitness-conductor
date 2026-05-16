@@ -1,0 +1,8 @@
+{
+  "id": "workout_timers_20260516",
+  "title": "Expansão do Workout Player (Timers de Descanso)",
+  "status": "in-progress",
+  "owner": "Gemini CLI",
+  "priority": "high",
+  "tags": ["feature", "database", "ui", "ux"]
+}

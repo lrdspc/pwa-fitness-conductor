@@ -50,4 +50,5 @@ export const WorkoutExerciseSchema = z.object({
   reps: z.string().min(1, 'Repetições obrigatórias'),
   weight_kg: z.number().min(0, 'Carga não pode ser negativa'),
   order_index: z.number().int().min(0),
+  rest_seconds: z.number().int().min(0, 'Tempo de descanso não pode ser negativo').default(60),
 });

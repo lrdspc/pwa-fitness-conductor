@@ -12,6 +12,7 @@ export type ExerciseEntry = {
   reps: number | string;
   weight_kg: number;
   order_index: number;
+  rest_seconds: number;
   exercises: {
     name: string;
     video_url?: string;

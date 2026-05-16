@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import { syncWorkoutLogs } from '@/lib/utils/sync-manager';
@@ -11,6 +11,22 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
+  
+  // Timer state
+  const [isResting, setIsResting] = useState(false);
+  const [restTimeRemaining, setRestTimeRemaining] = useState(0);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isResting && restTimeRemaining > 0) {
+      interval = setInterval(() => {
+        setRestTimeRemaining((prev) => prev - 1);
+      }, 1000);
+    } else if (restTimeRemaining === 0) {
+      setIsResting(false);
+    }
+    return () => clearInterval(interval);
+  }, [isResting, restTimeRemaining]);
 
   const mutation = useMutation({
     mutationFn: syncWorkoutLogs,
@@ -25,6 +41,8 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
     },
   });
 
+  const currentExercise = exercises[currentExerciseIndex];
+
   const logSet = (weight: number, reps: number) => {
     mutation.mutate([{
       workoutId,
@@ -33,7 +51,10 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
       reps,
       timestamp: new Date().toISOString()
     }]);
-    alert(`Série registrada: ${weight}kg x ${reps} reps`);
+    
+    // Start rest timer
+    setRestTimeRemaining(currentExercise.rest_seconds || 60);
+    setIsResting(true);
   };
 
   const nextExercise = () => {
@@ -47,6 +68,7 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
   const prevExercise = () => {
     if (currentExerciseIndex > 0) {
       setCurrentExerciseIndex(currentExerciseIndex - 1);
+      setIsResting(false);
     }
   };
 
@@ -66,7 +88,20 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
     );
   }
 
-  const currentExercise = exercises[currentExerciseIndex];
+  if (isResting) {
+    return (
+      <div className="card" style={{ textAlign: 'center', backgroundColor: '#39FF14', border: '8px solid black' }}>
+        <h2 style={{ fontSize: '3rem', margin: '1rem 0' }}>DESCANSO</h2>
+        <div style={{ fontSize: '6rem', fontWeight: '900', margin: '2rem 0', fontFamily: 'monospace' }}>
+          {Math.floor(restTimeRemaining / 60)}:{(restTimeRemaining % 60).toString().padStart(2, '0')}
+        </div>
+        <p style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Prepare-se para a próxima série!</p>
+        <BrutalistButton onClick={() => setIsResting(false)} style={{ marginTop: '2rem', width: '100%' }}>
+          Pular Descanso
+        </BrutalistButton>
+      </div>
+    );
+  }
 
   return (
     <div className="card">

@@ -8,24 +8,25 @@ export type WorkoutExerciseInput = {
   sets: number;
   reps: string;
   weight_kg: number;
+  rest_seconds: number;
 };
 
 export default function WorkoutBuilder({ students, exercises, trainerId }: { students: Profile[], exercises: ExerciseMetadata[], trainerId: string }) {
   const [studentId, setStudentId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [workoutExercises, setWorkoutExercises] = useState<WorkoutExerciseInput[]>([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
+  const [workoutExercises, setWorkoutExercises] = useState<WorkoutExerciseInput[]>([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0, rest_seconds: 60 }]);
   const [loading, setLoading] = useState(false);
 
   const handleAddExercise = () => {
-    setWorkoutExercises([...workoutExercises, { exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
+    setWorkoutExercises([...workoutExercises, { exercise_id: '', sets: 3, reps: '10', weight_kg: 0, rest_seconds: 60 }]);
   };
 
   const handleExerciseChange = (index: number, field: keyof WorkoutExerciseInput, value: string | number) => {
     const updated = [...workoutExercises];
     const item = { ...updated[index] };
     
-    if (field === 'sets' || field === 'weight_kg') {
+    if (field === 'sets' || field === 'weight_kg' || field === 'rest_seconds') {
       (item[field] as number) = Number(value);
     } else if (field === 'exercise_id' || field === 'reps') {
       (item[field] as string) = String(value);
@@ -49,14 +50,15 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
             sets: Number(ex.sets),
             reps: ex.reps,
             weight_kg: Number(ex.weight_kg),
-            order_index: i
+            order_index: i,
+            rest_seconds: Number(ex.rest_seconds)
           });
         }
       }
       alert('Treino criado com sucesso!');
       setTitle('');
       setDescription('');
-      setWorkoutExercises([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
+      setWorkoutExercises([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0, rest_seconds: 60 }]);
     } catch (error) {
       console.error(error);
       alert('Erro ao criar treino');
@@ -101,6 +103,7 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
           <input type="number" placeholder="Séries" value={we.sets} onChange={e => handleExerciseChange(index, 'sets', e.target.value)} required min="1" />
           <input type="text" placeholder="Reps (ex: 10-12)" value={we.reps} onChange={e => handleExerciseChange(index, 'reps', e.target.value)} required />
           <input type="number" placeholder="Carga (kg)" value={we.weight_kg} onChange={e => handleExerciseChange(index, 'weight_kg', e.target.value)} />
+          <input type="number" placeholder="Descanso (s)" value={we.rest_seconds} onChange={e => handleExerciseChange(index, 'rest_seconds', e.target.value)} required min="0" />
         </div>
       ))}
       <button type="button" onClick={handleAddExercise} className="brutalist-button secondary">+ Adicionar Exercício</button>

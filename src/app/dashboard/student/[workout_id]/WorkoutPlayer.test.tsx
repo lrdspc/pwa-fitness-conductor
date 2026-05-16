@@ -49,7 +49,7 @@ describe('WorkoutPlayer', () => {
     expect(screen.getByText('FECHAR')).toBeDefined();
   });
 
-  it('logs a set correctly', () => {
+  it('logs a set and starts rest timer correctly', () => {
     render(
       <QueryClientProvider client={queryClient}>
         <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
@@ -63,11 +63,10 @@ describe('WorkoutPlayer', () => {
     fireEvent.change(weightInput, { target: { value: '60' } });
     fireEvent.change(repsInput, { target: { value: '8' } });
     
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
     fireEvent.click(logButton);
     
-    expect(alertSpy).toHaveBeenCalledWith('Série registrada: 60kg x 8 reps');
-    alertSpy.mockRestore();
+    expect(screen.getByText('DESCANSO')).toBeDefined();
+    expect(screen.getByText('Pular Descanso')).toBeDefined();
   });
 
   it('handles empty exercises list', () => {
