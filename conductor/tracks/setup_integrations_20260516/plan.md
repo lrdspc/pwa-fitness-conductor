@@ -11,5 +11,5 @@
 - [x] Task: Trigger and verify first production/preview deploy. (fa08765)
 
 ## Phase 3: Validation
-- [~] Task: Test connectivity to Supabase from the deployed environment.
-- [ ] Task: Conductor - User Manual Verification 'Configurar integração entre GitHub, Supabase e Vercel'
+- [x] Task: Test connectivity to Supabase from the deployed environment. (44f1599)
+- [x] Task: Conductor - User Manual Verification 'Configurar integração entre GitHub, Supabase e Vercel' (44f1599)

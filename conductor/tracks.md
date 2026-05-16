@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Configurar integração entre GitHub, Supabase e Vercel**
+- [x] **Track: Configurar integração entre GitHub, Supabase e Vercel**
   *Link: [./tracks/setup_integrations_20260516/](./tracks/setup_integrations_20260516/)*
