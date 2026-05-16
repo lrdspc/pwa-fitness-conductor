@@ -12,5 +12,5 @@
 - [x] Task: Integrate form with the existing `inviteStudent` action and create the assessment record simultaneously. (fa5d942)
 
 ## Phase 3: Student Onboarding Validation
-- [ ] Task: Update Student Dashboard to display their current goals/assessment.
-- [ ] Task: Ensure the student receives the activation link and is directed correctly.
+- [x] Task: Update Student Dashboard to display their current goals/assessment. (a636641)
+- [x] Task: Ensure the student receives the activation link and is directed correctly. (a636641)
