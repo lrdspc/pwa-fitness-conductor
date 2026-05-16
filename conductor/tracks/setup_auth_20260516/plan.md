@@ -14,7 +14,7 @@
 - [x] Task: Install and initialize Supabase client. [e6cf935]
     - [x] Install `@supabase/supabase-js` and `@supabase/ssr`.
     - [x] Configure environment variables.
-- [ ] Task: Implement user sign-up/sign-in pages and logic.
+- [~] Task: Implement user sign-up/sign-in pages and logic.
     - [ ] Create Brutalist-style login/register forms.
     - [ ] Implement Auth state listeners.
     - [ ] Add protected routes middleware.

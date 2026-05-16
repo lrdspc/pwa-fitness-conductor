@@ -1,0 +1,65 @@
+'use client'
+
+import { useState } from 'react'
+import { createClient } from '@/lib/supabase'
+import styles from './login.module.css'
+
+export default function LoginPage() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState('')
+
+  const supabase = createClient()
+
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setMessage('')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) setMessage(error.message)
+    else setMessage('Signed in!')
+    setLoading(false)
+  }
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setMessage('')
+    const { error } = await supabase.auth.signUp({ email, password })
+    if (error) setMessage(error.message)
+    else setMessage('Check your email for confirmation!')
+    setLoading(false)
+  }
+
+  return (
+    <main className={styles.main}>
+      <h1 className={styles.title}>AUTH</h1>
+      <form className={styles.form}>
+        <input
+          type="email"
+          placeholder="EMAIL"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={styles.input}
+        />
+        <input
+          type="password"
+          placeholder="PASSWORD"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className={styles.input}
+        />
+        <div className={styles.actions}>
+          <button onClick={handleSignIn} disabled={loading} className={styles.button}>
+            {loading ? '...' : 'SIGN IN'}
+          </button>
+          <button onClick={handleSignUp} disabled={loading} className={styles.buttonSecondary}>
+            {loading ? '...' : 'SIGN UP'}
+          </button>
+        </div>
+        {message && <p className={styles.message}>{message}</p>}
+      </form>
+    </main>
+  )
+}
