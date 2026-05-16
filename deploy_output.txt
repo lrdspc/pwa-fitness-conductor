@@ -1,0 +1,87 @@
+Retrieving project…
+Deploying lrdsdev/pwa-fitness-conductor
+Uploading [--------------------] (0.0B/233.4KB)
+Uploading [=====---------------] (68.7KB/233.4KB)
+Uploading [==========----------] (117.1KB/233.4KB)
+Uploading [===============-----] (177.9KB/233.4KB)
+Uploading [====================] (233.4KB/233.4KB)
+  Inspect     https://vercel.com/lrdsdev/pwa-fitness-conductor/EqdpNMdYzitW9WU7PakMNV4tmTz9
+▲ Production  https://pwa-fitness-conductor-gznfzi3t4-lrdsdev.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Downloading 104 deployment files...
+Restored build cache from previous deployment (7ZhEvohqsiV1dvXdeNCGjU2jgBrg)
+Running "vercel build"
+Vercel CLI 53.3.2
+Installing dependencies...
+up to date in 1s
+174 packages are looking for funding
+run `npm fund` for details
+Detected Next.js version: 16.2.6
+Running "npm run build"
+> new_app@0.1.0 build
+> next build --webpack
+Applying modifyConfig from Vercel
+▲ Next.js 16.2.6 (webpack)
+Creating an optimized production build ...
+✓ (pwa) Compiling for server...
+✓ (pwa) Compiling for server...
+✓ (pwa) Compiling for client (static)...
+○ (pwa) Service worker: /vercel/path0/public/sw.js
+○ (pwa)   URL: /sw.js
+○ (pwa)   Scope: /
+○ (pwa) Custom runtimeCaching array found, using it instead of the default one.
+✓ Compiled successfully in 8.4s
+Running TypeScript ...
+Finished TypeScript in 4.7s ...
+Collecting page data using 1 worker ...
+Generating static pages using 1 worker (0/8) ...
+Generating static pages using 1 worker (2/8)
+Generating static pages using 1 worker (4/8)
+Generating static pages using 1 worker (6/8)
+✓ Generating static pages using 1 worker (8/8) in 439ms
+Finalizing page optimization ...
+Collecting build traces ...
+Running onBuildComplete from Vercel
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /dashboard/student
+├ ƒ /dashboard/student/[workout_id]
+├ ƒ /dashboard/trainer
+├ ○ /login
+└ ○ /onboarding
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+Build Completed in /vercel/output [26s]
+Deploying outputs...
+Deployment completed
+Creating build cache...
+[2K[1A[2K[G▲ Production  https://pwa-fitness-conductor-gznfzi3t4-lrdsdev.vercel.app
+Completing…
+▲ Aliased     https://pwa-fitness-conductor.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_EqdpNMdYzitW9WU7PakMNV4tmTz9",
+    "url": "https://pwa-fitness-conductor-gznfzi3t4-lrdsdev.vercel.app",
+    "inspectorUrl": "https://vercel.com/lrdsdev/pwa-fitness-conductor/EqdpNMdYzitW9WU7PakMNV4tmTz9",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_EqdpNMdYzitW9WU7PakMNV4tmTz9"
+  },
+  "message": "Deployment pwa-fitness-conductor-gznfzi3t4-lrdsdev.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect pwa-fitness-conductor-gznfzi3t4-lrdsdev.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

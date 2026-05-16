@@ -5,6 +5,11 @@
 - **Voz:** O "Companheiro Especialista". Autoritário em fitness, mas apoiador da jornada do usuário.
 - **Terminologia:** Use terminologia padrão de fitness (ex: séries, repetições, hipertrofia), mas explique conceitos complexos se necessário para iniciantes.
 
+## Localização e Idioma
+- **Idioma Principal:** Português (PT-BR).
+- **Interface:** Todos os labels, botões e mensagens de erro devem estar em português.
+- **Formatação:** Use formatos locais para datas (DD/MM/AAAA) e medidas (kg, cm, mm).
+
 ## Branding & Visuais
 - **Estética:** Brutalista. Foco em design bruto, não polido e funcional.
 - **Paleta de Cores:** Alto contraste. Cores primárias: Preto Absoluto (#000000), Branco Puro (#FFFFFF) e uma única cor de destaque de alta visibilidade (ex: Verde Neon #39FF14) para ações.

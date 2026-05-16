@@ -6,6 +6,9 @@
 - [x] **Track: Avaliações Físicas Periódicas** [Link](./tracks/physical_assessments_20260516/index.md)
 
 ## In Progress / Pending Tracks
-Nenhum track pendente no momento.
+- [ ] **Track: Expansão do Workout Player (Timers de Descanso)**
+- [ ] **Track: Notificações Web Push (Lembretes de Treino)**
+- [ ] **Track: Visualização de Progresso (Gráficos de Evolução)**
+
 
 
