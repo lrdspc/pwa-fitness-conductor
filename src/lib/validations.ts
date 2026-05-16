@@ -43,6 +43,24 @@ export const WorkoutSchema = z.object({
   description: z.string().optional(),
 });
 
+export const WorkoutExerciseSchema = z.object({
+  workout_id: z.string().uuid('ID do treino inválido'),
+  exercise_id: z.string().uuid('ID do exercício inválido'),
+  sets: z.number().int().min(1, 'Mínimo de 1 série'),
+  reps: z.string().min(1, 'Repetições obrigatórias'),
+  weight_kg: z.number().min(0, 'Carga não pode ser negativa'),
+  order_index: z.number().int().min(0),
+  rest_seconds: z.number().int().min(0, 'Tempo de descanso não pode ser negativo').default(60),
+});
+
+export const PushSubscriptionSchema = z.object({
+  endpoint: z.string().url(),
+  keys: z.object({
+    p256dh: z.string(),
+    auth: z.string(),
+  }),
+});
+
 export const MessageSchema = z.object({
   receiver_id: z.string().uuid('ID do destinatário inválido'),
   content: z.string().min(1, 'A mensagem não pode estar vazia').max(1000, 'Mensagem muito longa'),
