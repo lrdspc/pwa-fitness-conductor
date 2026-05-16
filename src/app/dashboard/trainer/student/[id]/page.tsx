@@ -3,6 +3,8 @@ import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 import AssessmentForm from './AssessmentForm';
 import { notFound } from 'next/navigation';
+import { EvolutionChart } from '@/components/ui/EvolutionChart';
+import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -24,34 +26,54 @@ export default async function StudentDetailPage({ params }: PageProps) {
   }
 
   const history = await getStudentPhysicalHistory(id);
+  const chartData = history ? formatMetricsForCharts(history) : [];
 
   return (
     <div className="brutalist-container">
-      <h1>Aluno: {student.full_name}</h1>
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>ALUNO: {student.full_name?.toUpperCase()}</h1>
       
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', marginBottom: '3rem' }}>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>EVOLUÇÃO VISUAL</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+            <EvolutionChart 
+              title="Peso Corporal" 
+              data={chartData} 
+              dataKeys={['Peso (kg)']} 
+              colors={['#39FF14']} 
+            />
+            <EvolutionChart 
+              title="Medidas de Tronco" 
+              data={chartData} 
+              dataKeys={['Cintura (cm)', 'Abdômen (cm)', 'Peitoral (cm)']} 
+              colors={['#00FFFF', '#FF00FF', '#000000']} 
+            />
+          </div>
+        </section>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem', alignItems: 'start' }}>
         <AssessmentForm studentId={id} />
         
-        <div className="brutalist-card">
-          <h2>Histórico de Avaliações</h2>
+        <div className="card">
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Histórico de Avaliações</h2>
           {history && history.length > 0 ? (
             <div style={{ overflowX: 'auto' }}>
-              <table className="brutalist-table">
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr>
-                    <th>Data</th>
-                    <th>Peso (kg)</th>
-                    <th>Ações</th>
+                  <tr style={{ background: '#000', color: '#fff' }}>
+                    <th style={{ padding: '0.5rem', textAlign: 'left', border: '2px solid black' }}>Data</th>
+                    <th style={{ padding: '0.5rem', textAlign: 'left', border: '2px solid black' }}>Peso (kg)</th>
+                    <th style={{ padding: '0.5rem', textAlign: 'left', border: '2px solid black' }}>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
                   {history.map((entry: any) => (
                     <tr key={entry.id}>
-                      <td>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
-                      <td>{entry.weight_kg}</td>
-                      <td>
-                        {/* Placeholder for details view */}
-                        <button className="brutalist-button secondary">Ver Detalhes</button>
+                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
+                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
+                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>
+                        <button className="brutalist-button secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>DETALHES</button>
                       </td>
                     </tr>
                   ))}
