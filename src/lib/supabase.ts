@@ -22,3 +22,27 @@ export function createClient() {
 
   return createBrowserClient(url, key);
 }
+
+/**
+ * Retrieves the profile of the currently authenticated user.
+ * @return The user's profile or null if not found or not authenticated.
+ */
+export async function getUserProfile(): Promise<Profile | null> {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) return null;
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if (error) {
+    console.error('Error fetching profile:', error);
+    return null;
+  }
+
+  return data as Profile;
+}
