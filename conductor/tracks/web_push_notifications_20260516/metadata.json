@@ -1,0 +1,8 @@
+{
+  "id": "web_push_notifications_20260516",
+  "title": "Notificações Web Push (Lembretes de Treino)",
+  "status": "in-progress",
+  "owner": "Gemini CLI",
+  "priority": "medium",
+  "tags": ["feature", "pwa", "notifications", "service-worker"]
+}
