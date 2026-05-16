@@ -5,6 +5,6 @@
 - [x] Task: Configure PWA service worker strategies for aggressive caching. (3694fc6)
 
 ## Phase 2: Offline Synchronization
-- [~] Task: Implement optimistic UI updates for workout logging.
-- [~] Task: Create synchronization manager to handle background sync when online.
-- [~] Task: Handle conflict resolution for offline edits.
+- [x] Task: Implement optimistic UI updates for workout logging. (28379a8)
+- [x] Task: Create synchronization manager to handle background sync when online. (28379a8)
+- [x] Task: Handle conflict resolution for offline edits. (28379a8)
