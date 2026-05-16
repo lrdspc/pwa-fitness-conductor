@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase-server';
+import { createClient } from '@/lib/supabase/supabase-server';
 import WorkoutBuilder from './WorkoutBuilder';
 
 export default async function TrainerDashboard() {

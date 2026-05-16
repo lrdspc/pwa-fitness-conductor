@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { syncWorkoutLogs, handleBackgroundSync } from './sync-manager';
-import { WorkoutLog } from './types';
-import * as supabaseLib from './supabase';
+import { syncWorkoutLogs, handleBackgroundSync } from '@/lib/utils/sync-manager';
+import { WorkoutLog } from '@/lib/types';
+import * as supabaseLib from '@/lib/supabase/supabase';
 
 // Mock Supabase
-vi.mock('./supabase', () => ({
+vi.mock('@/lib/supabase/supabase', () => ({
   createClient: vi.fn(),
 }));
 

@@ -1,39 +1,8 @@
 'use server';
 
 import { z } from 'zod';
-import { createServerClient } from '@/lib/supabase-server';
-
-const AssessmentSchema = z.object({
-  student_id: z.string().uuid('ID do aluno inválido'),
-  objective: z.string().min(1, 'Objetivo é obrigatório'),
-  experience_level: z.string().min(1, 'Nível de experiência é obrigatório'),
-  limitations: z.string().optional(),
-  weight: z.number().positive('Peso deve ser positivo'),
-  height: z.number().positive('Altura deve ser positiva'),
-});
-
-const PhysicalMetricsSchema = z.object({
-  student_id: z.string().uuid('ID do aluno inválido'),
-  weight_kg: z.number().positive('Peso deve ser positivo'),
-  neck_cm: z.number().nonnegative().optional(),
-  chest_cm: z.number().nonnegative().optional(),
-  waist_cm: z.number().nonnegative().optional(),
-  abdomen_cm: z.number().nonnegative().optional(),
-  hip_cm: z.number().nonnegative().optional(),
-  biceps_r_cm: z.number().nonnegative().optional(),
-  biceps_l_cm: z.number().nonnegative().optional(),
-  thigh_r_cm: z.number().nonnegative().optional(),
-  thigh_l_cm: z.number().nonnegative().optional(),
-  calf_r_cm: z.number().nonnegative().optional(),
-  calf_l_cm: z.number().nonnegative().optional(),
-  skinfold_chest_mm: z.number().nonnegative().optional(),
-  skinfold_axillary_mm: z.number().nonnegative().optional(),
-  skinfold_triceps_mm: z.number().nonnegative().optional(),
-  skinfold_subscapular_mm: z.number().nonnegative().optional(),
-  skinfold_abdominal_mm: z.number().nonnegative().optional(),
-  skinfold_suprailiac_mm: z.number().nonnegative().optional(),
-  skinfold_thigh_mm: z.number().nonnegative().optional(),
-});
+import { createServerClient } from '@/lib/supabase/supabase-server';
+import { AssessmentSchema, PhysicalMetricsSchema } from '@/lib/validations';
 
 export async function createAssessment(data: unknown) {
   try {

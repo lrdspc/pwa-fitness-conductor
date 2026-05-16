@@ -1,12 +1,8 @@
 'use server';
 import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
-import { createServerClient } from '@/lib/supabase-server';
-
-const InviteSchema = z.object({
-  fullName: z.string().min(3, 'O nome deve ter pelo menos 3 caracteres'),
-  email: z.string().email('E-mail inválido'),
-});
+import { createServerClient } from '@/lib/supabase/supabase-server';
+import { InviteSchema } from '@/lib/validations';
 
 export type ActionResponse = {
   success: boolean;

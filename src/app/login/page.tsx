@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { createClient, getUserProfile } from '@/lib/supabase'
+import { createClient, getUserProfile } from '@/lib/supabase/supabase'
 import styles from './login.module.css'
 
 /**

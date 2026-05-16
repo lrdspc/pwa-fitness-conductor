@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase-server';
+import { createClient } from '@/lib/supabase/supabase-server';
 import WorkoutPlayer from './WorkoutPlayer';
 import { notFound } from 'next/navigation';
 import { ExerciseEntry } from '@/lib/types';

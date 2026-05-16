@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient, getUserProfile } from '@/lib/supabase'
+import { createClient, getUserProfile } from '@/lib/supabase/supabase'
 import styles from './dashboard.module.css'
 
 export default function DashboardLayout({

@@ -1,5 +1,5 @@
-import { WorkoutLog } from './types';
-import { createClient } from './supabase';
+import { WorkoutLog } from '@/lib/types';
+import { createClient } from '@/lib/supabase/supabase';
 
 export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
   if (!navigator.onLine) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { createServerClient } from '@/lib/supabase-server';
+import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 
 export default async function StudentAssessmentsPage() {

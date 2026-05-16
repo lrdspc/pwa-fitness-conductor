@@ -1,22 +1,8 @@
 'use server';
 
 import { z } from 'zod';
-import { createServerClient } from '@/lib/supabase-server';
-
-const WorkoutSchema = z.object({
-  student_id: z.string().uuid('ID do aluno inválido'),
-  title: z.string().min(3, 'O título deve ter pelo menos 3 caracteres'),
-  description: z.string().optional(),
-});
-
-const WorkoutExerciseSchema = z.object({
-  workout_id: z.string().uuid('ID do treino inválido'),
-  exercise_id: z.string().uuid('ID do exercício inválido'),
-  sets: z.number().int().min(1, 'Mínimo de 1 série'),
-  reps: z.string().min(1, 'Repetições obrigatórias'),
-  weight_kg: z.number().min(0, 'Carga não pode ser negativa'),
-  order_index: z.number().int().min(0),
-});
+import { createServerClient } from '@/lib/supabase/supabase-server';
+import { WorkoutSchema, WorkoutExerciseSchema } from '@/lib/validations';
 
 export async function createWorkout(data: unknown) {
   try {

@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import Home from './page';
 
 // Mock Supabase
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/supabase/supabase', () => ({
   createClient: vi.fn(() => ({
     auth: {
       signInWithOtp: vi.fn().mockResolvedValue({ error: null })

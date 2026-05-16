@@ -61,7 +61,7 @@ The project relies on standard `npm` scripts defined in `package.json`:
 
 ## Technical Mandates
 
-- **Server-Side Initialization:** Always use `await createServerClient()` from `@/lib/supabase-server` for Server Components and Server Actions. This ensures proper session handling and cookie management.
+- **Server-Side Initialization:** Always use `await createServerClient()` from `@/lib/supabase/supabase-server` for Server Components and Server Actions. This ensures proper session handling and cookie management.
 - **Type Safety:** The project uses a central type repository in `src/lib/types.ts`. **Do not use `any`.** All new components and data transformations must use strict TypeScript interfaces.
 - **Next.js 15+ Routing:** Route parameters (`params` and `searchParams`) in Page components must be treated as `Promises` and awaited.
 - **Security (RLS):** Every table in Supabase MUST have RLS enabled with specific policies for `trainer` and `student` roles.

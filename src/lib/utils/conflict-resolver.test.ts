@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { resolveConflict } from './conflict-resolver';
-import { WorkoutLog } from './types';
+import { resolveConflict } from '@/lib/utils/conflict-resolver';
+import { WorkoutLog } from '@/lib/types';
 
 describe('Conflict Resolver', () => {
   it('prefers the more recent log', () => {

@@ -6,7 +6,7 @@ import OnboardingPage from './page'
 const mockUpsert = vi.fn(() => Promise.resolve({ error: null }))
 const mockGetUser = vi.fn(() => Promise.resolve({ data: { user: { id: '123' } }, error: null }))
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/supabase/supabase', () => ({
   createClient: () => ({
     auth: {
       getUser: mockGetUser,

@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { inviteStudent } from '@/app/actions/invite-student'
+import { inviteStudent, type ActionResponse } from '@/app/actions/invite-student'
 
 export default function InviteStudentForm({ initialTestState }: { initialTestState?: ActionResponse }) {
   const [state, formAction, isPending] = useActionState(inviteStudent, initialTestState || null);

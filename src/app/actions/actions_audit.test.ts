@@ -2,13 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { inviteStudent } from './invite-student';
 import { createWorkout, addExerciseToWorkout } from './workout-actions';
 import { createAssessment } from './assessment-actions';
-import * as supabaseServer from '@/lib/supabase-server';
+import * as supabaseServer from '@/lib/supabase/supabase-server';
 
 const MOCK_UUID = '550e8400-e29b-41d4-a716-446655440000';
 const OTHER_UUID = '550e8400-e29b-41d4-a716-446655440001';
 
 // Mock Supabase Server Client
-vi.mock('@/lib/supabase-server', () => ({
+vi.mock('@/lib/supabase/supabase-server', () => ({
   createServerClient: vi.fn(),
   createClient: vi.fn()
 }));

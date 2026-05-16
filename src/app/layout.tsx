@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import QueryProvider from '@/lib/query-provider';
+import QueryProvider from '@/lib/providers/query-provider';
 
 export const metadata: Metadata = {
   title: 'PWA Personal Trainer',

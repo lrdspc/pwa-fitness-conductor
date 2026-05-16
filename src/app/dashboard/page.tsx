@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { createServerClient } from '@/lib/supabase-server';
+import { createServerClient } from '@/lib/supabase/supabase-server';
 
 export default async function DashboardPage() {
   const supabase = await createServerClient();

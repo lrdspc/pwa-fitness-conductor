@@ -1,4 +1,4 @@
-import { WorkoutLog } from './types';
+import { WorkoutLog } from '@/lib/types';
 
 export const resolveConflict = (local: WorkoutLog, remote: WorkoutLog): WorkoutLog => {
   // Simples estratégia: data mais recente ganha

@@ -7,7 +7,7 @@ const mockGetSession = vi.fn()
 const mockGetUser = vi.fn()
 const mockFrom = vi.fn()
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/supabase/supabase', () => ({
   createClient: () => ({
     auth: {
       getSession: mockGetSession,
@@ -19,7 +19,7 @@ vi.mock('@/lib/supabase', () => ({
   getUserProfile: vi.fn(),
 }))
 
-const { getUserProfile } = await import('@/lib/supabase')
+const { getUserProfile } = await import('@/lib/supabase/supabase')
 
 // Mock useRouter
 const mockPush = vi.fn()

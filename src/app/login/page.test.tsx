@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
 }))
 
 // Mock Supabase
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/supabase/supabase', () => ({
   createClient: () => ({
     auth: {
       signInWithPassword: vi.fn(),

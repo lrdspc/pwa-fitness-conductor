@@ -1,4 +1,4 @@
-import { createServerClient } from '@/lib/supabase-server';
+import { createServerClient } from '@/lib/supabase/supabase-server';
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
 
 export default async function StudentDashboard() {

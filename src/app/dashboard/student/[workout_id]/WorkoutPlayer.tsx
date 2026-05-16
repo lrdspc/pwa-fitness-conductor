@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
-import { syncWorkoutLogs } from '@/lib/sync-manager';
+import { syncWorkoutLogs } from '@/lib/utils/sync-manager';
 import { ExerciseEntry, WorkoutLog } from '@/lib/types';
 import { ExerciseVideoModal } from '@/components/ui/ExerciseVideoModal';
 
