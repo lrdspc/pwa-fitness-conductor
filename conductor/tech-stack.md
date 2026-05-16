@@ -8,6 +8,7 @@
 
 ## Backend & Infraestrutura
 - **Backend-as-a-Service:** Supabase.
+  - **Bibliotecas:** `@supabase/supabase-js`, `@supabase/ssr`.
   - **Banco de Dados:** PostgreSQL.
   - **Autenticação:** Supabase Auth (Links Mágicos, OAuth).
   - **Storage:** Supabase Storage (para fotos/vídeos de progresso dos alunos).
