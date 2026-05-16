@@ -10,7 +10,7 @@
     - [x] Add app icons (brutalist style).
 - [x] Task: Conductor - User Manual Verification 'Project Scaffolding & PWA Configuration' (Protocol in workflow.md) [278413b]
 
-## Phase 2: Supabase Integration & Authentication Flow
+## Phase 2: Supabase Integration & Authentication Flow [checkpoint: d1e445d]
 - [x] Task: Install and initialize Supabase client. [e6cf935]
     - [x] Install `@supabase/supabase-js` and `@supabase/ssr`.
     - [x] Configure environment variables.
@@ -18,4 +18,4 @@
     - [x] Create Brutalist-style login/register forms.
     - [x] Implement Auth state listeners.
     - [x] Add protected routes middleware.
-- [ ] Task: Conductor - User Manual Verification 'Supabase Integration & Authentication Flow' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Supabase Integration & Authentication Flow' (Protocol in workflow.md) [d1e445d]
