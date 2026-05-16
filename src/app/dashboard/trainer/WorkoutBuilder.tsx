@@ -90,6 +90,7 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
       </div>
 
       <h3>Exercises</h3>
+      {workoutExercises.map((we, index) => (
           <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
             {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
               <img 
