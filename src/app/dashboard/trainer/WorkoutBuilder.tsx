@@ -1,21 +1,42 @@
 'use client';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { createWorkout, addExerciseToWorkout } from '@/app/actions/workout-actions';
+import { Profile } from '@/lib/types';
 
-export default function WorkoutBuilder({ students, exercises, trainerId }: { students: any[], exercises: any[], trainerId: string }) {
+export type ExerciseMetadata = {
+  id: string;
+  name: string;
+};
+
+export type WorkoutExerciseInput = {
+  exercise_id: string;
+  sets: number;
+  reps: string;
+  weight_kg: number;
+};
+
+export default function WorkoutBuilder({ students, exercises, trainerId }: { students: Profile[], exercises: ExerciseMetadata[], trainerId: string }) {
   const [studentId, setStudentId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [workoutExercises, setWorkoutExercises] = useState([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
+  const [workoutExercises, setWorkoutExercises] = useState<WorkoutExerciseInput[]>([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
   const [loading, setLoading] = useState(false);
 
   const handleAddExercise = () => {
     setWorkoutExercises([...workoutExercises, { exercise_id: '', sets: 3, reps: '10', weight_kg: 0 }]);
   };
 
-  const handleExerciseChange = (index: number, field: string, value: string | number) => {
+  const handleExerciseChange = (index: number, field: keyof WorkoutExerciseInput, value: string | number) => {
     const updated = [...workoutExercises];
-    (updated[index] as any)[field] = value;
+    const item = { ...updated[index] };
+    
+    if (field === 'sets' || field === 'weight_kg') {
+      (item[field] as number) = Number(value);
+    } else if (field === 'exercise_id' || field === 'reps') {
+      (item[field] as string) = String(value);
+    }
+    
+    updated[index] = item;
     setWorkoutExercises(updated);
   };
 
@@ -69,9 +90,15 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
       </div>
 
       <h3>Exercises</h3>
-      {workoutExercises.map((we, index) => (
-        <div key={index} className="exercise-row">
-          <select value={we.exercise_id} onChange={e => handleExerciseChange(index, 'exercise_id', e.target.value)} required>
+          <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
+            {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
+              <img 
+                src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url} 
+                alt="Preview" 
+                style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }} 
+              />
+            )}
+            <select value={we.exercise_id} onChange={e => handleExerciseChange(index, 'exercise_id', e.target.value)} required>
             <option value="">Select Exercise</option>
             {exercises.map(ex => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
           </select>
