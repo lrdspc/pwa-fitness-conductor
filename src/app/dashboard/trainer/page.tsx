@@ -1,20 +1,27 @@
-import InviteStudentForm from './InviteStudentForm'
+import { createClient } from '@/lib/supabase-server';
+import { createWorkout } from '@/app/actions/workout-actions';
 
-export default function TrainerDashboard() {
+export default async function TrainerDashboard() {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
   return (
-    <div>
-      <h1 style={{ fontSize: '3rem', marginBottom: '2rem' }}>PAINEL DO TREINADOR</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-        <InviteStudentForm />
-        <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
-          <h2>MEUS ALUNOS</h2>
-          <p>Gerencie seus alunos e acompanhe o progresso.</p>
-        </div>
-        <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
-          <h2>BIBLIOTECA DE TREINOS</h2>
-          <p>Crie e edite planos de exercícios.</p>
-        </div>
-      </div>
+    <div className="brutalist-container">
+      <h1>Trainer Dashboard</h1>
+      <form action={async (formData) => {
+        'use server';
+        await createWorkout({
+          trainer_id: user!.id,
+          student_id: formData.get('student_id') as string,
+          title: formData.get('title') as string,
+          description: formData.get('description') as string,
+        });
+      }} className="card">
+        <input name="student_id" placeholder="Student ID" required />
+        <input name="title" placeholder="Workout Title" required />
+        <textarea name="description" placeholder="Description" />
+        <button type="submit">Create Workout</button>
+      </form>
     </div>
-  )
+  );
 }
