@@ -7,9 +7,10 @@
 - [x] **Track: Expansão do Workout Player (Timers de Descanso)** [Link](./tracks/workout_timers_20260516/index.md)
 - [x] **Track: Notificações Web Push (Lembretes de Treino)** [Link](./tracks/web_push_notifications_20260516/index.md)
 - [x] **Track: Visualização de Progresso (Gráficos de Evolução)** [Link](./tracks/progress_visualization_20260516/index.md)
+- [x] **Track: Sistema de Mensagens Interno (Chat Treinador-Aluno)** [Link](./tracks/internal_messaging_20260516/index.md)
 
 ## In Progress / Pending Tracks
-- [ ] **Track: Sistema de Mensagens Interno (Chat Treinador-Aluno)**
+- [ ] **Track: Exportação de Relatórios em PDF (Avaliações e Treinos)**
 
 
 

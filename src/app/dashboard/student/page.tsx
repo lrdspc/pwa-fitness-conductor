@@ -69,10 +69,15 @@ export default async function StudentDashboard() {
       </div>
 
       <section>
-        <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>EVOLUÇÃO</h2>
-        <Link href="/dashboard/student/assessments">
-          <BrutalistButton variant="secondary" style={{ width: '100%' }}>VER MINHAS AVALIAÇÕES</BrutalistButton>
-        </Link>
+        <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>SUPORTE & EVOLUÇÃO</h2>
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          <Link href="/dashboard/student/chat">
+            <BrutalistButton style={{ width: '100%' }}>CONVERSAR COM MEU TREINADOR</BrutalistButton>
+          </Link>
+          <Link href="/dashboard/student/assessments">
+            <BrutalistButton variant="secondary" style={{ width: '100%' }}>VER MINHAS AVALIAÇÕES</BrutalistButton>
+          </Link>
+        </div>
       </section>
     </div>
   );

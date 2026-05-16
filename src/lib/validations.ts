@@ -43,10 +43,7 @@ export const WorkoutSchema = z.object({
   description: z.string().optional(),
 });
 
-export const PushSubscriptionSchema = z.object({
-  endpoint: z.string().url(),
-  keys: z.object({
-    p256dh: z.string(),
-    auth: z.string(),
-  }),
+export const MessageSchema = z.object({
+  receiver_id: z.string().uuid('ID do destinatário inválido'),
+  content: z.string().min(1, 'A mensagem não pode estar vazia').max(1000, 'Mensagem muito longa'),
 });

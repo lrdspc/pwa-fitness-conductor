@@ -5,6 +5,7 @@ import AssessmentForm from './AssessmentForm';
 import { notFound } from 'next/navigation';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
+import { ChatWindow } from '@/components/ui/ChatWindow';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -13,6 +14,9 @@ interface PageProps {
 export default async function StudentDetailPage({ params }: PageProps) {
   const { id } = await params;
   const supabase = await createServerClient();
+  
+  // Get current trainer user
+  const { data: { user: trainerUser } } = await supabase.auth.getUser();
 
   // Fetch student profile
   const { data: student, error: studentError } = await supabase
@@ -50,6 +54,17 @@ export default async function StudentDetailPage({ params }: PageProps) {
             />
           </div>
         </section>
+
+        {trainerUser && (
+          <section>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>CHAT DE SUPORTE</h2>
+            <ChatWindow 
+              currentUserId={trainerUser.id} 
+              otherUserId={id} 
+              otherUserName={student.full_name || 'Aluno'} 
+            />
+          </section>
+        )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem', alignItems: 'start' }}>
