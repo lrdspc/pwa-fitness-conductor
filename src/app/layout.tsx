@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: "PWA Personal Trainer",
-  description: "Raw. Bold. Results.",
-  manifest: "/manifest.json",
+  title: 'PWA Personal Trainer',
+  description: 'Bruto. Ousado. Resultados.',
+  manifest: '/manifest.json',
 };
 
 export const viewport = {

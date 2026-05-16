@@ -27,15 +27,15 @@ vi.mock('next/navigation', () => ({
 
 test('OnboardingPage renders title and name input', () => {
   render(<OnboardingPage />)
-  expect(screen.getByText('TRAINER SETUP')).toBeInTheDocument()
-  expect(screen.getByPlaceholderText('YOUR NAME')).toBeInTheDocument()
+  expect(screen.getByText('CONFIGURAÇÃO DO TREINADOR')).toBeInTheDocument()
+  expect(screen.getByPlaceholderText('SEU NOME')).toBeInTheDocument()
 })
 
 test('OnboardingPage submits and redirects to trainer dashboard', async () => {
   render(<OnboardingPage />)
   
-  const input = screen.getByPlaceholderText('YOUR NAME')
-  const button = screen.getByRole('button', { name: /FINISH SETUP/i })
+  const input = screen.getByPlaceholderText('SEU NOME')
+  const button = screen.getByRole('button', { name: /CONCLUIR CONFIGURAÇÃO/i })
   
   fireEvent.change(input, { target: { value: 'Trainer Bob' } })
   fireEvent.click(button)

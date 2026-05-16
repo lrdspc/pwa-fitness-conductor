@@ -33,7 +33,7 @@ export default function Home() {
     if (signInError) {
       setError(signInError.message)
     } else {
-      setMessage('If an account exists, a magic link has been sent to your email.')
+      setMessage('Se houver uma conta, um link mágico foi enviado para o seu e-mail.')
     }
     setLoading(false)
   }
@@ -41,20 +41,20 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <div className={styles.loginContainer}>
-        <h1 className={styles.title}>STUDENT ACCESS</h1>
-        <p className={styles.subtitle}>Enter your email to receive a login link.</p>
+        <h1 className={styles.title}>ACESSO DO ALUNO</h1>
+        <p className={styles.subtitle}>Digite seu e-mail para receber o link de acesso.</p>
         
         <form onSubmit={handleSignIn} className={styles.form}>
           <input
             type="email"
-            placeholder="YOUR EMAIL"
+            placeholder="SEU E-MAIL"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={styles.input}
             required
           />
           <button type="submit" disabled={loading} className={styles.button}>
-            {loading ? 'SENDING...' : 'SEND MAGIC LINK'}
+            {loading ? 'ENVIANDO...' : 'ENVIAR LINK MÁGICO'}
           </button>
         </form>
 
@@ -64,7 +64,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <Link href="/login" className={styles.trainerLink}>
-          TRAINER PORTAL
+          PORTAL DO TREINADOR
         </Link>
       </footer>
     </main>

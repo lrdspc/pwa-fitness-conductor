@@ -8,21 +8,21 @@ export default function InviteStudentForm() {
 
   return (
     <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
-      <h2>INVITE STUDENT</h2>
-      <p style={{ marginBottom: '1rem' }}>Send a magic link to a new student.</p>
+      <h2>CONVIDAR ALUNO</h2>
+      <p style={{ marginBottom: '1rem' }}>Envie um link mágico para um novo aluno.</p>
       
       <form action={formAction} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <input 
           type="text" 
           name="full_name" 
-          placeholder="STUDENT NAME" 
+          placeholder="NOME DO ALUNO" 
           required 
           style={{ padding: '1rem', border: '4px solid black', fontSize: '1rem', fontWeight: 'bold' }}
         />
         <input 
           type="email" 
           name="email" 
-          placeholder="STUDENT EMAIL" 
+          placeholder="E-MAIL DO ALUNO" 
           required 
           style={{ padding: '1rem', border: '4px solid black', fontSize: '1rem', fontWeight: 'bold' }}
         />
@@ -31,7 +31,7 @@ export default function InviteStudentForm() {
           disabled={isPending}
           style={{ padding: '1rem', border: 'none', background: 'black', color: 'white', fontWeight: 'bold', cursor: 'pointer', fontSize: '1rem' }}
         >
-          {isPending ? 'SENDING...' : 'INVITE'}
+          {isPending ? 'ENVIANDO...' : 'CONVIDAR'}
         </button>
       </form>
 

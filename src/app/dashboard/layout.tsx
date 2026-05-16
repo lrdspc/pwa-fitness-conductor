@@ -42,7 +42,7 @@ export default function DashboardLayout({
   if (loading) {
     return (
       <div className={styles.loading}>
-        <h1>LOADING...</h1>
+        <h1>CARREGANDO...</h1>
       </div>
     )
   }
@@ -50,12 +50,12 @@ export default function DashboardLayout({
   return (
     <div className={styles.container}>
       <nav className={styles.nav}>
-        <div className={styles.logo}>PWA TRAINER</div>
+        <div className={styles.logo}>PWA TREINADOR</div>
         <ul className={styles.navLinks}>
-          <li>HOME</li>
-          <li>WORKOUTS</li>
-          <li>PROFILE</li>
-          <li onClick={handleLogout}>LOGOUT</li>
+          <li>INÍCIO</li>
+          <li>TREINOS</li>
+          <li>PERFIL</li>
+          <li onClick={handleLogout}>SAIR</li>
         </ul>
       </nav>
       <main className={styles.main}>

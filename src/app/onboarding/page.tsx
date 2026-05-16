@@ -20,7 +20,7 @@ export default function OnboardingPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!fullName) {
-      setError('Please provide your name.')
+      setError('Por favor, informe seu nome.')
       return
     }
 
@@ -30,7 +30,7 @@ export default function OnboardingPage() {
     const { data: { user } } = await supabase.auth.getUser()
 
     if (!user) {
-      setError('No user session found. Please log in again.')
+      setError('Sessão não encontrada. Por favor, faça login novamente.')
       setLoading(false)
       return
     }
@@ -54,14 +54,14 @@ export default function OnboardingPage() {
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>TRAINER SETUP</h1>
+      <h1 className={styles.title}>CONFIGURAÇÃO DO TREINADOR</h1>
       
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.inputGroup}>
-          <label className={styles.label}>FULL NAME</label>
+          <label className={styles.label}>NOME COMPLETO</label>
           <input
             type="text"
-            placeholder="YOUR NAME"
+            placeholder="SEU NOME"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             className={styles.input}
@@ -72,7 +72,7 @@ export default function OnboardingPage() {
         {error && <p className={styles.error}>{error}</p>}
 
         <button type="submit" disabled={loading} className={styles.button}>
-          {loading ? 'SAVING...' : 'FINISH SETUP'}
+          {loading ? 'SALVANDO...' : 'CONCLUIR CONFIGURAÇÃO'}
         </button>
       </form>
     </main>

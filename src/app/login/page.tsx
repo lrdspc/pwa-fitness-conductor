@@ -37,7 +37,7 @@ export default function LoginPage() {
       setMessage(error.message)
       setLoading(false)
     } else {
-      setMessage('Signed in! Redirecting...')
+      setMessage('Login efetuado! Redirecionando...')
       await handleRedirect()
     }
   }
@@ -50,36 +50,36 @@ export default function LoginPage() {
     if (error) {
       setMessage(error.message)
     } else {
-      setMessage('Check your email for confirmation!')
+      setMessage('Verifique seu e-mail para confirmação!')
     }
     setLoading(false)
   }
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>TRAINER PORTAL</h1>
-      <p style={{marginBottom: '2rem', fontWeight: 'bold'}}>Manage your business and students.</p>
+      <h1 className={styles.title}>PORTAL DO TREINADOR</h1>
+      <p style={{marginBottom: '2rem', fontWeight: 'bold'}}>Gerencie seu negócio e seus alunos.</p>
       <form className={styles.form}>
         <input
           type="email"
-          placeholder="EMAIL"
+          placeholder="E-MAIL"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={styles.input}
         />
         <input
           type="password"
-          placeholder="PASSWORD"
+          placeholder="SENHA"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className={styles.input}
         />
         <div className={styles.actions}>
           <button onClick={handleSignIn} disabled={loading} className={styles.button}>
-            {loading ? '...' : 'SIGN IN'}
+            {loading ? '...' : 'ENTRAR'}
           </button>
           <button onClick={handleSignUp} disabled={loading} className={styles.buttonSecondary}>
-            {loading ? '...' : 'SIGN UP'}
+            {loading ? '...' : 'CADASTRAR'}
           </button>
         </div>
         {message && <p className={styles.message}>{message}</p>}
@@ -87,7 +87,7 @@ export default function LoginPage() {
       
       <div style={{marginTop: '3rem', textAlign: 'center'}}>
         <Link href="/" style={{color: 'var(--border)', fontWeight: 'bold', textDecoration: 'none', borderBottom: '2px solid transparent'}}>
-          STUDENT? GO HERE
+          É ALUNO? CLIQUE AQUI
         </Link>
       </div>
     </main>

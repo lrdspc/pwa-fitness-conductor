@@ -30,16 +30,16 @@ vi.mock('@/lib/supabase', () => ({
 
 test('Home page renders student login elements', () => {
   render(<Home />)
-  expect(screen.getByText('STUDENT ACCESS')).toBeInTheDocument()
-  expect(screen.getByPlaceholderText('YOUR EMAIL')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: /SEND MAGIC LINK/i })).toBeInTheDocument()
-  expect(screen.getByText('TRAINER PORTAL')).toBeInTheDocument()
+  expect(screen.getByText('ACESSO DO ALUNO')).toBeInTheDocument()
+  expect(screen.getByPlaceholderText('SEU E-MAIL')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /ENVIAR LINK MÁGICO/i })).toBeInTheDocument()
+  expect(screen.getByText('PORTAL DO TREINADOR')).toBeInTheDocument()
 })
 
 test('Home page form can be submitted', () => {
   render(<Home />)
-  const input = screen.getByPlaceholderText('YOUR EMAIL')
-  const button = screen.getByRole('button', { name: /SEND MAGIC LINK/i })
+  const input = screen.getByPlaceholderText('SEU E-MAIL')
+  const button = screen.getByRole('button', { name: /ENVIAR LINK MÁGICO/i })
   
   fireEvent.change(input, { target: { value: 'student@example.com' } })
   fireEvent.click(button)

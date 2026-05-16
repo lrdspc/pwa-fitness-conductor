@@ -16,7 +16,7 @@ export async function inviteStudent(
   const fullName = formData.get('full_name') as string
 
   if (!email || !fullName) {
-    return { success: false, message: 'Email and Name are required.' }
+    return { success: false, message: 'E-mail e Nome são obrigatórios.' }
   }
 
   try {
@@ -25,7 +25,7 @@ export async function inviteStudent(
     const { data: { user }, error: userError } = await supabase.auth.getUser()
     
     if (userError || !user) {
-      return { success: false, message: 'Unauthorized. Please log in.' }
+      return { success: false, message: 'Não autorizado. Por favor, faça login.' }
     }
 
     // Verify caller is a trainer
@@ -36,7 +36,7 @@ export async function inviteStudent(
       .single()
 
     if (profile?.role !== 'trainer') {
-      return { success: false, message: 'Forbidden. Only trainers can invite students.' }
+      return { success: false, message: 'Proibido. Apenas treinadores podem convidar alunos.' }
     }
 
     // 2. Initialize Supabase Admin client
@@ -44,7 +44,7 @@ export async function inviteStudent(
     const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
     if (!adminKey) {
-      return { success: false, message: 'Server configuration error: Missing admin key.' }
+      return { success: false, message: 'Erro de configuração do servidor: Chave de admin ausente.' }
     }
 
     const supabaseAdmin = createClient(adminUrl, adminKey, {
@@ -74,13 +74,13 @@ export async function inviteStudent(
 
       if (updateError) {
         console.error('Profile Update Error:', updateError)
-        return { success: false, message: 'User invited, but failed to set role.' }
+        return { success: false, message: 'Usuário convidado, mas falha ao definir a função.' }
       }
     }
 
-    return { success: true, message: `Successfully invited ${fullName}!` }
+    return { success: true, message: `${fullName} convidado com sucesso!` }
   } catch (err) {
     console.error('Action Exception:', err)
-    return { success: false, message: 'An unexpected error occurred.' }
+    return { success: false, message: 'Ocorreu um erro inesperado.' }
   }
 }
