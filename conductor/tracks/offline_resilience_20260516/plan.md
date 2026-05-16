@@ -2,7 +2,7 @@
 
 ## Phase 1: Infrastructure
 - [x] Task: Integrate TanStack Query for data fetching and caching. (89bffe8)
-- [ ] Task: Configure PWA service worker strategies for aggressive caching.
+- [~] Task: Configure PWA service worker strategies for aggressive caching.
 
 ## Phase 2: Offline Synchronization
 - [ ] Task: Implement optimistic UI updates for workout logging.
