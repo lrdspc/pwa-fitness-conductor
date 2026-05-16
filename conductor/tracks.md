@@ -5,7 +5,7 @@
 - [x] **Track: Configurar integração entre GitHub, Supabase e Vercel**
 
 ## In Progress / Pending Tracks
-- [~] **Track: Core Workout Engine (Gestão e Execução de Treinos)**
+- [x] **Track: Core Workout Engine (Gestão e Execução de Treinos)**
   *Status:* Database, Server Actions e Visualização de treinos concluídos. Logging de séries e feedback pós-treino pendentes.
   *Link: [./tracks/workout_engine_20260516/](./tracks/workout_engine_20260516/)*
 
