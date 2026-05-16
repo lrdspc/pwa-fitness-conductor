@@ -1,4 +1,5 @@
 import { WorkoutLog } from './types';
+import { createClient } from './supabase';
 
 export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
   if (!navigator.onLine) {
@@ -6,8 +7,35 @@ export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
     localStorage.setItem('pending_sync', JSON.stringify([...pending, ...logs]));
     return;
   }
-  // Lógica real de API
-  console.log('Syncing logs...', logs);
+
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    console.error('User not authenticated, cannot sync logs');
+    return;
+  }
+
+  // Map to snake_case for Supabase
+  const dbLogs = logs.map(log => ({
+    student_id: user.id,
+    workout_id: log.workoutId,
+    exercise_id: log.exerciseId,
+    weight: log.weight,
+    reps: log.reps,
+    timestamp: log.timestamp
+  }));
+
+  const { error } = await supabase
+    .from('workout_logs')
+    .insert(dbLogs);
+
+  if (error) {
+    console.error('Error syncing logs to Supabase:', error);
+    // Optionally: Keep in localStorage to retry later
+    const pending = JSON.parse(localStorage.getItem('pending_sync') || '[]');
+    localStorage.setItem('pending_sync', JSON.stringify([...pending, ...logs]));
+  }
 };
 
 export const handleBackgroundSync = async () => {

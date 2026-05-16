@@ -79,11 +79,14 @@ export async function inviteStudent(
       return { success: false, message: inviteError.message };
     }
 
-    // 4. Update the created profile to set the role to 'student'
+    // 4. Update the created profile to set the role to 'student' and link to trainer
     if (inviteData?.user?.id) {
       const { error: updateError } = await supabaseAdmin
         .from('profiles')
-        .update({ role: 'student' })
+        .update({ 
+          role: 'student',
+          trainer_id: user.id 
+        })
         .eq('id', inviteData.user.id);
 
       if (updateError) {
