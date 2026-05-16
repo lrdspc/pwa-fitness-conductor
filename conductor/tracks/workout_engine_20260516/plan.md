@@ -6,5 +6,5 @@
 - [x] Task: Implement student view to fetch and display daily workout routine.
 
 ## Phase 2: Execution & Logging
-- [~] Task: Implement logging interface (set completion, weight, reps, notes).
+- [x] Task: Implement logging interface (set completion, weight, reps, notes). (3c77fc1)
 - [ ] Task: Create feedback/summary view post-workout.
