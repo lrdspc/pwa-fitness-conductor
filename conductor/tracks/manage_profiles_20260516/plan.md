@@ -24,4 +24,4 @@
 ## Phase 5: Verification & Polish
 - [x] Task: Add unit tests for onboarding and dashboard redirection. (3c30db8)
 - [x] Task: Verify PWA installability and offline base on new pages. (07119b1)
-- [ ] Task: Conductor - User Manual Verification 'Gestão de Perfis e Dashboard Inicial'
+- [x] Task: Conductor - User Manual Verification 'Gestão de Perfis e Dashboard Inicial'

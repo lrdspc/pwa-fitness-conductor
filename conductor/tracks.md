@@ -4,7 +4,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Gestão de Perfis e Dashboard Inicial**
+- [x] **Track: Gestão de Perfis e Dashboard Inicial**
   *Link: [./tracks/manage_profiles_20260516/](./tracks/manage_profiles_20260516/)*
 
 ---
