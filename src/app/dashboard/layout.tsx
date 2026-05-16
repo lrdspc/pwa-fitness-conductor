@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient, getUserProfile } from '@/lib/supabase/supabase'
 import styles from './dashboard.module.css'
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav'
 
 export default function DashboardLayout({
   children,
@@ -59,6 +60,7 @@ export default function DashboardLayout({
             <>
               <li><a href="/dashboard/student">MEUS TREINOS</a></li>
               <li><a href="/dashboard/student/assessments">EVOLUÇÃO</a></li>
+              <li><a href="/dashboard/student/chat">CHAT</a></li>
             </>
           )}
           {userRole === 'trainer' && (
@@ -69,10 +71,12 @@ export default function DashboardLayout({
           <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>SAIR</button></li>
         </ul>
       </nav>
+      
       <main className={styles.main}>
         {children}
       </main>
+
+      <MobileBottomNav role={userRole} onLogout={handleLogout} />
     </div>
   )
 }
-

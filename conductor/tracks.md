@@ -10,6 +10,7 @@
 - [x] **Track: Sistema de Mensagens Interno (Chat Treinador-Aluno)** [Link](./tracks/internal_messaging_20260516/index.md)
 
 ## In Progress / Pending Tracks
+- [ ] **Track: Refinamento de Design e Layout (Brutalismo Mobile-First)** [Link](./tracks/design_refinement_20260516/index.md)
 - [ ] **Track: Exportação de Relatórios em PDF (Avaliações e Treinos)**
 
 

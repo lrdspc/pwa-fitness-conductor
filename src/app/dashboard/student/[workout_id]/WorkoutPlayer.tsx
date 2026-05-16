@@ -60,6 +60,7 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
   const nextExercise = () => {
     if (currentExerciseIndex < exercises.length - 1) {
       setCurrentExerciseIndex(currentExerciseIndex + 1);
+      setIsResting(false);
     } else {
       setFinished(true);
     }
@@ -78,83 +79,90 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
 
   if (finished) {
     return (
-      <div className="card" style={{ textAlign: 'center', background: '#000', color: '#fff' }}>
-        <h2>Treino Concluído!</h2>
-        <p>Bom trabalho!</p>
-        <BrutalistButton onClick={() => window.location.href = '/dashboard/student'} variant="secondary" style={{ marginTop: '1rem' }}>
-          Voltar ao Dashboard
-        </BrutalistButton>
+      <div className="brutalist-container" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '80vh', textAlign: 'center' }}>
+        <div className="card" style={{ background: '#000', color: '#fff' }}>
+          <h2 style={{ fontSize: '3rem', marginBottom: '1rem' }}>TREINO CONCLUÍDO!</h2>
+          <p style={{ fontSize: '1.5rem', marginBottom: '2rem' }}>BOM TRABALHO, GUERREIRO.</p>
+          <BrutalistButton onClick={() => window.location.href = '/dashboard/student'} variant="secondary" style={{ width: '100%' }}>
+            VOLTAR AO DASHBOARD
+          </BrutalistButton>
+        </div>
       </div>
     );
   }
 
   if (isResting) {
     return (
-      <div className="card" style={{ textAlign: 'center', backgroundColor: '#39FF14', border: '8px solid black' }}>
-        <h2 style={{ fontSize: '3rem', margin: '1rem 0' }}>DESCANSO</h2>
-        <div style={{ fontSize: '6rem', fontWeight: '900', margin: '2rem 0', fontFamily: 'monospace' }}>
+      <div style={{ position: 'fixed', inset: 0, backgroundColor: '#39FF14', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '2rem' }}>
+        <h2 style={{ fontSize: 'clamp(2rem, 10vw, 5rem)', marginBottom: '1rem', border: '8px solid black', padding: '0.5rem 1.5rem', background: '#000', color: '#39FF14' }}>DESCANSO</h2>
+        <div style={{ fontSize: 'clamp(4rem, 25vw, 12rem)', fontWeight: '900', fontFamily: 'Impact, sans-serif', color: '#000' }}>
           {Math.floor(restTimeRemaining / 60)}:{(restTimeRemaining % 60).toString().padStart(2, '0')}
         </div>
-        <p style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Prepare-se para a próxima série!</p>
-        <BrutalistButton onClick={() => setIsResting(false)} style={{ marginTop: '2rem', width: '100%' }}>
-          Pular Descanso
+        <p style={{ fontWeight: 'bold', fontSize: '1.25rem', marginTop: '1rem', textAlign: 'center', textTransform: 'uppercase' }}>Respire. Prepare-se para a próxima série.</p>
+        <BrutalistButton onClick={() => setIsResting(false)} variant="secondary" style={{ marginTop: '3rem', width: '100%', maxWidth: '400px' }}>
+          PULAR DESCANSO
         </BrutalistButton>
       </div>
     );
   }
 
   return (
-    <div className="card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center' }}>
-        <span style={{ fontWeight: 'bold' }}>Exercício {currentExerciseIndex + 1} de {exercises.length}</span>
-        {currentExercise.exercises.video_url && (
-          <button 
-            onClick={() => setShowVideo(true)}
-            style={{ 
-              background: '#000', 
-              color: '#fff', 
-              padding: '0.5rem 1rem', 
-              fontSize: '0.75rem', 
-              fontWeight: 'bold', 
-              border: 'none', 
-              cursor: 'pointer' 
-            }}
-          >
-            VER EXECUÇÃO
-          </button>
-        )}
-      </div>
-      
-      <h2 style={{ fontSize: '2rem', margin: '0 0 1rem 0' }}>{currentExercise.exercises.name}</h2>
-      
-      <div style={{ background: '#f4f4f0', padding: '1rem', border: '2px solid #000', marginBottom: '1.5rem' }}>
-        <p style={{ margin: '0 0 0.5rem 0' }}><strong>Séries Meta:</strong> {currentExercise.sets}</p>
-        <p style={{ margin: '0 0 0.5rem 0' }}><strong>Reps Meta:</strong> {currentExercise.reps}</p>
-        <p style={{ margin: '0' }}><strong>Carga Sugerida:</strong> {currentExercise.weight_kg ? `${currentExercise.weight_kg}kg` : 'Peso Corporal'}</p>
-      </div>
+    <div className="brutalist-container">
+      <div className="card" style={{ padding: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem', alignItems: 'center' }}>
+          <span className="badge">EXERCÍCIO {currentExerciseIndex + 1} DE {exercises.length}</span>
+          {currentExercise.exercises.video_url && (
+            <BrutalistButton 
+              onClick={() => setShowVideo(true)}
+              style={{ padding: '0.5rem 1rem', fontSize: '0.75rem' }}
+              variant="secondary"
+            >
+              VÍDEO
+            </BrutalistButton>
+          )}
+        </div>
+        
+        <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', marginBottom: '1.5rem' }}>{currentExercise.exercises.name}</h2>
+        
+        <div style={{ background: '#000', color: '#fff', padding: '1rem', border: '4px solid #000', marginBottom: '2rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div>
+            <label style={{ color: '#39FF14', marginBottom: '0.25rem' }}>META</label>
+            <div style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>{currentExercise.sets}S x {currentExercise.reps}R</div>
+          </div>
+          <div>
+            <label style={{ color: '#39FF14', marginBottom: '0.25rem' }}>CARGA</label>
+            <div style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>{currentExercise.weight_kg ? `${currentExercise.weight_kg}KG` : 'CORPO'}</div>
+          </div>
+        </div>
 
-      <div style={{ marginBottom: '1.5rem' }}>
-        <h3>Registrar Série</h3>
         <form onSubmit={(e) => {
           e.preventDefault();
           const form = e.target as HTMLFormElement;
           const w = parseFloat((form.elements.namedItem('weight') as HTMLInputElement).value);
           const r = parseInt((form.elements.namedItem('reps') as HTMLInputElement).value);
           logSet(w, r);
-        }} className="exercise-row">
-          <input type="number" name="weight" placeholder="Carga (kg)" required step="0.5" defaultValue={currentExercise.weight_kg} />
-          <input type="number" name="reps" placeholder="Reps Feitas" required min="1" />
-          <button type="submit" className="brutalist-button primary" style={{ gridColumn: 'span 2' }}>Registrar Série</button>
+        }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div className="form-group">
+              <label>CARGA USADA</label>
+              <input type="number" name="weight" placeholder="KG" required step="0.5" defaultValue={currentExercise.weight_kg} />
+            </div>
+            <div className="form-group">
+              <label>REPS FEITAS</label>
+              <input type="number" name="reps" placeholder="REPS" required min="1" />
+            </div>
+          </div>
+          <BrutalistButton type="submit" variant="primary" style={{ marginBottom: '1.5rem' }}>REGISTRAR SÉRIE</BrutalistButton>
         </form>
-      </div>
 
-      <div style={{ display: 'flex', gap: '1rem' }}>
-        <BrutalistButton onClick={prevExercise} disabled={currentExerciseIndex === 0} variant="secondary" style={{ flex: 1 }}>
-          Anterior
-        </BrutalistButton>
-        <BrutalistButton onClick={nextExercise} variant="primary" style={{ flex: 1 }}>
-          {currentExerciseIndex === exercises.length - 1 ? 'Finalizar Treino' : 'Próximo Exercício'}
-        </BrutalistButton>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <BrutalistButton onClick={prevExercise} disabled={currentExerciseIndex === 0} variant="secondary" style={{ flex: 1 }}>
+            ANTERIOR
+          </BrutalistButton>
+          <BrutalistButton onClick={nextExercise} variant="secondary" style={{ flex: 1 }}>
+            {currentExerciseIndex === exercises.length - 1 ? 'FINALIZAR' : 'PRÓXIMO'}
+          </BrutalistButton>
+        </div>
       </div>
 
       {showVideo && currentExercise.exercises.video_url && (
