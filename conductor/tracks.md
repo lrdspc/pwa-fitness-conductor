@@ -5,7 +5,7 @@
 - [x] **Track: Configurar integração entre GitHub, Supabase e Vercel**
 
 ## In Progress / Pending Tracks
-- [ ] **Track: Robustez Offline-First e Sincronização**
+- [~] **Track: Robustez Offline-First e Sincronização**
   *Status:* Infraestrutura instalada. Lógica de sincronização real pendente.
   *Link: [./tracks/offline_resilience_20260516/](./tracks/offline_resilience_20260516/)*
 
