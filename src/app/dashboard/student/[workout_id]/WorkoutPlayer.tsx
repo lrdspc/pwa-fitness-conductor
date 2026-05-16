@@ -4,11 +4,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import { syncWorkoutLogs } from '@/lib/sync-manager';
 import { ExerciseEntry, WorkoutLog } from '@/lib/types';
+import { ExerciseVideoModal } from '@/components/ui/ExerciseVideoModal';
 
 export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: string, exercises: ExerciseEntry[] }) {
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const queryClient = useQueryClient();
   const [finished, setFinished] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
 
   const mutation = useMutation({
     mutationFn: syncWorkoutLogs,
@@ -68,8 +70,24 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
 
   return (
     <div className="card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center' }}>
         <span style={{ fontWeight: 'bold' }}>Exercise {currentExerciseIndex + 1} of {exercises.length}</span>
+        {currentExercise.exercises.video_url && (
+          <button 
+            onClick={() => setShowVideo(true)}
+            style={{ 
+              background: '#000', 
+              color: '#fff', 
+              padding: '0.5rem 1rem', 
+              fontSize: '0.75rem', 
+              fontWeight: 'bold', 
+              border: 'none', 
+              cursor: 'pointer' 
+            }}
+          >
+            VER EXECUÇÃO
+          </button>
+        )}
       </div>
       
       <h2 style={{ fontSize: '2rem', margin: '0 0 1rem 0' }}>{currentExercise.exercises.name}</h2>
@@ -103,6 +121,13 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
           {currentExerciseIndex === exercises.length - 1 ? 'Finish Workout' : 'Next Exercise'}
         </BrutalistButton>
       </div>
+
+      {showVideo && currentExercise.exercises.video_url && (
+        <ExerciseVideoModal 
+          videoUrl={currentExercise.exercises.video_url} 
+          onClose={() => setShowVideo(false)} 
+        />
+      )}
     </div>
   );
 }
