@@ -1,0 +1,45 @@
+'use client'
+
+import { useActionState } from 'react'
+import { inviteStudent } from '@/app/actions/invite-student'
+
+export default function InviteStudentForm() {
+  const [state, formAction, isPending] = useActionState(inviteStudent, null)
+
+  return (
+    <div style={{ border: '6px solid black', padding: '2rem', background: 'white' }}>
+      <h2>INVITE STUDENT</h2>
+      <p style={{ marginBottom: '1rem' }}>Send a magic link to a new student.</p>
+      
+      <form action={formAction} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <input 
+          type="text" 
+          name="full_name" 
+          placeholder="STUDENT NAME" 
+          required 
+          style={{ padding: '1rem', border: '4px solid black', fontSize: '1rem', fontWeight: 'bold' }}
+        />
+        <input 
+          type="email" 
+          name="email" 
+          placeholder="STUDENT EMAIL" 
+          required 
+          style={{ padding: '1rem', border: '4px solid black', fontSize: '1rem', fontWeight: 'bold' }}
+        />
+        <button 
+          type="submit" 
+          disabled={isPending}
+          style={{ padding: '1rem', border: 'none', background: 'black', color: 'white', fontWeight: 'bold', cursor: 'pointer', fontSize: '1rem' }}
+        >
+          {isPending ? 'SENDING...' : 'INVITE'}
+        </button>
+      </form>
+
+      {state && (
+        <div style={{ marginTop: '1rem', padding: '1rem', background: state.success ? '#39FF14' : 'red', color: state.success ? 'black' : 'white', fontWeight: 'bold' }}>
+          {state.message}
+        </div>
+      )}
+    </div>
+  )
+}
