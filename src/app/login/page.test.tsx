@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
-import { LoginPage } from './page'
+import LoginPage from './page'
 
 // Mock Supabase
 vi.mock('@/lib/supabase', () => ({

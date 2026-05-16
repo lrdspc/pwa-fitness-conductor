@@ -1,5 +1,12 @@
 import { createBrowserClient } from '@supabase/ssr';
 
+export type Profile = {
+  id: string;
+  updated_at: string | null;
+  full_name: string | null;
+  role: 'trainer' | 'student' | null;
+};
+
 /**
  * Creates a Supabase browser client.
  * @return {ReturnType<typeof createBrowserClient>} The initialized Supabase client.

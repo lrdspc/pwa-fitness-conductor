@@ -6,3 +6,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [ ] **Track: Gestão de Perfis e Dashboard Inicial**
   *Link: [./tracks/manage_profiles_20260516/](./tracks/manage_profiles_20260516/)*
+
+---
+
+- [~] **Track: Configurar integração entre GitHub, Supabase e Vercel**
+  *Link: [./tracks/setup_integrations_20260516/](./tracks/setup_integrations_20260516/)*

@@ -1,0 +1,8 @@
+{
+  "track_id": "setup_integrations_20260516",
+  "type": "setup",
+  "status": "new",
+  "created_at": "2026-05-16T17:00:00Z",
+  "updated_at": "2026-05-16T17:00:00Z",
+  "description": "Configurar integração entre GitHub, Supabase e Vercel"
+}

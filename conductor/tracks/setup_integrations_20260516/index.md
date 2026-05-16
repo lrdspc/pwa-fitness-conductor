@@ -1,4 +1,4 @@
-# Track setup_auth_20260516 Context
+# Track Index
 
 - [Specification](./spec.md)
 - [Implementation Plan](./plan.md)

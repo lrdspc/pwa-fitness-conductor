@@ -1,7 +1,7 @@
 # Implementation Plan - Gestão de Perfis e Dashboard Inicial
 
 ## Phase 1: Database Schema & Profiles
-- [ ] Task: Define and apply SQL for `profiles` table.
+- [~] Task: Define and apply SQL for `profiles` table.
     - [ ] Create table with `id` (FK to auth.users), `role` (enum: trainer, student), `full_name`.
     - [ ] Set up Row Level Security (RLS) policies.
 - [ ] Task: Update Supabase client or helpers to handle profile retrieval.

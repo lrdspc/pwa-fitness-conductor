@@ -8,7 +8,7 @@ import styles from './login.module.css'
  * The login page component.
  * @return {JSX.Element} The rendered login page.
  */
-export function LoginPage() {
+export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -67,5 +67,3 @@ export function LoginPage() {
     </main>
   );
 }
-
-export default LoginPage;
