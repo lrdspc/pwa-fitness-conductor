@@ -9,7 +9,7 @@ export type Profile = {
 
 /**
  * Creates a Supabase browser client.
- * @return {ReturnType<typeof createBrowserClient>} The initialized Supabase client.
+ * @return The initialized Supabase client.
  * @throws {Error} If environment variables are missing.
  */
 export function createClient() {

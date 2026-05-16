@@ -6,7 +6,7 @@ import styles from './login.module.css'
 
 /**
  * The login page component.
- * @return {JSX.Element} The rendered login page.
+ * @return The rendered login page.
  */
 export default function LoginPage() {
   const [email, setEmail] = useState('');

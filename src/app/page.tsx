@@ -2,7 +2,7 @@ import styles from "./page.module.css";
 
 /**
  * The landing page of the application.
- * @return {JSX.Element} The rendered home page.
+ * @return The rendered home page.
  */
 export default function Home() {
   return (
