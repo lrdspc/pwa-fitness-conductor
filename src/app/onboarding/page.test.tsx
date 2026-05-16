@@ -1,37 +1,50 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import OnboardingPage from './page'
 
 // Mock Supabase
+const mockUpsert = vi.fn(() => Promise.resolve({ error: null }))
+const mockGetUser = vi.fn(() => Promise.resolve({ data: { user: { id: '123' } }, error: null }))
+
 vi.mock('@/lib/supabase', () => ({
   createClient: () => ({
     auth: {
-      getUser: vi.fn(() => Promise.resolve({ data: { user: { id: '123' } }, error: null })),
+      getUser: mockGetUser,
     },
-    from: vi.fn(() => ({
-      upsert: vi.fn(() => Promise.resolve({ error: null })),
-    })),
+    from: () => ({
+      upsert: mockUpsert,
+    }),
   }),
 }))
 
 // Mock useRouter
+const mockPush = vi.fn()
 vi.mock('next/navigation', () => ({
   useRouter: () => ({
-    push: vi.fn(),
+    push: mockPush,
   }),
 }))
 
-test('OnboardingPage renders title and inputs', () => {
+test('OnboardingPage renders title and name input', () => {
   render(<OnboardingPage />)
-  expect(screen.getByText('WHO ARE YOU?')).toBeInTheDocument()
+  expect(screen.getByText('TRAINER SETUP')).toBeInTheDocument()
   expect(screen.getByPlaceholderText('YOUR NAME')).toBeInTheDocument()
-  expect(screen.getByText('TRAINER')).toBeInTheDocument()
-  expect(screen.getByText('STUDENT')).toBeInTheDocument()
 })
 
-test('OnboardingPage can select a role', () => {
+test('OnboardingPage submits and redirects to trainer dashboard', async () => {
   render(<OnboardingPage />)
-  const trainerCard = screen.getByText('TRAINER').parentElement!
-  fireEvent.click(trainerCard)
-  expect(trainerCard).toHaveClass(/roleCardSelected/)
+  
+  const input = screen.getByPlaceholderText('YOUR NAME')
+  const button = screen.getByRole('button', { name: /FINISH SETUP/i })
+  
+  fireEvent.change(input, { target: { value: 'Trainer Bob' } })
+  fireEvent.click(button)
+  
+  await waitFor(() => {
+    expect(mockUpsert).toHaveBeenCalledWith(expect.objectContaining({
+      full_name: 'Trainer Bob',
+      role: 'trainer'
+    }))
+    expect(mockPush).toHaveBeenCalledWith('/dashboard/trainer')
+  })
 })

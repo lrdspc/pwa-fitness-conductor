@@ -6,12 +6,11 @@ import { createClient } from '@/lib/supabase'
 import styles from './onboarding.module.css'
 
 /**
- * The onboarding page for role selection and profile setup.
+ * The onboarding page for trainer profile setup.
  * @return The rendered onboarding page.
  */
 export default function OnboardingPage() {
   const [fullName, setFullName] = useState('')
-  const [role, setRole] = useState<'trainer' | 'student' | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   
@@ -20,8 +19,8 @@ export default function OnboardingPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!fullName || !role) {
-      setError('Please provide your name and select a role.')
+    if (!fullName) {
+      setError('Please provide your name.')
       return
     }
 
@@ -41,7 +40,7 @@ export default function OnboardingPage() {
       .upsert({
         id: user.id,
         full_name: fullName,
-        role,
+        role: 'trainer', // Only trainers use this flow now
         updated_at: new Date().toISOString(),
       })
 
@@ -49,13 +48,13 @@ export default function OnboardingPage() {
       setError(upsertError.message)
       setLoading(false)
     } else {
-      router.push(`/dashboard/${role}`)
+      router.push('/dashboard/trainer')
     }
   }
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>WHO ARE YOU?</h1>
+      <h1 className={styles.title}>TRAINER SETUP</h1>
       
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.inputGroup}>
@@ -68,26 +67,6 @@ export default function OnboardingPage() {
             className={styles.input}
             required
           />
-        </div>
-
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>SELECT YOUR PATH</label>
-          <div className={styles.roles}>
-            <div
-              className={`${styles.roleCard} ${role === 'trainer' ? styles.roleCardSelected : ''}`}
-              onClick={() => setRole('trainer')}
-            >
-              <h3>TRAINER</h3>
-              <p>Create workouts & manage students.</p>
-            </div>
-            <div
-              className={`${styles.roleCard} ${role === 'student' ? styles.roleCardSelected : ''}`}
-              onClick={() => setRole('student')}
-            >
-              <h3>STUDENT</h3>
-              <p>Execute plans & track results.</p>
-            </div>
-          </div>
         </div>
 
         {error && <p className={styles.error}>{error}</p>}
