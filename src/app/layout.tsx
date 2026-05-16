@@ -18,11 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#000000" />
-      </head>
+    <html lang="pt-BR">
       <body>
         <QueryProvider>
           {children}
@@ -31,3 +27,4 @@ export default function RootLayout({
     </html>
   );
 }
+

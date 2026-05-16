@@ -18,7 +18,10 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
   color: var(--text-color);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
+
 
 .brutalist-container {
   padding: 2rem;
