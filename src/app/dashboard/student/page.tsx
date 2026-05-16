@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase-server';
+import Link from 'next/link';
 
 export default async function StudentWorkoutPage() {
   const supabase = createClient();
@@ -13,15 +14,20 @@ export default async function StudentWorkoutPage() {
   return (
     <div className="brutalist-container">
       <h1>My Workouts</h1>
+      {workouts?.length === 0 && <p>No workouts assigned yet.</p>}
+      
       {workouts?.map(workout => (
         <div key={workout.id} className="card">
           <h2>{workout.title}</h2>
           <p>{workout.description}</p>
-          <ul>
+          <ul style={{ marginBottom: '1.5rem' }}>
             {workout.workout_exercises.map((ex: any) => (
-              <li key={ex.id}>{ex.exercises.name} - {ex.sets} sets of {ex.reps}</li>
+              <li key={ex.id}><strong>{ex.exercises.name}</strong> - {ex.sets} sets of {ex.reps}</li>
             ))}
           </ul>
+          <Link href={`/dashboard/student/${workout.id}`}>
+            <button className="brutalist-button primary">Start Workout</button>
+          </Link>
         </div>
       ))}
     </div>
