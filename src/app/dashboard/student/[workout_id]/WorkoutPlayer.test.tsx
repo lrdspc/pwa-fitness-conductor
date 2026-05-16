@@ -17,6 +17,7 @@ const mockExercises = [
     sets: 3,
     reps: 10,
     weight_kg: 50,
+    order_index: 0,
     exercises: { name: 'Bench Press' }
   }
 ];
