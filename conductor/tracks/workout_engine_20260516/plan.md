@@ -7,4 +7,4 @@
 
 ## Phase 2: Execution & Logging
 - [x] Task: Implement logging interface (set completion, weight, reps, notes). (3c77fc1)
-- [ ] Task: Create feedback/summary view post-workout.
+- [~] Task: Create feedback/summary view post-workout.
