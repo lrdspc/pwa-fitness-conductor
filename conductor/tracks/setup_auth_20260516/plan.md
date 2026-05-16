@@ -1,7 +1,7 @@
 # Implementation Plan - Configuração do Projeto PWA e Autenticação de Usuários
 
 ## Phase 1: Project Scaffolding & PWA Configuration
-- [ ] Task: Initialize Next.js project with TypeScript and Vanilla CSS.
+- [~] Task: Initialize Next.js project with TypeScript and Vanilla CSS.
     - [ ] Run `npx create-next-app@latest` with recommended settings.
     - [ ] Clean up boilerplate code.
 - [ ] Task: Configure PWA manifest and service worker.

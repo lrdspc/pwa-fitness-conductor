@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Configuração do Projeto PWA e Autenticação de Usuários**
+- [~] **Track: Configuração do Projeto PWA e Autenticação de Usuários**
   *Link: [./tracks/setup_auth_20260516/](./tracks/setup_auth_20260516/)*

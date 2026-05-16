@@ -1,0 +1,48 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.title {
+  font-size: 5rem;
+  line-height: 0.9;
+  border-bottom: 10px solid var(--foreground);
+  padding-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  border: 5px solid var(--border);
+  padding: 1.5rem;
+  transition: transform 0.1s;
+}
+
+.card:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 10px 10px 0 var(--border);
+}
+
+.card h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 3rem;
+  }
+  .subtitle {
+    font-size: 1.5rem;
+  }
+}
