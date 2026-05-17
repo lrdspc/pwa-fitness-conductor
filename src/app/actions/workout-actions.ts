@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { WorkoutSchema, WorkoutExerciseSchema } from '@/lib/validations';
+import { sendPushNotification } from './notification-actions';
 
 export async function createWorkout(data: unknown) {
   try {
@@ -14,7 +15,7 @@ export async function createWorkout(data: unknown) {
 
     const { data: profile } = await supabase
       .from('profiles')
-      .select('role')
+      .select('role, full_name')
       .eq('id', user.id)
       .single();
 
@@ -32,6 +33,14 @@ export async function createWorkout(data: unknown) {
       .single();
 
     if (error) throw error;
+
+    // Send push notification to the student
+    await sendPushNotification(validated.student_id, {
+      title: 'Novo Treino Disponível!',
+      body: `Seu treinador ${profile.full_name || ''} adicionou o treino: ${validated.title}.`,
+      url: `/dashboard/student/${workout.id}`
+    });
+
     return workout;
   } catch (error) {
     if (error instanceof z.ZodError) {

@@ -9,7 +9,6 @@ export function MobileBottomNav({ role, onLogout }: { role: 'trainer' | 'student
   const pathname = usePathname();
 
   const navItems = role === 'student' ? [
-    { label: 'Início', icon: <Home size={24} />, href: '/dashboard/student' },
     { label: 'Treinos', icon: <Dumbbell size={24} />, href: '/dashboard/student' }, // Link to dashboard which lists workouts
     { label: 'Evolução', icon: <BarChart2 size={24} />, href: '/dashboard/student/assessments' },
     { label: 'Chat', icon: <MessageSquare size={24} />, href: '/dashboard/student/chat' },

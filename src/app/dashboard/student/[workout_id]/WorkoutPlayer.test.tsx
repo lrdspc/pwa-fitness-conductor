@@ -18,12 +18,21 @@ const mockExercises = [
     reps: 10,
     weight_kg: 50,
     order_index: 0,
+    rest_seconds: 60,
     exercises: { 
       name: 'Bench Press',
       video_url: 'https://youtube.com/watch?v=mock'
     }
   }
 ];
+
+// Mock useRouter
+const mockPush = vi.fn();
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: mockPush,
+  }),
+}));
 
 describe('WorkoutPlayer', () => {
   it('renders correctly with given exercises', () => {
@@ -33,17 +42,17 @@ describe('WorkoutPlayer', () => {
       </QueryClientProvider>
     );
     expect(screen.getByText('Bench Press')).toBeDefined();
-    expect(screen.getByText('VER EXECUÇÃO')).toBeDefined();
+    expect(screen.getByText('VÍDEO')).toBeDefined();
   });
 
-  it('opens video modal when clicking VER EXECUÇÃO', () => {
+  it('opens video modal when clicking VÍDEO', () => {
     render(
       <QueryClientProvider client={queryClient}>
         <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
       </QueryClientProvider>
     );
     
-    const videoButton = screen.getByText('VER EXECUÇÃO');
+    const videoButton = screen.getByText('VÍDEO');
     fireEvent.click(videoButton);
     
     expect(screen.getByText('FECHAR')).toBeDefined();
@@ -56,9 +65,9 @@ describe('WorkoutPlayer', () => {
       </QueryClientProvider>
     );
     
-    const weightInput = screen.getByPlaceholderText('Carga (kg)');
-    const repsInput = screen.getByPlaceholderText('Reps Feitas');
-    const logButton = screen.getByRole('button', { name: 'Registrar Série' });
+    const weightInput = screen.getByPlaceholderText('KG');
+    const repsInput = screen.getByPlaceholderText('REPS');
+    const logButton = screen.getByRole('button', { name: 'REGISTRAR SÉRIE' });
 
     fireEvent.change(weightInput, { target: { value: '60' } });
     fireEvent.change(repsInput, { target: { value: '8' } });
@@ -66,7 +75,7 @@ describe('WorkoutPlayer', () => {
     fireEvent.click(logButton);
     
     expect(screen.getByText('DESCANSO')).toBeDefined();
-    expect(screen.getByText('Pular Descanso')).toBeDefined();
+    expect(screen.getByText('PULAR DESCANSO')).toBeDefined();
   });
 
   it('handles empty exercises list', () => {
@@ -81,7 +90,7 @@ describe('WorkoutPlayer', () => {
   it('navigates and finishes workout', () => {
     const multiExercises = [
       ...mockExercises,
-      { exercise_id: '2', sets: 3, reps: 10, weight_kg: 50, order_index: 1, exercises: { name: 'Squat' } }
+      { exercise_id: '2', sets: 3, reps: 10, weight_kg: 50, order_index: 1, rest_seconds: 60, exercises: { name: 'Squat' } }
     ];
 
     render(
@@ -94,23 +103,21 @@ describe('WorkoutPlayer', () => {
     expect(screen.getByText('Bench Press')).toBeDefined();
     
     // Next Exercise
-    fireEvent.click(screen.getByText('Próximo Exercício'));
+    fireEvent.click(screen.getByText('PRÓXIMO'));
     expect(screen.getByText('Squat')).toBeDefined();
 
     // Previous Exercise
-    fireEvent.click(screen.getByText('Anterior'));
+    fireEvent.click(screen.getByText('ANTERIOR'));
     expect(screen.getByText('Bench Press')).toBeDefined();
 
     // Finish Workout
-    fireEvent.click(screen.getByText('Próximo Exercício')); // Go to squat
-    fireEvent.click(screen.getByText('Finalizar Treino')); // Finish
+    fireEvent.click(screen.getByText('PRÓXIMO')); // Go to squat
+    fireEvent.click(screen.getByText('FINALIZAR')); // Finish
 
-    expect(screen.getByText('Treino Concluído!')).toBeDefined();
+    expect(screen.getByText('TREINO CONCLUÍDO!')).toBeDefined();
 
     // Test back to dashboard button
-    const locationSpy = vi.spyOn(window, 'location', 'get').mockReturnValue({ href: '' } as any);
-    fireEvent.click(screen.getByText('Voltar ao Dashboard'));
-    expect(window.location.href).toBe('/dashboard/student');
-    locationSpy.mockRestore();
+    fireEvent.click(screen.getByText('VOLTAR AO DASHBOARD'));
+    expect(mockPush).toHaveBeenCalledWith('/dashboard/student');
   });
 });

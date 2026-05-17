@@ -35,7 +35,10 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   /* config options here */
-  turbopack: {},
+  webpack: (config) => {
+    config.cache = false;
+    return config;
+  },
 };
 
 export default withPWA(nextConfig);

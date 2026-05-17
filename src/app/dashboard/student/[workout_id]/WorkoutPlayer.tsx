@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import { syncWorkoutLogs } from '@/lib/utils/sync-manager';
@@ -9,6 +10,7 @@ import { ExerciseVideoModal } from '@/components/ui/ExerciseVideoModal';
 export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: string, exercises: ExerciseEntry[] }) {
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const queryClient = useQueryClient();
+  const router = useRouter();
   const [finished, setFinished] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   
@@ -83,7 +85,7 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
         <div className="card" style={{ background: '#000', color: '#fff' }}>
           <h2 style={{ fontSize: '3rem', marginBottom: '1rem' }}>TREINO CONCLUÍDO!</h2>
           <p style={{ fontSize: '1.5rem', marginBottom: '2rem' }}>BOM TRABALHO, GUERREIRO.</p>
-          <BrutalistButton onClick={() => window.location.href = '/dashboard/student'} variant="secondary" style={{ width: '100%' }}>
+          <BrutalistButton onClick={() => router.push('/dashboard/student')} variant="secondary" style={{ width: '100%' }}>
             VOLTAR AO DASHBOARD
           </BrutalistButton>
         </div>
@@ -135,12 +137,13 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
           </div>
         </div>
 
-        <form onSubmit={(e) => {
+        <form key={currentExerciseIndex} onSubmit={(e) => {
           e.preventDefault();
           const form = e.target as HTMLFormElement;
           const w = parseFloat((form.elements.namedItem('weight') as HTMLInputElement).value);
           const r = parseInt((form.elements.namedItem('reps') as HTMLInputElement).value);
           logSet(w, r);
+          form.reset();
         }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
             <div className="form-group">

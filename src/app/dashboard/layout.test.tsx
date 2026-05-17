@@ -27,6 +27,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({
     push: mockPush,
   }),
+  usePathname: () => '/dashboard',
 }))
 
 test('DashboardLayout redirects to login if no session', async () => {

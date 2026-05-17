@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient, getUserProfile } from '@/lib/supabase/supabase'
@@ -55,17 +56,17 @@ export default function DashboardLayout({
       <nav className={styles.nav}>
         <div className={styles.logo}>PWA TREINADOR</div>
         <ul className={styles.navLinks}>
-          <li><a href="/dashboard">INÍCIO</a></li>
+          <li><Link href="/dashboard">INÍCIO</Link></li>
           {userRole === 'student' && (
             <>
-              <li><a href="/dashboard/student">MEUS TREINOS</a></li>
-              <li><a href="/dashboard/student/assessments">EVOLUÇÃO</a></li>
-              <li><a href="/dashboard/student/chat">CHAT</a></li>
+              <li><Link href="/dashboard/student">MEUS TREINOS</Link></li>
+              <li><Link href="/dashboard/student/assessments">EVOLUÇÃO</Link></li>
+              <li><Link href="/dashboard/student/chat">CHAT</Link></li>
             </>
           )}
           {userRole === 'trainer' && (
             <>
-              <li><a href="/dashboard/trainer">ALUNOS</a></li>
+              <li><Link href="/dashboard/trainer">ALUNOS</Link></li>
             </>
           )}
           <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>SAIR</button></li>

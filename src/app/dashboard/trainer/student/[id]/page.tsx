@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
 import { ChatWindow } from '@/components/ui/ChatWindow';
+import { ExportPdfButton } from '@/components/ui/ExportPdfButton';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -33,8 +34,11 @@ export default async function StudentDetailPage({ params }: PageProps) {
   const chartData = history ? formatMetricsForCharts(history) : [];
 
   return (
-    <div className="brutalist-container">
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>ALUNO: {student.full_name?.toUpperCase()}</h1>
+    <div className="brutalist-container printable-report">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <h1 style={{ fontSize: '2.5rem', margin: 0 }}>ALUNO: {student.full_name?.toUpperCase()}</h1>
+        <ExportPdfButton />
+      </div>
       
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', marginBottom: '3rem' }}>
         <section>
