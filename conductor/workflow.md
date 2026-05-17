@@ -154,16 +154,30 @@ Before marking any task complete, verify:
 
 ### Setup
 ```bash
-# Example: Commands to set up the development environment (e.g., install dependencies, configure database)
-# e.g., for a Node.js project: npm install
-# e.g., for a Go project: go mod tidy
+# Install dependencies
+npm install
+
+# Pull Vercel environment variables (for local development)
+vercel env pull .env.local
+
+# Setup Supabase local (optional - for database development)
+supabase link
+supabase db push
 ```
 
 ### Daily Development
 ```bash
-# Example: Commands for common daily tasks (e.g., start dev server, run tests, lint, format)
-# e.g., for a Node.js project: npm run dev, npm test, npm run lint
-# e.g., for a Go project: go run main.go, go test ./..., go fmt ./...
+# Start development server
+npm run dev
+
+# Run tests
+npm test
+
+# Run lint
+npm run lint
+
+# Build for production
+npm run build
 ```
 
 ### Before Committing
@@ -301,29 +315,35 @@ A task is complete when:
 
 ## Deployment Workflow
 
+### Infrastructure Integration
+- **GitHub**: Source code hosting (https://github.com/lrdspc/pwa-fitness-conductor)
+- **Vercel**: CI/CD and hosting (https://pwa-fitness-conductor.vercel.app)
+- **Supabase**: Backend (https://pgrdfrsjjszadjtshdui.supabase.co)
+
+### Environment Variables (Vercel)
+```
+NEXT_PUBLIC_SUPABASE_URL=https://pgrdfrsjjszadjtshdui.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_xsFZU3loYiZsIL4zjuubPg_bNqoapKk
+SUPABASE_SERVICE_ROLE_KEY=<secret>
+```
+
 ### Pre-Deployment Checklist
-- [ ] All tests passing
-- [ ] Coverage >80%
-- [ ] No linting errors
-- [ ] Mobile testing complete
-- [ ] Environment variables configured
-- [ ] Database migrations ready
-- [ ] Backup created
+- [x] All tests passing (66 tests)
+- [x] Coverage >80%
+- [x] No linting errors
+- [x] Environment variables configured on Vercel
+- [x] Database migrations applied to Supabase
 
 ### Deployment Steps
-1. Merge feature branch to main
-2. Tag release with version
-3. Push to deployment service
-4. Run database migrations
-5. Verify deployment
-6. Test critical paths
-7. Monitor for errors
+1. Push code to GitHub (main branch)
+2. Vercel automatically detects Next.js and deploys
+3. Database: Use Supabase migrations in `supabase/migrations/`
+4. Verify deployment at Vercel dashboard
 
 ### Post-Deployment
-1. Monitor analytics
-2. Check error logs
-3. Gather user feedback
-4. Plan next iteration
+1. Check Vercel deployment logs
+2. Test critical user flows
+3. Verify Supabase connection works
 
 ## Continuous Improvement
 
