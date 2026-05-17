@@ -1,5 +1,14 @@
 -- 1. Add trainer_id to profiles for easier student management
-ALTER TABLE public.profiles ADD COLUMN trainer_id UUID REFERENCES public.profiles(id);
+-- (Already added in 001_create_profiles.sql, kept here for backward compatibility)
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_name = 'profiles' AND column_name = 'trainer_id'
+  ) THEN
+    ALTER TABLE public.profiles ADD COLUMN trainer_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL;
+  END IF;
+END $$;
 
 -- 2. Create Workout Logs table to store execution data
 CREATE TABLE public.workout_logs (
