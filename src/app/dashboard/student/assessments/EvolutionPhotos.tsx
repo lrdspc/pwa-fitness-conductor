@@ -28,7 +28,7 @@ export function EvolutionPhotos({ initialPhotos = [] }: { initialPhotos?: Photo[
           {photos.map((photo) => (
             <div key={photo.id} className="card" style={{ padding: '0.5rem' }}>
               <div style={{ aspectRatio: '3/4', background: '#eee', marginBottom: '0.5rem', border: '2px solid black', overflow: 'hidden' }}>
-                <img src={photo.photo_url} alt={photo.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={photo.photo_url} alt={photo.label} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="badge" style={{ fontSize: '0.7rem' }}>{photo.label}</span>

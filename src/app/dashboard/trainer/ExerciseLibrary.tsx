@@ -18,6 +18,7 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseMetadata[] }
               <img 
                 src={ex.thumbnail_url} 
                 alt={ex.name} 
+                loading="lazy"
                 style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: '3px solid black' }} 
               />
             ) : (
