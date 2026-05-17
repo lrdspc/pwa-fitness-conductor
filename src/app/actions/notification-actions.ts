@@ -43,7 +43,7 @@ export async function saveSubscription(subscription: unknown) {
 export async function sendPushNotification(userId: string, payload: { title: string; body: string; url?: string }) {
   try {
     if (!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) {
-      console.log('Web Push is not configured. Skipping notification send.');
+      console.warn('Web Push is not configured. Skipping notification send.');
       return;
     }
 
