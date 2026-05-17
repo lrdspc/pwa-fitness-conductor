@@ -22,5 +22,11 @@ CREATE POLICY "Users can send messages"
   TO authenticated
   WITH CHECK (auth.uid() = sender_id);
 
+CREATE POLICY "Users can mark their received messages as read"
+  ON messages FOR UPDATE
+  TO authenticated
+  USING (auth.uid() = receiver_id)
+  WITH CHECK (auth.uid() = receiver_id);
+
 -- Enable Realtime for messages
 ALTER PUBLICATION supabase_realtime ADD TABLE messages;

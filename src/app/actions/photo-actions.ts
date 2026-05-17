@@ -51,6 +51,27 @@ export async function getStudentPhotos(studentId: string) {
 
     if (!user) throw new Error('Não autorizado');
 
+    // Verify trainer-student relationship
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role, trainer_id')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role === 'student' && user.id !== studentId) {
+      throw new Error('Acesso negado');
+    }
+    if (profile?.role === 'trainer') {
+      const { data: studentProfile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+      if (studentProfile?.trainer_id !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    }
+
     const { data: photos, error } = await supabase
       .from('progress_photos')
       .select('*')
@@ -113,6 +134,10 @@ export async function getUploadUrl(fileName: string) {
 export async function getPhotoUrl(path: string) {
   try {
     const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) throw new Error('Não autorizado');
+
     const { data, error } = await supabase.storage
       .from('progress-photos')
       .createSignedUrl(path, 3600);

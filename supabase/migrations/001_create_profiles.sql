@@ -4,8 +4,9 @@ create table profiles (
   updated_at timestamp with time zone default now(),
   full_name text,
   role text check (role in ('trainer', 'student')),
+  trainer_id uuid references profiles(id) on delete set null,
 
-  constraint full_name_length check (char_length(full_name) >= 3)
+  constraint full_name_length check (full_name is null or char_length(full_name) >= 3)
 );
 
 -- Set up Row Level Security

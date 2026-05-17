@@ -1,17 +1,20 @@
 import { createClient } from '@/lib/supabase/supabase-server';
 import WorkoutBuilder from './WorkoutBuilder';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 export default async function TrainerDashboard() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) redirect('/login');
 
   // Fetch trainer's students (only those assigned to this trainer)
   const { data: students } = await supabase
     .from('profiles')
     .select('*')
     .eq('role', 'student')
-    .eq('trainer_id', user!.id);
+    .eq('trainer_id', user.id);
 
   // Fetch available exercises
   const { data: exercises } = await supabase
@@ -105,10 +108,10 @@ export default async function TrainerDashboard() {
 
         <section className="card">
           <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>NOVO TREINO</h2>
-          <WorkoutBuilder 
-            students={students || []} 
-            exercises={exercises || []} 
-            trainerId={user!.id} 
+          <WorkoutBuilder
+            students={students || []}
+            exercises={exercises || []}
+            trainerId={user.id}
           />
         </section>
       </div>

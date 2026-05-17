@@ -85,10 +85,10 @@ export default function LoginPage() {
         {message && <p className={styles.message}>{message}</p>}
       </form>
 
-      {process.env.NODE_ENV !== 'production' && (
+      {process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_DEV_TRAINER_EMAIL && process.env.NEXT_PUBLIC_DEV_TRAINER_PASSWORD && (
         <button
           type="button"
-          onClick={() => doLogin('lrdspc@gmail.com', 'Rds@708090')}
+          onClick={() => doLogin(process.env.NEXT_PUBLIC_DEV_TRAINER_EMAIL!, process.env.NEXT_PUBLIC_DEV_TRAINER_PASSWORD!)}
           disabled={loading}
           style={{ width: '100%', padding: '0.6rem', border: '1px solid #39FF14', borderRadius: '4px', background: '#111', color: '#39FF14', cursor: 'pointer', fontSize: '0.85rem', marginTop: '1rem' }}
         >

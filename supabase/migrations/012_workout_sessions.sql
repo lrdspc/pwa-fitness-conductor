@@ -27,7 +27,7 @@ CREATE POLICY "Trainers can view their students sessions" ON public.workout_sess
   );
 
 -- Indexes
-CREATE INDEX idx_workout_sessions_student_id ON public.workout_sessions(student_id);
-CREATE INDEX idx_workout_sessions_workout_id ON public.workout_sessions(workout_id);
-CREATE INDEX idx_workout_sessions_status ON public.workout_sessions(status);
-CREATE INDEX idx_workout_sessions_started_at ON public.workout_sessions(started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_workout_sessions_student_id ON public.workout_sessions(student_id);
+CREATE INDEX IF NOT EXISTS idx_workout_sessions_workout_id ON public.workout_sessions(workout_id);
+CREATE INDEX IF NOT EXISTS idx_workout_sessions_status ON public.workout_sessions(status);
+CREATE INDEX IF NOT EXISTS idx_workout_sessions_started_at ON public.workout_sessions(started_at DESC);

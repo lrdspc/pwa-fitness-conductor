@@ -37,5 +37,5 @@ CREATE POLICY "Trainers can manage template exercises" ON public.template_exerci
   );
 
 -- Indexes
-CREATE INDEX idx_workout_templates_trainer_id ON public.workout_templates(trainer_id);
-CREATE INDEX idx_template_exercises_template_id ON public.template_exercises(template_id);
+CREATE INDEX IF NOT EXISTS idx_workout_templates_trainer_id ON public.workout_templates(trainer_id);
+CREATE INDEX IF NOT EXISTS idx_template_exercises_template_id ON public.template_exercises(template_id);

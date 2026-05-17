@@ -67,7 +67,7 @@ export async function addExerciseToWorkout(data: unknown) {
     const validated = WorkoutExerciseSchema.parse(data);
     const supabase = await createServerClient();
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) throw new Error('Não autorizado');
 
     const { data: profile } = await supabase
@@ -77,6 +77,17 @@ export async function addExerciseToWorkout(data: unknown) {
       .single();
 
     if (profile?.role !== 'trainer') throw new Error('Acesso negado');
+
+    // Verify workout belongs to this trainer
+    const { data: workout } = await supabase
+      .from('workouts')
+      .select('trainer_id')
+      .eq('id', validated.workout_id)
+      .single();
+
+    if (!workout || workout.trainer_id !== user.id) {
+      throw new Error('Acesso negado: Treino não pertence a este treinador');
+    }
 
     const { data: exercise, error } = await supabase
       .from('workout_exercises')

@@ -9,6 +9,39 @@ vi.mock('@/lib/supabase/supabase-server', () => ({
   createServerClient: vi.fn(),
 }));
 
+function createMockClient(overrides?: { profileRole?: string; insertResult?: { data: unknown; error: Error | null }; selectResult?: { data: unknown; error: Error | null } }) {
+  const profileRole = overrides?.profileRole ?? 'trainer';
+  return {
+    auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+    from: vi.fn((table: string) => {
+      if (table === 'profiles') {
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue({ data: { role: profileRole }, error: null }),
+            })),
+          })),
+        };
+      }
+      if (table === 'physical_metrics') {
+        return {
+          insert: vi.fn(() => ({
+            select: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue(overrides?.insertResult ?? { data: { id: 'new-id' }, error: null }),
+            })),
+          })),
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              order: vi.fn().mockResolvedValue(overrides?.selectResult ?? { data: [{ weight_kg: 75 }], error: null }),
+            })),
+          })),
+        };
+      }
+      return {};
+    }),
+  };
+}
+
 describe('Physical Assessment Actions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -16,16 +49,7 @@ describe('Physical Assessment Actions', () => {
 
   describe('savePhysicalMetrics', () => {
     it('saves metrics successfully', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          insert: vi.fn(() => ({
-            select: vi.fn(() => ({
-              single: vi.fn().mockResolvedValue({ data: { id: 'new-id' }, error: null }),
-            })),
-          })),
-        })),
-      };
+      const mockClient = createMockClient();
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
 
       const res = await savePhysicalMetrics({
@@ -60,15 +84,7 @@ describe('Physical Assessment Actions', () => {
 
   describe('getStudentPhysicalHistory', () => {
     it('fetches history successfully', async () => {
-      const mockClient = {
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({
-            eq: vi.fn(() => ({
-              order: vi.fn().mockResolvedValue({ data: [{ weight_kg: 75 }], error: null }),
-            })),
-          })),
-        })),
-      };
+      const mockClient = createMockClient();
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
 
       const res = await getStudentPhysicalHistory(OTHER_UUID);
@@ -77,15 +93,9 @@ describe('Physical Assessment Actions', () => {
     });
 
     it('throws error if fetch fails', async () => {
-      const mockClient = {
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({
-            eq: vi.fn(() => ({
-              order: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Error') }),
-            })),
-          })),
-        })),
-      };
+      const mockClient = createMockClient({
+        selectResult: { data: null, error: new Error('DB Error') },
+      });
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
 
       await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('DB Error');

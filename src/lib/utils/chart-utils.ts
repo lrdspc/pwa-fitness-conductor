@@ -1,8 +1,15 @@
 import { PhysicalMetrics } from '@/lib/types';
 
+function isValidDate(d: string | undefined): boolean {
+  if (!d) return false;
+  const date = new Date(d);
+  return !isNaN(date.getTime());
+}
+
 export function formatMetricsForCharts(metrics: PhysicalMetrics[]) {
   return [...metrics]
-    .sort((a, b) => new Date(a.created_at || '').getTime() - new Date(b.created_at || '').getTime())
+    .filter(m => isValidDate(m.created_at))
+    .sort((a, b) => new Date(a.created_at!).getTime() - new Date(b.created_at!).getTime())
     .map(m => ({
       date: m.created_at ? new Date(m.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '',
       'Peso (kg)': m.weight_kg,
@@ -19,6 +26,7 @@ export function formatMetricsForCharts(metrics: PhysicalMetrics[]) {
 
 export function formatStrengthForCharts(logs: { timestamp: string; weight: number | string; reps: number | string; rpe?: number | null }[]) {
   return [...logs]
+    .filter(l => isValidDate(l.timestamp))
     .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime())
     .map(l => ({
       date: new Date(l.timestamp).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),

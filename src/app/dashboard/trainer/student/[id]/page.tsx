@@ -1,8 +1,7 @@
-import React from 'react';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 import AssessmentForm from './AssessmentForm';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
 import { ChatWindow } from '@/components/ui/ChatWindow';
@@ -16,9 +15,10 @@ interface PageProps {
 export default async function StudentDetailPage({ params }: PageProps) {
   const { id } = await params;
   const supabase = await createServerClient();
-  
-  // Get current trainer user
+
   const { data: { user: trainerUser } } = await supabase.auth.getUser();
+
+  if (!trainerUser) redirect('/login');
 
   // Fetch student profile
   const { data: student, error: studentError } = await supabase
@@ -28,6 +28,11 @@ export default async function StudentDetailPage({ params }: PageProps) {
     .single();
 
   if (studentError || !student) {
+    return notFound();
+  }
+
+  // Verify this student belongs to the current trainer
+  if (student.trainer_id !== trainerUser.id) {
     return notFound();
   }
 

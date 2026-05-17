@@ -54,7 +54,13 @@ export async function updateSession(sessionId: string, data: Partial<{
 
     if (!user) throw new Error('Não autorizado');
 
-    const updateData: Record<string, unknown> = { ...data };
+    const updateData: Partial<{
+      status: 'started' | 'paused' | 'completed' | 'abandoned';
+      current_exercise_index: number;
+      total_sets_completed: number;
+      total_volume: number;
+      completed_at: string;
+    }> = { ...data };
     if (data.status === 'completed' || data.status === 'abandoned') {
       updateData.completed_at = new Date().toISOString();
     }
@@ -88,7 +94,7 @@ export async function updateSession(sessionId: string, data: Partial<{
             user_id: workout.trainer_id,
             type: 'workout_completed',
             title: 'Aluno concluiu treino',
-            body: 'Um aluno concluiu o treino asignado.',
+            body: 'Um aluno concluiu o treino atribuído.',
             link: `/dashboard/trainer/student/${user.id}`,
           }).catch(() => {});
         }
@@ -109,6 +115,17 @@ export async function getStudentSessions(studentId: string) {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Não autorizado');
+
+    if (user.id !== studentId) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+      if (profile?.trainer_id !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    }
 
     const { data: sessions, error } = await supabase
       .from('workout_sessions')

@@ -1,12 +1,13 @@
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentSessions } from '@/app/actions/session-actions';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 export default async function StudentHistoryPage() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const sessions = await getStudentSessions(user.id);
 

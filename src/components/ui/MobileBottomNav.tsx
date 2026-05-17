@@ -30,7 +30,7 @@ export function MobileBottomNav({ role, onLogout, unreadCount = 0 }: { role: 'tr
           </Link>
         );
       })}
-      <Link href={role === 'student' ? '/dashboard/student/notifications' : '/dashboard/trainer/notifications'} className={`${styles.navItem} ${pathname.includes('/notifications') ? styles.active : ''}`} style={{ position: 'relative' }}>
+      <Link href={role === 'student' ? '/dashboard/student/notifications' : role === 'trainer' ? '/dashboard/trainer/notifications' : '/dashboard'} className={`${styles.navItem} ${pathname.includes('/notifications') ? styles.active : ''}`} style={{ position: 'relative' }}>
         <Bell size={20} />
         <span className={styles.label}>Alertas</span>
         {unreadCount > 0 && (

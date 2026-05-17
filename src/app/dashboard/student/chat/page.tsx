@@ -1,12 +1,12 @@
-import React from 'react';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { ChatWindow } from '@/components/ui/ChatWindow';
+import { redirect } from 'next/navigation';
 
 export default async function StudentChatPage() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) return <div>Não autorizado</div>;
+  if (!user) redirect('/login');
 
   // Get student profile to find trainer_id
   const { data: profile } = await supabase

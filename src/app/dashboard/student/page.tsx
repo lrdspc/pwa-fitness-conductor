@@ -2,13 +2,14 @@ import { createServerClient } from '@/lib/supabase/supabase-server';
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { NotificationPrompt } from '@/components/ui/NotificationPrompt';
 
 export default async function StudentDashboard() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const { data: profile } = await supabase
     .from('profiles')

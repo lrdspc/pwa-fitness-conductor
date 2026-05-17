@@ -1,6 +1,7 @@
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getUserNotifications, getUnreadCount } from '@/app/actions/notification-actions';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 const typeIcons: Record<string, string> = {
   new_workout: '🏋️',
@@ -14,7 +15,7 @@ export default async function StudentNotificationsPage() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) return null;
+  if (!user) redirect('/login');
 
   const notifications = await getUserNotifications();
   const unreadCount = await getUnreadCount();

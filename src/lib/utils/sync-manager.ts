@@ -1,11 +1,13 @@
 import { WorkoutLog } from '@/lib/types';
 import { createClient } from '@/lib/supabase/supabase';
 
-export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
+export const syncWorkoutLogs = async (logs: WorkoutLog[]): Promise<{ success: boolean }> => {
+  if (logs.length === 0) return { success: true };
+
   if (!navigator.onLine) {
     const pending = JSON.parse(localStorage.getItem('pending_sync') || '[]');
     localStorage.setItem('pending_sync', JSON.stringify([...pending, ...logs]));
-    return;
+    return { success: false };
   }
 
   const supabase = createClient();
@@ -13,7 +15,7 @@ export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
 
   if (!user) {
     console.error('User not authenticated, cannot sync logs');
-    return;
+    return { success: false };
   }
 
   const dbLogs = logs.map(log => ({
@@ -35,13 +37,22 @@ export const syncWorkoutLogs = async (logs: WorkoutLog[]) => {
     console.error('Error syncing logs to Supabase:', error);
     const pending = JSON.parse(localStorage.getItem('pending_sync') || '[]');
     localStorage.setItem('pending_sync', JSON.stringify([...pending, ...logs]));
+    return { success: false };
   }
+
+  return { success: true };
 };
 
 export const handleBackgroundSync = async () => {
-  const pending: WorkoutLog[] = JSON.parse(localStorage.getItem('pending_sync') || '[]');
-  if (pending.length > 0) {
-    await syncWorkoutLogs(pending);
-    localStorage.removeItem('pending_sync');
+  try {
+    const pending: WorkoutLog[] = JSON.parse(localStorage.getItem('pending_sync') || '[]');
+    if (pending.length > 0) {
+      const result = await syncWorkoutLogs(pending);
+      if (result.success) {
+        localStorage.removeItem('pending_sync');
+      }
+    }
+  } catch (e) {
+    console.error('Background sync failed:', e);
   }
 };

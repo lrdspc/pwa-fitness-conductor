@@ -8,7 +8,7 @@ import webpush from 'web-push';
 const vapidPublic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivate = process.env.VAPID_PRIVATE_KEY;
 
-if (vapidPublic && vapidPrivate && vapidPublic.length > 60 && vapidPrivate.length > 60) {
+if (vapidPublic && vapidPrivate && vapidPublic.length > 60 && vapidPrivate.length > 30) {
   webpush.setVapidDetails(
     process.env.VAPID_SUBJECT || 'mailto:admin@example.com',
     vapidPublic,
@@ -88,11 +88,11 @@ export async function createNotification(data: unknown) {
     return notification;
   } catch (error) {
     if (error instanceof z.ZodError) {
-      throw new Error(error.issues.map(e => e.message).join(', '));
+      return { success: false, error: error.issues.map(e => e.message).join(', ') };
     }
     const errorMessage = error instanceof Error ? error.message : 'Falha ao criar notificação';
     console.error('createNotification Error:', error);
-    throw new Error(errorMessage);
+    return { success: false, error: errorMessage };
   }
 }
 

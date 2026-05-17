@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import { syncWorkoutLogs } from '@/lib/utils/sync-manager';
+import { createClient } from '@/lib/supabase/supabase';
 import { ExerciseEntry, WorkoutLog } from '@/lib/types';
 import { createSession, updateSession } from '@/app/actions/session-actions';
 import { getLatestLogsPerExercise } from '@/app/actions/log-actions';
@@ -57,14 +58,23 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
   }, [workoutId]);
 
   useEffect(() => {
-    (async () => {
+    const fetchPrevLogs = async () => {
       try {
-        const logs = await getLatestLogsPerExercise(workoutId);
+        const { data: { user } } = await createClient().auth.getUser();
+        if (!user) return;
+        const logs = await getLatestLogsPerExercise(user.id);
         const map: Record<string, { weight: number; reps: number }> = {};
-        for (const l of logs) map[l.exercise_id] = { weight: Number(l.weight), reps: Number(l.reps) };
+        for (const l of logs) {
+          const w = Number(l.weight);
+          const r = Number(l.reps);
+          if (!isNaN(w) && !isNaN(r)) {
+            map[l.exercise_id] = { weight: w, reps: r };
+          }
+        }
         setPrevLogs(map);
       } catch (e) { console.error(e); }
-    })();
+    };
+    fetchPrevLogs();
   }, [workoutId]);
 
   const mutation = useMutation({

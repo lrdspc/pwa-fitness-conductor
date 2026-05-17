@@ -1,8 +1,8 @@
-import React from 'react';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
+import { redirect } from 'next/navigation';
 import type { PhysicalMetrics } from '@/lib/types';
 
 export default async function StudentAssessmentsPage() {
@@ -10,7 +10,7 @@ export default async function StudentAssessmentsPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
-    return <div>Não autorizado</div>;
+    redirect('/login');
   }
 
   const history = await getStudentPhysicalHistory(user.id);

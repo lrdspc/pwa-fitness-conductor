@@ -16,12 +16,17 @@ export function ChatWindow({ currentUserId, otherUserId, otherUserName }: { curr
   useEffect(() => {
     // Load history
     const loadHistory = async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('messages')
         .select('*')
         .or(`and(sender_id.eq.${currentUserId},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${currentUserId})`)
         .order('created_at', { ascending: true });
-      
+
+      if (error) {
+        console.error('Erro ao carregar mensagens:', error);
+        setLoading(false);
+        return;
+      }
       if (data) setMessages(data);
       setLoading(false);
     };

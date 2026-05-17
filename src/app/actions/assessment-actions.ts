@@ -9,9 +9,19 @@ export async function createAssessment(data: unknown) {
     const validated = AssessmentSchema.parse(data);
     const supabase = await createServerClient();
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       throw new Error('Não autorizado');
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'trainer') {
+      throw new Error('Acesso negado: Apenas treinadores podem criar avaliações');
     }
 
     const { data: assessment, error } = await supabase
@@ -51,6 +61,16 @@ export async function savePhysicalMetrics(data: unknown) {
       throw new Error('Não autorizado');
     }
 
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'trainer') {
+      throw new Error('Acesso negado: Apenas treinadores podem salvar métricas');
+    }
+
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .insert([{
@@ -76,6 +96,10 @@ export async function savePhysicalMetrics(data: unknown) {
 export async function getStudentPhysicalHistory(studentId: string) {
   try {
     const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) throw new Error('Não autorizado');
+
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .select('*')

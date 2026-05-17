@@ -87,15 +87,17 @@ export async function inviteStudent(
     if (inviteData?.user?.id) {
       const { error: updateError } = await supabaseAdmin
         .from('profiles')
-        .update({ 
+        .update({
           role: 'student',
-          trainer_id: user.id 
+          trainer_id: user.id
         })
         .eq('id', inviteData.user.id);
 
       if (updateError) {
         console.error('Profile Update Error:', updateError);
-        return { success: false, message: 'Usuário convidado, mas falha ao definir a função.' };
+        // Attempt to clean up the orphaned auth user
+        await supabaseAdmin.auth.admin.deleteUser(inviteData.user.id).catch(() => {});
+        return { success: false, message: 'Falha ao configurar perfil do aluno.' };
       }
     }
 

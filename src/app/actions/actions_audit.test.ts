@@ -25,6 +25,7 @@ vi.mock('@supabase/supabase-js', () => ({
           }
           return { data: { user: { id: MOCK_UUID } }, error: null };
         }),
+        deleteUser: vi.fn().mockResolvedValue({}),
       },
     },
     from: vi.fn(() => ({
@@ -39,6 +40,56 @@ vi.mock('@supabase/supabase-js', () => ({
     })),
   })),
 }));
+
+function trainerMockClient(insertResult?: { data: unknown; error: Error | null }) {
+  return {
+    auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+    from: vi.fn((table: string) => {
+      if (table === 'profiles') {
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue({ data: { role: 'trainer' }, error: null }),
+            })),
+          })),
+        };
+      }
+      if (table === 'workouts') {
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue({ data: { trainer_id: MOCK_UUID }, error: null }),
+            })),
+          })),
+          insert: vi.fn(() => ({
+            select: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue(insertResult ?? { data: { id: MOCK_UUID }, error: null }),
+            })),
+          })),
+        };
+      }
+      if (table === 'workout_exercises') {
+        return {
+          insert: vi.fn(() => ({
+            select: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue(insertResult ?? { data: { id: MOCK_UUID }, error: null }),
+            })),
+          })),
+        };
+      }
+      if (table === 'assessments') {
+        return {
+          insert: vi.fn(() => ({
+            select: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue(insertResult ?? { data: { id: MOCK_UUID }, error: null }),
+            })),
+          })),
+        };
+      }
+      return {};
+    }),
+  };
+}
 
 describe('Server Actions Audit', () => {
   beforeEach(() => {
@@ -90,7 +141,7 @@ describe('Server Actions Audit', () => {
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       const res = await inviteStudent({ name: 'Trainer', email: 'update-fail@test.com' });
       expect(res.success).toBe(false);
-      expect(res.message).toContain('falha ao definir a função');
+      expect(res.message).toContain('Falha ao configurar perfil');
     });
 
     it('invites student successfully', async () => {
@@ -127,51 +178,27 @@ describe('Server Actions Audit', () => {
 
   describe('workout-actions', () => {
     it('creates workout successfully', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })),
-          insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { id: MOCK_UUID }, error: null }) })) })),
-        })),
-      };
+      const mockClient = trainerMockClient();
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       const res = await createWorkout({ student_id: OTHER_UUID, title: 'Treino A', description: 'D' });
       expect(res.id).toBe(MOCK_UUID);
     });
 
     it('throws error if workout creation fails', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })),
-          insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Fail') }) })) })),
-        })),
-      };
+      const mockClient = trainerMockClient({ data: null, error: new Error('DB Fail') });
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       await expect(createWorkout({ student_id: OTHER_UUID, title: 'Treino A', description: 'D' })).rejects.toThrow('DB Fail');
     });
 
     it('adds exercise successfully', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })),
-          insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { id: MOCK_UUID }, error: null }) })) })),
-        })),
-      };
+      const mockClient = trainerMockClient();
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       const res = await addExerciseToWorkout({ workout_id: MOCK_UUID, exercise_id: OTHER_UUID, sets: 3, reps: '10', weight_kg: 50, order_index: 0 });
       expect(res.id).toBe(MOCK_UUID);
     });
 
     it('throws error if adding exercise fails', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })),
-          insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Fail') }) })) })),
-        })),
-      };
+      const mockClient = trainerMockClient({ data: null, error: new Error('DB Fail') });
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       await expect(addExerciseToWorkout({ workout_id: MOCK_UUID, exercise_id: OTHER_UUID, sets: 3, reps: '10', weight_kg: 50, order_index: 0 })).rejects.toThrow('DB Fail');
     });
@@ -179,10 +206,7 @@ describe('Server Actions Audit', () => {
 
   describe('assessment-actions', () => {
     it('creates assessment successfully', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({ insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { id: MOCK_UUID }, error: null }) })) })) })),
-      };
+      const mockClient = trainerMockClient();
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       const res = await createAssessment({ student_id: OTHER_UUID, objective: 'O', experience_level: 'B', limitations: 'L', weight: 80, height: 180 });
       expect(res.id).toBe(MOCK_UUID);
@@ -197,10 +221,7 @@ describe('Server Actions Audit', () => {
     });
 
     it('throws error if assessment creation fails', async () => {
-      const mockClient = {
-        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({ insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Fail') }) })) })) })),
-      };
+      const mockClient = trainerMockClient({ data: null, error: new Error('DB Fail') });
       (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
       await expect(createAssessment({ student_id: OTHER_UUID, objective: 'O', experience_level: 'B', limitations: 'L', weight: 80, height: 180 })).rejects.toThrow('DB Fail');
     });

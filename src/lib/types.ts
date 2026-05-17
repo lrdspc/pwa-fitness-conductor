@@ -92,6 +92,7 @@ export type Profile = {
   updated_at: string | null;
   full_name: string | null;
   role: 'trainer' | 'student' | null;
+  trainer_id?: string | null;
 };
 
 export type PhysicalMetrics = {

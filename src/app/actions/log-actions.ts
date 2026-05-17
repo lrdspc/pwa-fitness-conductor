@@ -13,6 +13,18 @@ export async function getStudentWorkoutLogs(studentId: string, options?: {
 
     if (!user) throw new Error('Não autorizado');
 
+    // Verify trainer-student relationship or self-access
+    if (user.id !== studentId) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+      if (profile?.trainer_id !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    }
+
     let query = supabase
       .from('workout_logs')
       .select(`
@@ -51,6 +63,17 @@ export async function getExerciseHistory(studentId: string, exerciseId: string) 
 
     if (!user) throw new Error('Não autorizado');
 
+    if (user.id !== studentId) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+      if (profile?.trainer_id !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    }
+
     const { data: logs, error } = await supabase
       .from('workout_logs')
       .select(`
@@ -76,6 +99,17 @@ export async function getLatestLogsPerExercise(studentId: string) {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Não autorizado');
+
+    if (user.id !== studentId) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+      if (profile?.trainer_id !== user.id) {
+        return [];
+      }
+    }
 
     const { data: logs, error } = await supabase
       .from('workout_logs')

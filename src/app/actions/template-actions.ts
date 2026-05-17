@@ -133,10 +133,14 @@ export async function applyTemplateToStudent(templateId: string, studentId: stri
       description: template.description || '',
     });
 
+    if ('success' in workout && !workout.success) {
+      throw new Error((workout as { message: string }).message || 'Falha ao criar treino');
+    }
+
     if (template.template_exercises) {
       for (const te of template.template_exercises) {
-        await addExerciseToWorkout({
-          workout_id: workout.id,
+        const result = await addExerciseToWorkout({
+          workout_id: (workout as { id: string }).id,
           exercise_id: te.exercise_id,
           sets: te.sets,
           reps: te.reps,
@@ -144,6 +148,9 @@ export async function applyTemplateToStudent(templateId: string, studentId: stri
           order_index: te.order_index,
           rest_seconds: te.rest_seconds,
         });
+        if ('success' in result && !result.success) {
+          throw new Error((result as { message: string }).message || 'Falha ao adicionar exercício');
+        }
       }
     }
 

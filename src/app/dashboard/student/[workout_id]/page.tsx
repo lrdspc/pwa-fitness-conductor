@@ -1,12 +1,15 @@
 import { createClient } from '@/lib/supabase/supabase-server';
 import WorkoutPlayer from './WorkoutPlayer';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ExerciseEntry } from '@/lib/types';
 
 export default async function WorkoutExecutionPage({ params }: { params: Promise<{ workout_id: string }> }) {
   const { workout_id } = await params;
   const supabase = await createClient();
-  
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+
   // Fetch workout and its exercises
   const { data: workout, error } = await supabase
     .from('workouts')
@@ -15,6 +18,11 @@ export default async function WorkoutExecutionPage({ params }: { params: Promise
     .single();
 
   if (error || !workout) {
+    notFound();
+  }
+
+  // Verify the workout belongs to the current student
+  if (workout.student_id !== user.id) {
     notFound();
   }
 

@@ -18,7 +18,7 @@ CREATE TABLE exercises (
 -- Workout Exercises (join table)
 CREATE TABLE workout_exercises (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  workout_id UUID REFERENCES workouts(id) ON DELETE CASCADE NOT NULL,
+  workout_id UUID REFERENCES workouts(id) NOT NULL,
   exercise_id UUID REFERENCES exercises(id) NOT NULL,
   sets INT NOT NULL,
   reps TEXT NOT NULL,

@@ -11,6 +11,20 @@ export async function sendMessage(data: unknown) {
 
     if (!user) throw new Error('Não autorizado');
 
+    // Verify trainer-student relationship
+    const { data: senderProfile } = await supabase
+      .from('profiles')
+      .select('role, trainer_id')
+      .eq('id', user.id)
+      .single();
+
+    const isTrainerToStudent = senderProfile?.role === 'trainer' && validated.receiver_id !== user.id;
+    const isStudentToTrainer = senderProfile?.role === 'student' && validated.receiver_id === senderProfile.trainer_id;
+
+    if (!isTrainerToStudent && !isStudentToTrainer) {
+      return { success: false, error: 'Acesso negado: Sem vínculo com o destinatário' };
+    }
+
     const { data: message, error } = await supabase
       .from('messages')
       .insert([{
@@ -39,11 +53,16 @@ export async function getMessageHistory(otherUserId: string) {
     const { data: messages, error } = await supabase
       .from('messages')
       .select('*')
-      .or(`and(sender_id.eq.${user.id},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${user.id})`)
+      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+      .or(`sender_id.eq.${otherUserId},receiver_id.eq.${otherUserId}`)
       .order('created_at', { ascending: true });
 
     if (error) throw error;
-    return messages;
+    const filtered = messages?.filter(
+      m => (m.sender_id === user.id && m.receiver_id === otherUserId) ||
+           (m.sender_id === otherUserId && m.receiver_id === user.id)
+    );
+    return filtered;
   } catch (error) {
     console.error('Erro ao carregar histórico:', error);
     return [];

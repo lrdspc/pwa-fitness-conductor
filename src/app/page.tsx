@@ -84,12 +84,12 @@ export default function Home() {
         {message && <p className={styles.successMessage}>{message}</p>}
         {error && <p className={styles.errorMessage}>{error}</p>}
 
-        {process.env.NODE_ENV !== 'production' && (
+        {process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_DEV_LOGIN_EMAIL && process.env.NEXT_PUBLIC_DEV_LOGIN_PASSWORD && (
           <div style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid #333' }}>
             <p style={{ fontSize: '0.75rem', opacity: 0.4, marginBottom: '0.5rem' }}>DEV</p>
             <button
               type="button"
-              onClick={() => doLogin('tester267@gmail.com', 'Rds@708090')}
+              onClick={() => doLogin(process.env.NEXT_PUBLIC_DEV_LOGIN_EMAIL!, process.env.NEXT_PUBLIC_DEV_LOGIN_PASSWORD!)}
               disabled={loading}
               style={{ width: '100%', padding: '0.6rem', border: '1px solid #39FF14', borderRadius: '4px', background: '#111', color: '#39FF14', cursor: 'pointer', fontSize: '0.85rem' }}
             >
