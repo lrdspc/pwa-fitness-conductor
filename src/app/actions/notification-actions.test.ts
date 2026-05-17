@@ -1,9 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { createClient } from '@supabase/supabase-js';
 import * as supabaseServer from '@/lib/supabase/supabase-server';
 import webpush from 'web-push';
 import * as notificationActions from './notification-actions';
 
 const MOCK_USER_ID = '550e8400-e29b-41d4-a716-446655440000';
+
+vi.mock('@supabase/supabase-js', () => ({
+  createClient: vi.fn(),
+}));
 
 vi.mock('@/lib/supabase/supabase-server', () => ({
   createServerClient: vi.fn(),
@@ -203,8 +208,26 @@ describe('Notification Actions', () => {
 
   describe('createNotification', () => {
     it('creates a notification successfully', async () => {
+      process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://test.supabase.co';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-key';
+
       const mockNotification = { id: 'notif-1', title: 'Test', body: 'Body' };
       const mockClient = {
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_USER_ID } } }) },
+        from: vi.fn(() => ({
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue({
+                data: { role: 'student', trainer_id: null },
+                error: null
+              })
+            }))
+          }))
+        })),
+      };
+      (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
+
+      const mockAdminClient = {
         from: vi.fn(() => ({
           insert: vi.fn(() => ({
             select: vi.fn(() => ({
@@ -213,7 +236,7 @@ describe('Notification Actions', () => {
           }))
         })),
       };
-      (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
+      (createClient as ReturnType<typeof vi.fn>).mockReturnValue(mockAdminClient);
 
       const validData = {
         user_id: MOCK_USER_ID,
@@ -239,7 +262,26 @@ describe('Notification Actions', () => {
     });
 
     it('returns error if DB insert fails', async () => {
+      process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://test.supabase.co';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-key';
+
       const mockClient = {
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_USER_ID } } }) },
+        from: vi.fn(() => ({
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              single: vi.fn().mockResolvedValue({
+                data: { role: 'student', trainer_id: null },
+                error: null
+              })
+            }))
+          }))
+        })),
+      };
+      (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      const mockAdminClient = {
         from: vi.fn(() => ({
           insert: vi.fn(() => ({
             select: vi.fn(() => ({
@@ -248,8 +290,7 @@ describe('Notification Actions', () => {
           }))
         })),
       };
-      (supabaseServer.createServerClient as ReturnType<typeof vi.fn>).mockResolvedValue(mockClient);
-      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      (createClient as ReturnType<typeof vi.fn>).mockReturnValue(mockAdminClient);
 
       const validData = {
         user_id: MOCK_USER_ID,
