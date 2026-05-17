@@ -87,6 +87,9 @@ describe('Notification Actions', () => {
       delete process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
       delete process.env.VAPID_PRIVATE_KEY;
 
+      const originalNodeEnv = process.env.NODE_ENV;
+      Object.defineProperty(process.env, 'NODE_ENV', { value: 'development', configurable: true });
+
       const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
       await notificationActions.sendPushNotification(MOCK_USER_ID, { title: 'Test', body: 'Test body' });
@@ -96,6 +99,7 @@ describe('Notification Actions', () => {
       expect(consoleWarnSpy).toHaveBeenCalledWith('Web Push is not configured. Skipping notification send.');
 
       consoleWarnSpy.mockRestore();
+      Object.defineProperty(process.env, 'NODE_ENV', { value: originalNodeEnv, configurable: true });
     });
 
     it('does nothing if no subscriptions are found', async () => {
