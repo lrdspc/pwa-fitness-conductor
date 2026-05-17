@@ -24,11 +24,10 @@ export default function LoginPage() {
     }
   };
 
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const doLogin = async (emailVal: string, passwordVal: string) => {
     setLoading(true);
     setMessage('');
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ email: emailVal, password: passwordVal });
     if (error) {
       setMessage(error.message);
       setLoading(false);
@@ -36,6 +35,11 @@ export default function LoginPage() {
       setMessage('Login efetuado! Redirecionando...');
       await handleRedirect();
     }
+  };
+
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await doLogin(email, password);
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
@@ -53,8 +57,8 @@ export default function LoginPage() {
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.title}>PORTAL DO TREINADOR</h1>
-      <p style={{marginBottom: '2rem', fontWeight: 'bold'}}>Gerencie seu negócio e seus alunos.</p>
+      <h1 className={styles.title}>ACESSO</h1>
+      <p style={{marginBottom: '2rem', fontWeight: 'bold'}}>Entre com seu email e senha.</p>
       <form className={styles.form}>
         <input
           type="email"
@@ -81,9 +85,20 @@ export default function LoginPage() {
         {message && <p className={styles.message}>{message}</p>}
       </form>
 
+      {process.env.NODE_ENV !== 'production' && (
+        <button
+          type="button"
+          onClick={() => doLogin('lrdspc@gmail.com', 'Rds@708090')}
+          disabled={loading}
+          style={{ width: '100%', padding: '0.6rem', border: '1px solid #39FF14', borderRadius: '4px', background: '#111', color: '#39FF14', cursor: 'pointer', fontSize: '0.85rem', marginTop: '1rem' }}
+        >
+          {loading ? 'ENTRANDO...' : '⚡ LOGIN RÁPIDO - PERSONAL'}
+        </button>
+      )}
+
       <div style={{marginTop: '3rem', textAlign: 'center'}}>
         <Link href="/" style={{color: 'var(--border)', fontWeight: 'bold', textDecoration: 'none', borderBottom: '2px solid transparent'}}>
-          É ALUNO? CLIQUE AQUI
+          RECEBER LINK MÁGICO
         </Link>
       </div>
     </main>
