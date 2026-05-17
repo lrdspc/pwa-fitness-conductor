@@ -32,22 +32,26 @@ const mockExercises = [
 ];
 
 describe('WorkoutPlayer', () => {
-  it('renders correctly with given exercises', () => {
-    render(
-      <QueryClientProvider client={queryClient}>
-        <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
-      </QueryClientProvider>
-    );
+  it('renders correctly with given exercises', async () => {
+    await act(async () => {
+      render(
+        <QueryClientProvider client={queryClient}>
+          <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
+        </QueryClientProvider>
+      );
+    });
     expect(screen.getAllByText('Bench Press').length).toBeGreaterThan(0);
     expect(screen.getByText('REGISTRAR SÉRIE')).toBeDefined();
   });
 
   it('logs a set and starts rest timer correctly', async () => {
-    render(
-      <QueryClientProvider client={queryClient}>
-        <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
-      </QueryClientProvider>
-    );
+    await act(async () => {
+      render(
+        <QueryClientProvider client={queryClient}>
+          <WorkoutPlayer workoutId="w1" exercises={mockExercises} />
+        </QueryClientProvider>
+      );
+    });
     const weightInput = screen.getByPlaceholderText('KG');
     const repsInput = screen.getByPlaceholderText('REPS');
     const logButton = screen.getByRole('button', { name: 'REGISTRAR SÉRIE' });
@@ -60,12 +64,14 @@ describe('WorkoutPlayer', () => {
     expect(screen.getByText('PULAR')).toBeDefined();
   });
 
-  it('handles empty exercises list', () => {
-    render(
-      <QueryClientProvider client={queryClient}>
-        <WorkoutPlayer workoutId="w1" exercises={[]} />
-      </QueryClientProvider>
-    );
+  it('handles empty exercises list', async () => {
+    await act(async () => {
+      render(
+        <QueryClientProvider client={queryClient}>
+          <WorkoutPlayer workoutId="w1" exercises={[]} />
+        </QueryClientProvider>
+      );
+    });
     expect(screen.getByText('Nenhum exercício.')).toBeDefined();
   });
 
@@ -75,11 +81,13 @@ describe('WorkoutPlayer', () => {
       { exercise_id: '2', sets: 3, reps: 10, weight_kg: 50, order_index: 1, rest_seconds: 60, exercises: { name: 'Squat' } }
     ];
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <WorkoutPlayer workoutId="w1" exercises={multiExercises} />
-      </QueryClientProvider>
-    );
+    await act(async () => {
+      render(
+        <QueryClientProvider client={queryClient}>
+          <WorkoutPlayer workoutId="w1" exercises={multiExercises} />
+        </QueryClientProvider>
+      );
+    });
 
     expect(screen.getAllByText('Bench Press').length).toBeGreaterThan(0);
 
