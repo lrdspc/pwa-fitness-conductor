@@ -65,3 +65,41 @@ export const MessageSchema = z.object({
   receiver_id: z.string().uuid('ID do destinatário inválido'),
   content: z.string().min(1, 'A mensagem não pode estar vazia').max(1000, 'Mensagem muito longa'),
 });
+
+export const WorkoutSessionSchema = z.object({
+  workout_id: z.string().uuid('ID do treino inválido'),
+  status: z.enum(['started', 'paused', 'completed', 'abandoned']).default('started'),
+  current_exercise_index: z.number().int().min(0).default(0),
+  total_sets_completed: z.number().int().min(0).default(0),
+  total_volume: z.number().min(0).default(0),
+});
+
+export const NotificationSchema = z.object({
+  user_id: z.string().uuid('ID do usuário inválido'),
+  type: z.string().min(1, 'Tipo de notificação é obrigatório'),
+  title: z.string().min(1, 'Título é obrigatório'),
+  body: z.string().optional(),
+  link: z.string().optional(),
+});
+
+export const WorkoutTemplateSchema = z.object({
+  title: z.string().min(3, 'O título deve ter pelo menos 3 caracteres'),
+  description: z.string().optional(),
+});
+
+export const TemplateExerciseSchema = z.object({
+  template_id: z.string().uuid('ID do template inválido'),
+  exercise_id: z.string().uuid('ID do exercício inválido'),
+  sets: z.number().int().min(1, 'Mínimo de 1 série'),
+  reps: z.string().min(1, 'Repetições obrigatórias'),
+  weight_kg: z.number().min(0, 'Carga não pode ser negativa').nullable().optional(),
+  order_index: z.number().int().min(0),
+  rest_seconds: z.number().int().min(0, 'Tempo de descanso não pode ser negativo').default(60),
+});
+
+export const ProgressPhotoSchema = z.object({
+  student_id: z.string().uuid('ID do aluno inválido'),
+  photo_url: z.string().url('URL da foto inválida'),
+  category: z.enum(['front', 'back', 'side'], { message: 'Categoria inválida' }),
+  notes: z.string().optional(),
+});

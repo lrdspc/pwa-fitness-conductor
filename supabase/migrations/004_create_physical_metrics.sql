@@ -1,6 +1,6 @@
 -- Physical Metrics table for periodic assessments
 CREATE TABLE physical_metrics (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   student_id UUID REFERENCES profiles(id) ON DELETE CASCADE NOT NULL,
   trainer_id UUID REFERENCES profiles(id) NOT NULL,
   weight_kg NUMERIC,

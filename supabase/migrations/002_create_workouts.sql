@@ -1,6 +1,6 @@
 -- Workouts table
 CREATE TABLE workouts (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   trainer_id UUID REFERENCES profiles(id) NOT NULL,
   student_id UUID REFERENCES profiles(id) NOT NULL,
   title TEXT NOT NULL,
@@ -10,14 +10,14 @@ CREATE TABLE workouts (
 
 -- Exercises table
 CREATE TABLE exercises (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
   description TEXT
 );
 
 -- Workout Exercises (join table)
 CREATE TABLE workout_exercises (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   workout_id UUID REFERENCES workouts(id) ON DELETE CASCADE NOT NULL,
   exercise_id UUID REFERENCES exercises(id) NOT NULL,
   sets INT NOT NULL,

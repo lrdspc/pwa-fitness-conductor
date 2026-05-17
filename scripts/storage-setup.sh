@@ -1,0 +1,31 @@
+#!/bin/bash
+# Supabase Storage Setup for Progress Photos
+# Run this after deploying to configure the storage bucket
+
+SUPABASE_PROJECT_REF="pgrdfrsjjszadjtshdui"
+
+echo "=== Supabase Storage Setup ==="
+echo "Project: $SUPABASE_PROJECT_REF"
+echo ""
+echo "Manual steps required in Supabase Dashboard:"
+echo ""
+echo "1. Go to Storage in your Supabase Dashboard"
+echo "   https://supabase.com/dashboard/project/$SUPABASE_PROJECT_REF/storage"
+echo ""
+echo "2. Create a new bucket named 'progress-photos'"
+echo "   - Public: No (private bucket)"
+echo "   - File size limit: 5MB"
+echo "   - Allowed MIME types: image/jpeg, image/png, image/webp"
+echo ""
+echo "3. Add RLS policies for the bucket:"
+echo ""
+echo "Policy 1 - Students can view their own photos:"
+echo "  SELECT: (storage.foldername(name))[1] = auth.uid()::text"
+echo ""
+echo "Policy 2 - Trainers can upload photos for their students:"
+echo "  INSERT: auth.role() = 'authenticated'"
+echo ""
+echo "Policy 3 - Trainers can update/delete photos:"
+echo "  UPDATE/DELETE: auth.role() = 'authenticated'"
+echo ""
+echo "4. Test by uploading a photo through the app"

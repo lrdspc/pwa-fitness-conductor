@@ -3,7 +3,7 @@ ALTER TABLE public.profiles ADD COLUMN trainer_id UUID REFERENCES public.profile
 
 -- 2. Create Workout Logs table to store execution data
 CREATE TABLE public.workout_logs (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   student_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE NOT NULL,
   workout_id UUID REFERENCES public.workouts(id) ON DELETE CASCADE NOT NULL,
   exercise_id UUID REFERENCES public.exercises(id) NOT NULL,

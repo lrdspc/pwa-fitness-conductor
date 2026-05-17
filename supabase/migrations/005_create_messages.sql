@@ -1,6 +1,6 @@
 -- Create messages table for Chat
 CREATE TABLE messages (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   sender_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   receiver_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   content TEXT NOT NULL,

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { WorkoutSchema, WorkoutExerciseSchema } from '@/lib/validations';
 import { sendPushNotification } from './notification-actions';
+import { createNotification } from './notification-actions';
 
 export async function createWorkout(data: unknown) {
   try {
@@ -40,6 +41,15 @@ export async function createWorkout(data: unknown) {
       body: `Seu treinador ${profile.full_name || ''} adicionou o treino: ${validated.title}.`,
       url: `/dashboard/student/${workout.id}`
     });
+
+    // Create in-app notification
+    await createNotification({
+      user_id: validated.student_id,
+      type: 'new_workout',
+      title: 'Novo Treino Disponível!',
+      body: `${profile.full_name || 'Seu treinador'} adicionou: ${validated.title}`,
+      link: `/dashboard/student/${workout.id}`,
+    }).catch(() => {});
 
     return workout;
   } catch (error) {

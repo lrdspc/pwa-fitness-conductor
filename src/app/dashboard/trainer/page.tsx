@@ -92,6 +92,9 @@ export default async function TrainerDashboard() {
                   <Link href={`/dashboard/trainer/student/${student.id}`} className="brutalist-button secondary" style={{ textDecoration: 'none', fontSize: '0.8rem', padding: '0.5rem', minHeight: 'auto', width: '100%' }}>
                     AVALIAÇÕES & PROGRESSO
                   </Link>
+                  <Link href={`/dashboard/trainer/student/${student.id}/logs`} className="brutalist-button secondary" style={{ textDecoration: 'none', fontSize: '0.8rem', padding: '0.5rem', minHeight: 'auto', width: '100%' }}>
+                    LOGS DE TREINO
+                  </Link>
                 </li>
               ))}
             </ul>

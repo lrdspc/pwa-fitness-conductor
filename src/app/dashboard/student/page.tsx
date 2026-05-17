@@ -76,6 +76,12 @@ export default async function StudentDashboard() {
             <Link href="/dashboard/student/assessments">
               <BrutalistButton variant="secondary" style={{ width: '100%' }}>MINHAS AVALIAÇÕES</BrutalistButton>
             </Link>
+            <Link href="/dashboard/student/history">
+              <BrutalistButton variant="secondary" style={{ width: '100%' }}>HISTÓRICO DE TREINOS</BrutalistButton>
+            </Link>
+            <Link href="/dashboard/student/photos">
+              <BrutalistButton variant="secondary" style={{ width: '100%' }}>FOTOS DE EVOLUÇÃO</BrutalistButton>
+            </Link>
           </div>
         </BrutalistCard>
       </div>

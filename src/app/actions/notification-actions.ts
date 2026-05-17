@@ -1,14 +1,18 @@
 'use server';
 
+import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/supabase-server';
-import { PushSubscriptionSchema } from '@/lib/validations';
+import { PushSubscriptionSchema, NotificationSchema } from '@/lib/validations';
 import webpush from 'web-push';
 
-if (process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
+const vapidPublic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+const vapidPrivate = process.env.VAPID_PRIVATE_KEY;
+
+if (vapidPublic && vapidPrivate && vapidPublic.length > 60 && vapidPrivate.length > 60) {
   webpush.setVapidDetails(
     process.env.VAPID_SUBJECT || 'mailto:admin@example.com',
-    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-    process.env.VAPID_PRIVATE_KEY
+    vapidPublic,
+    vapidPrivate
   );
 }
 
@@ -37,7 +41,6 @@ export async function saveSubscription(subscription: unknown) {
 
 export async function sendPushNotification(userId: string, payload: { title: string; body: string; url?: string }) {
   try {
-    // Only attempt to send if VAPID keys are configured
     if (!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) {
       console.log('Web Push is not configured. Skipping notification send.');
       return;
@@ -51,9 +54,9 @@ export async function sendPushNotification(userId: string, payload: { title: str
 
     if (!subscriptions || subscriptions.length === 0) return;
 
-    const promises = subscriptions.map(sub => 
+    const promises = subscriptions.map(sub =>
       webpush.sendNotification(
-        sub.subscription_json as webpush.PushSubscription, 
+        sub.subscription_json as webpush.PushSubscription,
         JSON.stringify(payload)
       ).catch(e => console.error('Push send error:', e))
     );
@@ -61,5 +64,121 @@ export async function sendPushNotification(userId: string, payload: { title: str
     await Promise.all(promises);
   } catch (error) {
     console.error('Failed to send push notification:', error);
+  }
+}
+
+export async function createNotification(data: unknown) {
+  try {
+    const validated = NotificationSchema.parse(data);
+    const supabase = await createServerClient();
+
+    const { data: notification, error } = await supabase
+      .from('notifications')
+      .insert({
+        user_id: validated.user_id,
+        type: validated.type,
+        title: validated.title,
+        body: validated.body || null,
+        link: validated.link || null,
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+    return notification;
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      throw new Error(error.issues.map(e => e.message).join(', '));
+    }
+    const errorMessage = error instanceof Error ? error.message : 'Falha ao criar notificação';
+    console.error('createNotification Error:', error);
+    throw new Error(errorMessage);
+  }
+}
+
+export async function getUserNotifications() {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) throw new Error('Não autorizado');
+
+    const { data: notifications, error } = await supabase
+      .from('notifications')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+    return notifications;
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Falha ao buscar notificações';
+    console.error('getUserNotifications Error:', error);
+    throw new Error(errorMessage);
+  }
+}
+
+export async function getUnreadCount() {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) return 0;
+
+    const { count, error } = await supabase
+      .from('notifications')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .eq('is_read', false);
+
+    if (error) return 0;
+    return count || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function markAsRead(notificationId: string) {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) throw new Error('Não autorizado');
+
+    const { error } = await supabase
+      .from('notifications')
+      .update({ is_read: true })
+      .eq('id', notificationId)
+      .eq('user_id', user.id);
+
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Falha ao marcar como lida';
+    console.error('markAsRead Error:', error);
+    throw new Error(errorMessage);
+  }
+}
+
+export async function markAllAsRead() {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) throw new Error('Não autorizado');
+
+    const { error } = await supabase
+      .from('notifications')
+      .update({ is_read: true })
+      .eq('user_id', user.id)
+      .eq('is_read', false);
+
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Falha ao marcar todas como lidas';
+    console.error('markAllAsRead Error:', error);
+    throw new Error(errorMessage);
   }
 }

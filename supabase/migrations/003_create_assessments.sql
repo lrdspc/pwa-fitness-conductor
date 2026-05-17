@@ -1,6 +1,6 @@
 -- Assessments / Anamnesis table
 CREATE TABLE assessments (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   student_id UUID REFERENCES profiles(id) ON DELETE CASCADE NOT NULL,
   trainer_id UUID REFERENCES profiles(id) NOT NULL,
   objective TEXT NOT NULL, -- e.g., hypertrophy, weight_loss, conditioning
