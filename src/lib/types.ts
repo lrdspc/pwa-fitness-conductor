@@ -4,66 +4,6 @@ export type WorkoutLog = {
   weight: number;
   reps: number;
   timestamp: string;
-  rpe?: number;
-  notes?: string;
-};
-
-export type WorkoutSession = {
-  id: string;
-  workout_id: string;
-  student_id: string;
-  status: 'started' | 'paused' | 'completed' | 'abandoned';
-  started_at: string;
-  completed_at: string | null;
-  current_exercise_index: number;
-  total_sets_completed: number;
-  total_volume: number;
-};
-
-export type Notification = {
-  id: string;
-  user_id: string;
-  type: string;
-  title: string;
-  body: string | null;
-  link: string | null;
-  is_read: boolean;
-  created_at: string;
-};
-
-export type WorkoutTemplate = {
-  id: string;
-  trainer_id: string;
-  title: string;
-  description: string | null;
-  created_at: string;
-  template_exercises?: TemplateExercise[];
-};
-
-export type TemplateExercise = {
-  id: string;
-  template_id: string;
-  exercise_id: string;
-  sets: number;
-  reps: string;
-  weight_kg: number | null;
-  order_index: number;
-  rest_seconds: number;
-  exercises?: {
-    name: string;
-    video_url?: string;
-    thumbnail_url?: string;
-  };
-};
-
-export type ProgressPhoto = {
-  id: string;
-  student_id: string;
-  trainer_id: string;
-  photo_url: string;
-  category: 'front' | 'back' | 'side';
-  notes: string | null;
-  created_at: string;
 };
 
 export type ExerciseEntry = {
@@ -92,7 +32,9 @@ export type Profile = {
   updated_at: string | null;
   full_name: string | null;
   role: 'trainer' | 'student' | null;
-  trainer_id?: string | null;
+  current_streak?: number;
+  longest_streak?: number;
+  last_workout_date?: string | null;
 };
 
 export type PhysicalMetrics = {

@@ -1,12 +1,12 @@
+import React from 'react';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 import AssessmentForm from './AssessmentForm';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
 import { ChatWindow } from '@/components/ui/ChatWindow';
 import { ExportPdfButton } from '@/components/ui/ExportPdfButton';
-import type { PhysicalMetrics } from '@/lib/types';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -15,10 +15,9 @@ interface PageProps {
 export default async function StudentDetailPage({ params }: PageProps) {
   const { id } = await params;
   const supabase = await createServerClient();
-
+  
+  // Get current trainer user
   const { data: { user: trainerUser } } = await supabase.auth.getUser();
-
-  if (!trainerUser) redirect('/login');
 
   // Fetch student profile
   const { data: student, error: studentError } = await supabase
@@ -28,11 +27,6 @@ export default async function StudentDetailPage({ params }: PageProps) {
     .single();
 
   if (studentError || !student) {
-    return notFound();
-  }
-
-  // Verify this student belongs to the current trainer
-  if (student.trainer_id !== trainerUser.id) {
     return notFound();
   }
 
@@ -93,9 +87,9 @@ export default async function StudentDetailPage({ params }: PageProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {history.map((entry: PhysicalMetrics) => (
+                  {history.map((entry: any) => (
                     <tr key={entry.id}>
-                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.created_at ? new Date(entry.created_at).toLocaleDateString('pt-BR') : '-'}</td>
+                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>
                         <button className="brutalist-button secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>DETALHES</button>

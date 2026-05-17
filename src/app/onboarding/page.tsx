@@ -5,30 +5,34 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/supabase';
 import styles from './onboarding.module.css';
 
+/**
+ * The onboarding page for trainer profile setup.
+ * @return The rendered onboarding page.
+ */
 export default function OnboardingPage() {
-  const [fullName, setFullName] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const router = useRouter();
-  const supabase = createClient();
+  const [fullName, setFullName] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  
+  const router = useRouter()
+  const supabase = createClient()
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     if (!fullName) {
-      setError('Por favor, informe seu nome.');
-      return;
+      setError('Por favor, informe seu nome.')
+      return
     }
 
-    setLoading(true);
-    setError('');
+    setLoading(true)
+    setError('')
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser()
 
     if (!user) {
-      setError('Sessão não encontrada. Por favor, faça login novamente.');
-      setLoading(false);
-      return;
+      setError('Sessão não encontrada. Por favor, faça login novamente.')
+      setLoading(false)
+      return
     }
 
     const { error: upsertError } = await supabase
@@ -36,22 +40,22 @@ export default function OnboardingPage() {
       .upsert({
         id: user.id,
         full_name: fullName,
-        role: 'trainer',
+        role: 'trainer', // Only trainers use this flow now
         updated_at: new Date().toISOString(),
-      });
+      })
 
     if (upsertError) {
-      setError(upsertError.message);
-      setLoading(false);
+      setError(upsertError.message)
+      setLoading(false)
     } else {
-      router.push('/dashboard/trainer');
+      router.push('/dashboard/trainer')
     }
-  };
+  }
 
   return (
     <main className={styles.main}>
       <h1 className={styles.title}>CONFIGURAÇÃO DO TREINADOR</h1>
-
+      
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.inputGroup}>
           <label className={styles.label}>NOME COMPLETO</label>
@@ -72,5 +76,5 @@ export default function OnboardingPage() {
         </button>
       </form>
     </main>
-  );
+  )
 }

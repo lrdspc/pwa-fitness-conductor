@@ -14,9 +14,9 @@ export function createClient() {
 
 export async function getUserProfile(user?: { id: string }): Promise<Profile | null> {
   const supabase = createClient();
-
+  
   let userId = user?.id;
-
+  
   if (!userId) {
     const { data: { session } } = await supabase.auth.getSession();
     userId = session?.user?.id;
@@ -33,7 +33,6 @@ export async function getUserProfile(user?: { id: string }): Promise<Profile | n
     .single();
 
   if (error) {
-    console.error('getUserProfile error:', error.message);
     return null;
   }
 

@@ -1,18 +1,18 @@
 'use client';
 
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
+import { 
+  LineChart, 
+  Line, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
   ResponsiveContainer,
   Legend
 } from 'recharts';
 
 interface ChartProps {
-  data: Record<string, unknown>[];
+  data: any[];
   dataKeys: string[];
   colors?: string[];
   title: string;

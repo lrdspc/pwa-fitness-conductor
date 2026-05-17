@@ -1,24 +1,29 @@
+import React from 'react';
 import { createServerClient } from '@/lib/supabase/supabase-server';
-import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
+import { getStudentPhysicalHistory, getStudentPhotos } from '@/app/actions/assessment-actions';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
-import { redirect } from 'next/navigation';
-import type { PhysicalMetrics } from '@/lib/types';
+import { EvolutionPhotos } from './EvolutionPhotos';
+import { ExportPdfButton } from '@/components/ui/ExportPdfButton';
 
 export default async function StudentAssessmentsPage() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect('/login');
+    return <div>Não autorizado</div>;
   }
 
   const history = await getStudentPhysicalHistory(user.id);
+  const photos = await getStudentPhotos(user.id);
   const chartData = history ? formatMetricsForCharts(history) : [];
 
   return (
     <div className="brutalist-container">
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>MINHA EVOLUÇÃO FÍSICA</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem' }}>
+        <h1 style={{ fontSize: '2.5rem', margin: 0 }}>MINHA EVOLUÇÃO FÍSICA</h1>
+        <ExportPdfButton />
+      </div>
       
       {history && history.length > 0 ? (
         <>
@@ -41,12 +46,14 @@ export default async function StudentAssessmentsPage() {
             </div>
           </section>
 
-          <section>
+          <EvolutionPhotos initialPhotos={photos} />
+
+          <section style={{ marginTop: '3rem' }}>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>HISTÓRICO DETALHADO</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-              {history.map((entry: PhysicalMetrics) => (
+              {history.map((entry: any) => (
                 <div key={entry.id} className="card">
-                  <h3>Avaliação em {entry.created_at ? new Date(entry.created_at).toLocaleDateString('pt-BR') : 'Data não disponível'}</h3>
+                  <h3>Avaliação em {new Date(entry.created_at).toLocaleDateString('pt-BR')}</h3>
                   <p><strong>Peso:</strong> {entry.weight_kg} kg</p>
                   
                   <details>

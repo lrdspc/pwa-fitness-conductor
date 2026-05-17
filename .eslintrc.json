@@ -3,7 +3,6 @@
     "next/core-web-vitals",
     "next/typescript"
   ],
-  "ignorePatterns": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
   "rules": {
     "semi": ["error", "always"],
     "@typescript-eslint/no-explicit-any": "error",

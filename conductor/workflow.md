@@ -154,30 +154,16 @@ Before marking any task complete, verify:
 
 ### Setup
 ```bash
-# Install dependencies
-npm install
-
-# Pull Vercel environment variables (for local development)
-vercel env pull .env.local
-
-# Setup Supabase local (optional - for database development)
-supabase link
-supabase db push
+# Example: Commands to set up the development environment (e.g., install dependencies, configure database)
+# e.g., for a Node.js project: npm install
+# e.g., for a Go project: go mod tidy
 ```
 
 ### Daily Development
 ```bash
-# Start development server
-npm run dev
-
-# Run tests
-npm test
-
-# Run lint
-npm run lint
-
-# Build for production
-npm run build
+# Example: Commands for common daily tasks (e.g., start dev server, run tests, lint, format)
+# e.g., for a Node.js project: npm run dev, npm test, npm run lint
+# e.g., for a Go project: go run main.go, go test ./..., go fmt ./...
 ```
 
 ### Before Committing
@@ -312,39 +298,27 @@ A task is complete when:
 3. Patch vulnerability
 4. Notify affected users (if any)
 5. Document and update security procedures
+## Automated Integration (Direct)
 
-## Deployment Workflow
+O projeto está configurado para um workflow de Integração Contínua e Deployment Contínuo (CI/CD) direto, sem a necessidade de GitHub Actions manuais.
 
-### Infrastructure Integration
-- **GitHub**: Source code hosting (https://github.com/lrdspc/pwa-fitness-conductor)
-- **Vercel**: CI/CD and hosting (https://pwa-fitness-conductor.vercel.app)
-- **Supabase**: Backend (https://pgrdfrsjjszadjtshdui.supabase.co)
+### Architecture
+1. **GitHub <-> Vercel:** Vinculado nativamente. Todo push na branch `main` dispara um build e deploy automático.
+2. **Supabase <-> Vercel:** Vinculado via Vercel Integration. As variáveis de ambiente do Supabase são injetadas automaticamente no Vercel.
+3. **Supabase <-> GitHub:** Gerenciado pelo **Supabase GitHub App**. Permite database branching e migrações automáticas vinculadas a Pull Requests.
 
-### Environment Variables (Vercel)
-```
-NEXT_PUBLIC_SUPABASE_URL=https://pgrdfrsjjszadjtshdui.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_xsFZU3loYiZsIL4zjuubPg_bNqoapKk
-SUPABASE_SERVICE_ROLE_KEY=<secret>
-```
+### Deployment Workflow (Automated)
+1. **Push para GitHub:** Dispara automaticamente o build no Vercel.
+2. **Build Process:** O Vercel executa `npm run build` (que inclui os testes definidos no `package.json`).
+3. **Database Migrations:** Gerenciadas via Supabase CLI ou via GitHub App (se habilitado no dashboard).
 
 ### Pre-Deployment Checklist
-- [x] All tests passing (66 tests)
-- [x] Coverage >80%
-- [x] No linting errors
-- [x] Environment variables configured on Vercel
-- [x] Database migrations applied to Supabase
+- [ ] All tests passing locally (`npm test`)
+- [ ] Environment variables synced (`vercel env pull`)
+- [ ] Database schema in sync (`supabase db pull`)
+- [ ] Documentation updated
 
-### Deployment Steps
-1. Push code to GitHub (main branch)
-2. Vercel automatically detects Next.js and deploys
-3. Database: Use Supabase migrations in `supabase/migrations/`
-4. Verify deployment at Vercel dashboard
-
-### Post-Deployment
-1. Check Vercel deployment logs
-2. Test critical user flows
-3. Verify Supabase connection works
-
+## Task Workflow
 ## Continuous Improvement
 
 - Review workflow weekly

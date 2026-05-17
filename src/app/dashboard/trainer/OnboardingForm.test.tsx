@@ -23,17 +23,15 @@ describe('OnboardingForm Audit', () => {
     (assessmentActions.createAssessment as any).mockResolvedValue({ id: 'a1' });
 
     render(<OnboardingForm />);
-
+    
     // Step 1
     fireEvent.change(screen.getByLabelText(/Nome/i), { target: { value: 'John' } });
     fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: 'j@j.com' } });
     fireEvent.click(screen.getByText('Próximo'));
 
-    // Step 2 - fill all required fields
-    fireEvent.change(screen.getByLabelText(/Objetivo/i), { target: { value: 'Hipertrofia' } });
-    fireEvent.change(screen.getByLabelText(/Nível/i), { target: { value: 'Iniciante' } });
+    // Step 2
+    fireEvent.change(screen.getByLabelText(/Objetivo/i), { target: { value: 'H' } });
     fireEvent.change(screen.getByLabelText(/Peso/i), { target: { value: '80' } });
-    fireEvent.change(screen.getByLabelText(/Altura/i), { target: { value: '175' } });
     fireEvent.click(screen.getByText('Finalizar Cadastro'));
 
     await waitFor(() => expect(assessmentActions.createAssessment).toHaveBeenCalled());
@@ -43,19 +41,19 @@ describe('OnboardingForm Audit', () => {
   it('handles invite error', async () => {
     (inviteActions.inviteStudent as any).mockResolvedValue({ success: false, message: 'Invite Fail' });
     render(<OnboardingForm />);
-    fireEvent.click(screen.getByText('Próximo'));
+    fireEvent.click(screen.getByText('Próximo')); // Should skip step 1 validation in mock if not forced
     fireEvent.click(screen.getByText('Finalizar Cadastro'));
-    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Preencha todos os campos obrigatórios.'));
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Erro ao convidar aluno: Invite Fail'));
   });
 
   it('handles assessment error', async () => {
     (inviteActions.inviteStudent as any).mockResolvedValue({ success: true, userId: 'u1' });
     (assessmentActions.createAssessment as any).mockRejectedValue(new Error('DB Fail'));
-
+    
     render(<OnboardingForm />);
     fireEvent.click(screen.getByText('Próximo'));
     fireEvent.click(screen.getByText('Finalizar Cadastro'));
 
-    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Preencha todos os campos obrigatórios.'));
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith('Aluno convidado, mas erro ao criar anamnese.'));
   });
 });

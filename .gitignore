@@ -17,13 +17,6 @@
 /.next/
 /out/
 
-# pwa build artifacts
-/public/sw.js
-/public/workbox-*.js
-
-# supabase local metadata
-/supabase/.temp/
-
 # production
 /build
 

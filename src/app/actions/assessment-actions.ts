@@ -9,19 +9,9 @@ export async function createAssessment(data: unknown) {
     const validated = AssessmentSchema.parse(data);
     const supabase = await createServerClient();
     const { data: { user } } = await supabase.auth.getUser();
-
+    
     if (!user) {
       throw new Error('Não autorizado');
-    }
-
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (profile?.role !== 'trainer') {
-      throw new Error('Acesso negado: Apenas treinadores podem criar avaliações');
     }
 
     const { data: assessment, error } = await supabase
@@ -61,16 +51,6 @@ export async function savePhysicalMetrics(data: unknown) {
       throw new Error('Não autorizado');
     }
 
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (profile?.role !== 'trainer') {
-      throw new Error('Acesso negado: Apenas treinadores podem salvar métricas');
-    }
-
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .insert([{
@@ -96,10 +76,6 @@ export async function savePhysicalMetrics(data: unknown) {
 export async function getStudentPhysicalHistory(studentId: string) {
   try {
     const supabase = await createServerClient();
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) throw new Error('Não autorizado');
-
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .select('*')
@@ -114,5 +90,58 @@ export async function getStudentPhysicalHistory(studentId: string) {
   } catch (error) {
     throw error;
   }
+}
+
+export async function uploadEvolutionPhoto(formData: FormData) {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) throw new Error('Não autorizado');
+
+    const file = formData.get('photo') as File;
+    const label = formData.get('label') as string;
+    
+    if (!file) throw new Error('Arquivo não encontrado');
+
+    const fileName = `${user.id}/${Date.now()}_${file.name}`;
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('evolution-photos')
+      .upload(fileName, file);
+
+    if (uploadError) throw uploadError;
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('evolution-photos')
+      .getPublicUrl(uploadData.path);
+
+    const { data: photo, error: dbError } = await supabase
+      .from('evolution_photos')
+      .insert({
+        student_id: user.id,
+        photo_url: publicUrl,
+        label: label || 'Evolução'
+      })
+      .select()
+      .single();
+
+    if (dbError) throw dbError;
+    return photo;
+  } catch (error) {
+    console.error('Photo Upload Error:', error);
+    throw error;
+  }
+}
+
+export async function getStudentPhotos(studentId: string) {
+  const supabase = await createServerClient();
+  const { data, error } = await supabase
+    .from('evolution_photos')
+    .select('*')
+    .eq('student_id', studentId)
+    .order('created_at', { ascending: false });
+
+  if (error) throw error;
+  return data;
 }
 

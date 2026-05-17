@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { ClientProviders } from '@/components/ClientProviders';
+import QueryProvider from '@/lib/providers/query-provider';
 
 export const metadata: Metadata = {
   title: 'PWA Personal Trainer',
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#000000',
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -20,10 +20,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
-        <ClientProviders>
+        <QueryProvider>
           {children}
-        </ClientProviders>
+        </QueryProvider>
       </body>
     </html>
   );
 }
+

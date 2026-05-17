@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/lib/supabase/supabase';
 import { Message } from '@/lib/types';
 import { sendMessage } from '@/app/actions/chat-actions';
@@ -11,22 +11,17 @@ export function ChatWindow({ currentUserId, otherUserId, otherUserName }: { curr
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const supabase = useMemo(() => createClient(), []);
+  const supabase = createClient();
 
   useEffect(() => {
     // Load history
     const loadHistory = async () => {
-      const { data, error } = await supabase
+      const { data } = await supabase
         .from('messages')
         .select('*')
         .or(`and(sender_id.eq.${currentUserId},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${currentUserId})`)
         .order('created_at', { ascending: true });
-
-      if (error) {
-        console.error('Erro ao carregar mensagens:', error);
-        setLoading(false);
-        return;
-      }
+      
       if (data) setMessages(data);
       setLoading(false);
     };
@@ -65,7 +60,7 @@ export function ChatWindow({ currentUserId, otherUserId, otherUserName }: { curr
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [currentUserId, otherUserId, supabase]);
+  }, [currentUserId, otherUserId]);
 
   useEffect(() => {
     if (scrollRef.current) {

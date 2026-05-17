@@ -2,14 +2,13 @@ import { createServerClient } from '@/lib/supabase/supabase-server';
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
 import { BrutalistButton } from '@/components/ui/BrutalistButton';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import { NotificationPrompt } from '@/components/ui/NotificationPrompt';
 
 export default async function StudentDashboard() {
   const supabase = await createServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) redirect('/login');
+  if (!user) return null;
 
   const { data: profile } = await supabase
     .from('profiles')
@@ -31,7 +30,16 @@ export default async function StudentDashboard() {
 
   return (
     <div className="brutalist-container">
-      <h1 style={{ marginBottom: '2rem' }}>OLÁ, {profile?.full_name?.toUpperCase() || 'ALUNO'}!</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <h1 style={{ margin: 0 }}>OLÁ, {profile?.full_name?.toUpperCase() || 'ALUNO'}!</h1>
+        <div style={{ background: '#FF4500', color: '#fff', border: '3px solid #000', padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span style={{ fontSize: '1.5rem' }}>🔥</span>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: 'bold', lineHeight: 1 }}>{profile?.current_streak || 0}</span>
+            <span style={{ fontSize: '0.6rem', fontWeight: 'bold', textTransform: 'uppercase' }}>Dias Seguidos</span>
+          </div>
+        </div>
+      </div>
       
       <NotificationPrompt />
 
@@ -76,12 +84,6 @@ export default async function StudentDashboard() {
             </Link>
             <Link href="/dashboard/student/assessments">
               <BrutalistButton variant="secondary" style={{ width: '100%' }}>MINHAS AVALIAÇÕES</BrutalistButton>
-            </Link>
-            <Link href="/dashboard/student/history">
-              <BrutalistButton variant="secondary" style={{ width: '100%' }}>HISTÓRICO DE TREINOS</BrutalistButton>
-            </Link>
-            <Link href="/dashboard/student/photos">
-              <BrutalistButton variant="secondary" style={{ width: '100%' }}>FOTOS DE EVOLUÇÃO</BrutalistButton>
             </Link>
           </div>
         </BrutalistCard>

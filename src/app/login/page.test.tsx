@@ -14,6 +14,7 @@ vi.mock('@/lib/supabase/supabase', () => ({
   createClient: () => ({
     auth: {
       signInWithPassword: vi.fn(),
+      signUp: vi.fn(),
     },
   }),
   getUserProfile: vi.fn(),
@@ -21,12 +22,13 @@ vi.mock('@/lib/supabase/supabase', () => ({
 
 test('LoginPage renders email and password inputs', () => {
   render(<LoginPage />)
-  expect(screen.getByText('ACESSO')).toBeInTheDocument()
+  expect(screen.getByText('PORTAL DO TREINADOR')).toBeInTheDocument()
   expect(screen.getByPlaceholderText('E-MAIL')).toBeInTheDocument()
   expect(screen.getByPlaceholderText('SENHA')).toBeInTheDocument()
 })
 
-test('LoginPage has Sign In button', () => {
+test('LoginPage has Sign In and Sign Up buttons', () => {
   render(<LoginPage />)
   expect(screen.getByRole('button', { name: /ENTRAR/i })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /CADASTRAR/i })).toBeInTheDocument()
 })

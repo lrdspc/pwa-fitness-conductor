@@ -17,25 +17,16 @@ export function NotificationPrompt() {
   }, []);
 
   async function checkSubscription() {
-    try {
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.getSubscription();
-      setIsSubscribed(!!subscription);
-    } catch (e) {
-      console.error('Failed to check subscription:', e);
-    }
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription();
+    setIsSubscribed(!!subscription);
   }
 
   async function subscribe() {
     setLoading(true);
     try {
-      const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-      if (!vapidKey) {
-        throw new Error('Chave VAPID não configurada. Contate o suporte.');
-      }
-
       const registration = await navigator.serviceWorker.ready;
-
+      
       // Request permission
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
@@ -44,7 +35,7 @@ export function NotificationPrompt() {
 
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: vapidKey
+        applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
       });
 
       const res = await saveSubscription(subscription.toJSON());

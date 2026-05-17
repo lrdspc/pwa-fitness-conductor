@@ -1,4 +1,5 @@
 'use server';
+import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { InviteSchema } from '@/lib/validations';
@@ -87,17 +88,15 @@ export async function inviteStudent(
     if (inviteData?.user?.id) {
       const { error: updateError } = await supabaseAdmin
         .from('profiles')
-        .update({
+        .update({ 
           role: 'student',
-          trainer_id: user.id
+          trainer_id: user.id 
         })
         .eq('id', inviteData.user.id);
 
       if (updateError) {
         console.error('Profile Update Error:', updateError);
-        // Attempt to clean up the orphaned auth user
-        await supabaseAdmin.auth.admin.deleteUser(inviteData.user.id).catch(() => {});
-        return { success: false, message: 'Falha ao configurar perfil do aluno.' };
+        return { success: false, message: 'Usuário convidado, mas falha ao definir a função.' };
       }
     }
 

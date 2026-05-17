@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { WorkoutSchema, WorkoutExerciseSchema } from '@/lib/validations';
 import { sendPushNotification } from './notification-actions';
-import { createNotification } from './notification-actions';
 
 export async function createWorkout(data: unknown) {
   try {
@@ -42,15 +41,6 @@ export async function createWorkout(data: unknown) {
       url: `/dashboard/student/${workout.id}`
     });
 
-    // Create in-app notification
-    await createNotification({
-      user_id: validated.student_id,
-      type: 'new_workout',
-      title: 'Novo Treino Disponível!',
-      body: `${profile.full_name || 'Seu treinador'} adicionou: ${validated.title}`,
-      link: `/dashboard/student/${workout.id}`,
-    }).catch(() => {});
-
     return workout;
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -67,7 +57,7 @@ export async function addExerciseToWorkout(data: unknown) {
     const validated = WorkoutExerciseSchema.parse(data);
     const supabase = await createServerClient();
     const { data: { user } } = await supabase.auth.getUser();
-
+    
     if (!user) throw new Error('Não autorizado');
 
     const { data: profile } = await supabase
@@ -77,17 +67,6 @@ export async function addExerciseToWorkout(data: unknown) {
       .single();
 
     if (profile?.role !== 'trainer') throw new Error('Acesso negado');
-
-    // Verify workout belongs to this trainer
-    const { data: workout } = await supabase
-      .from('workouts')
-      .select('trainer_id')
-      .eq('id', validated.workout_id)
-      .single();
-
-    if (!workout || workout.trainer_id !== user.id) {
-      throw new Error('Acesso negado: Treino não pertence a este treinador');
-    }
 
     const { data: exercise, error } = await supabase
       .from('workout_exercises')
