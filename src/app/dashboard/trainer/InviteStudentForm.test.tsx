@@ -1,19 +1,18 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import InviteStudentForm from './InviteStudentForm';
-import * as reactDom from 'react-dom';
 
-// Minimal mock for useActionState since it's complex to mock fully in jsdom
 vi.mock('react', async () => {
   const actual = await vi.importActual('react');
   return {
     ...actual,
-    useActionState: vi.fn((action, initialState) => {
-      if (initialState && (initialState as any).message === 'PENDING_TEST') {
+    useActionState: vi.fn((_action: unknown, initialState: unknown) => {
+      const state = initialState as { message?: string } | null;
+      if (state?.message === 'PENDING_TEST') {
         return [null, vi.fn(), true];
       }
       return [initialState, vi.fn(), false];
-    })
+    }),
   };
 });
 

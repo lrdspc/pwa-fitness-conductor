@@ -88,15 +88,15 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
 
       <h3>Exercícios</h3>
       {workoutExercises.map((we, index) => (
-          <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
-            {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
-              <img 
-                src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url} 
-                alt="Preview" 
-                style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }} 
-              />
-            )}
-            <select value={we.exercise_id} onChange={e => handleExerciseChange(index, 'exercise_id', e.target.value)} required>
+        <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
+          {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
+            <img
+              src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url}
+              alt="Preview"
+              style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }}
+            />
+          )}
+          <select value={we.exercise_id} onChange={e => handleExerciseChange(index, 'exercise_id', e.target.value)} required>
             <option value="">Selecionar Exercício</option>
             {exercises.map(ex => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
           </select>

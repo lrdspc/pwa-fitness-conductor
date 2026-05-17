@@ -19,7 +19,7 @@ export default function AssessmentForm({ studentId }: AssessmentFormProps) {
     setMessage(null);
 
     const formData = new FormData(event.currentTarget);
-    const data: Record<string, any> = {
+    const data: Record<string, unknown> = {
       student_id: studentId,
       weight_kg: Number(formData.get('weight_kg')),
     };
@@ -43,8 +43,9 @@ export default function AssessmentForm({ studentId }: AssessmentFormProps) {
       await savePhysicalMetrics(data);
       setMessage({ type: 'success', text: 'Avaliação salva com sucesso!' });
       (event.target as HTMLFormElement).reset();
-    } catch (error: any) {
-      setMessage({ type: 'error', text: error.message || 'Erro ao salvar avaliação.' });
+    } catch (error: unknown) {
+      const errMsg = error instanceof Error ? error.message : 'Erro ao salvar avaliação.';
+      setMessage({ type: 'error', text: errMsg });
     } finally {
       setLoading(false);
     }

@@ -7,6 +7,7 @@ import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
 import { ChatWindow } from '@/components/ui/ChatWindow';
 import { ExportPdfButton } from '@/components/ui/ExportPdfButton';
+import type { PhysicalMetrics } from '@/lib/types';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -87,9 +88,9 @@ export default async function StudentDetailPage({ params }: PageProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {history.map((entry: any) => (
+                  {history.map((entry: PhysicalMetrics) => (
                     <tr key={entry.id}>
-                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
+                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.created_at ? new Date(entry.created_at).toLocaleDateString('pt-BR') : '-'}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>
                         <button className="brutalist-button secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>DETALHES</button>

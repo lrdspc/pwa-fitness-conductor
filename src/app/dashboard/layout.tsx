@@ -1,54 +1,54 @@
-'use client'
+'use client';
 
-import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { createClient, getUserProfile } from '@/lib/supabase/supabase'
-import styles from './dashboard.module.css'
-import { MobileBottomNav } from '@/components/ui/MobileBottomNav'
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { createClient, getUserProfile } from '@/lib/supabase/supabase';
+import styles from './dashboard.module.css';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
 
 export default function DashboardLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  const [loading, setLoading] = useState(true)
-  const [userRole, setUserRole] = useState<'trainer' | 'student' | null>(null)
-  const router = useRouter()
-  const supabase = createClient()
+  const [loading, setLoading] = useState(true);
+  const [userRole, setUserRole] = useState<'trainer' | 'student' | null>(null);
+  const router = useRouter();
+  const supabase = createClient();
 
   useEffect(() => {
     const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
+      const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        router.push('/login')
-        return
+        router.push('/login');
+        return;
       }
 
-      const profile = await getUserProfile()
+      const profile = await getUserProfile();
       if (!profile) {
-        router.push('/onboarding')
-        return
+        router.push('/onboarding');
+        return;
       }
-      
-      setUserRole(profile.role)
-      setLoading(false)
-    }
 
-    checkUser()
-  }, [router, supabase])
+      setUserRole(profile.role);
+      setLoading(false);
+    };
+
+    checkUser();
+  }, [router, supabase]);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
-    router.push('/login')
-  }
+    await supabase.auth.signOut();
+    router.push('/login');
+  };
 
   if (loading) {
     return (
       <div className={styles.loading}>
         <h1>CARREGANDO...</h1>
       </div>
-    )
+    );
   }
 
   return (
@@ -72,12 +72,12 @@ export default function DashboardLayout({
           <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>SAIR</button></li>
         </ul>
       </nav>
-      
+
       <main className={styles.main}>
         {children}
       </main>
 
       <MobileBottomNav role={userRole} onLogout={handleLogout} />
     </div>
-  )
+  );
 }

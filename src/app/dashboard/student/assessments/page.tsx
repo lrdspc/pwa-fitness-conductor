@@ -3,6 +3,7 @@ import { createServerClient } from '@/lib/supabase/supabase-server';
 import { getStudentPhysicalHistory } from '@/app/actions/assessment-actions';
 import { EvolutionChart } from '@/components/ui/EvolutionChart';
 import { formatMetricsForCharts } from '@/lib/utils/chart-utils';
+import type { PhysicalMetrics } from '@/lib/types';
 
 export default async function StudentAssessmentsPage() {
   const supabase = await createServerClient();
@@ -43,9 +44,9 @@ export default async function StudentAssessmentsPage() {
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', background: '#000', color: '#fff', display: 'inline-block', padding: '0 0.5rem' }}>HISTÓRICO DETALHADO</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-              {history.map((entry: any) => (
+              {history.map((entry: PhysicalMetrics) => (
                 <div key={entry.id} className="card">
-                  <h3>Avaliação em {new Date(entry.created_at).toLocaleDateString('pt-BR')}</h3>
+                  <h3>Avaliação em {entry.created_at ? new Date(entry.created_at).toLocaleDateString('pt-BR') : 'Data não disponível'}</h3>
                   <p><strong>Peso:</strong> {entry.weight_kg} kg</p>
                   
                   <details>

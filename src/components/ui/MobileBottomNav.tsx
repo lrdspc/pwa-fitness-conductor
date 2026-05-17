@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Dumbbell, BarChart2, MessageSquare, Users, LogOut } from 'lucide-react';
+import { Dumbbell, BarChart2, MessageSquare, Users, LogOut } from 'lucide-react';
 import styles from './MobileBottomNav.module.css';
 
 export function MobileBottomNav({ role, onLogout }: { role: 'trainer' | 'student' | null, onLogout: () => void }) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/supabase';
 import { Message } from '@/lib/types';
 import { sendMessage } from '@/app/actions/chat-actions';
@@ -11,7 +11,7 @@ export function ChatWindow({ currentUserId, otherUserId, otherUserName }: { curr
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     // Load history
@@ -60,7 +60,7 @@ export function ChatWindow({ currentUserId, otherUserId, otherUserName }: { curr
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [currentUserId, otherUserId]);
+  }, [currentUserId, otherUserId, supabase]);
 
   useEffect(() => {
     if (scrollRef.current) {
