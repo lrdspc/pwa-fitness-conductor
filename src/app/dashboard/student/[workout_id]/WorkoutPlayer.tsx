@@ -161,12 +161,12 @@ export default function WorkoutPlayer({ workoutId, exercises }: { workoutId: str
         }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
             <div className="form-group">
-              <label>CARGA USADA</label>
-              <input type="number" name="weight" placeholder="KG" required step="0.5" defaultValue={currentExercise.weight_kg} />
+              <label htmlFor={`weight-input-${currentExerciseIndex}`}>CARGA USADA</label>
+              <input id={`weight-input-${currentExerciseIndex}`} type="number" name="weight" placeholder="KG" required step="0.5" defaultValue={currentExercise.weight_kg} />
             </div>
             <div className="form-group">
-              <label>REPS FEITAS</label>
-              <input type="number" name="reps" placeholder="REPS" required min="1" />
+              <label htmlFor={`reps-input-${currentExerciseIndex}`}>REPS FEITAS</label>
+              <input id={`reps-input-${currentExerciseIndex}`} type="number" name="reps" placeholder="REPS" required min="1" />
             </div>
           </div>
           <BrutalistButton type="submit" variant="primary" style={{ marginBottom: '1.5rem' }}>REGISTRAR SÉRIE</BrutalistButton>
