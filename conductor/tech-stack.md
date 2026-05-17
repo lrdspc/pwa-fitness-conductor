@@ -1,26 +1,40 @@
-# Stack Tecnológico - PWA para Personal Trainers
+# Stack Tecnológico - PWA Fitness Conductor
 
 ## Frontend
-- **Framework:** Next.js (App Router).
-- **Linguagem:** TypeScript (Strict Mode).
-- **Estilização:** Vanilla CSS (CSS Modules). Foco em variáveis CSS para temas Brutalistas.
-- **Integração PWA:** `@ducanh2912/next-pwa` (Service Workers, Manifesto, cache NetworkFirst).
+- **Framework:** Next.js 15.5.18 (App Router)
+- **Linguagem:** TypeScript ^5.0.0 (Strict Mode)
+- **UI:** React 19.0.0
+- **Estilização:** Vanilla CSS (CSS Modules) + CSS Variables
+- **PWA:** @ducanh2912/next-pwa (Service Workers, NetworkFirst caching)
 
 ## Backend & Infraestrutura
-- **Backend-as-a-Service:** Supabase.
-  - **Bibliotecas:** `@supabase/supabase-js`, `@supabase/ssr`.
-  - **Inicialização:** Padrão `async createServerClient()` mandatório para Server Components/Actions para garantir segurança e contexto de cookies.
-  - **Banco de Dados:** PostgreSQL com Row Level Security (RLS) mandatório para isolamento de dados.
-  - **Autenticação:** Supabase Auth (Links Mágicos via convite admin, proibindo auto-registro).
-- **Hospedagem & CI/CD:** Vercel (Integração Nativa com GitHub e Supabase).
+- **BaaS:** Supabase
+  - **Bibliotecas:** `@supabase/supabase-js` ^2.105.4, `@supabase/ssr` ^0.10.3
+  - **Cliente:** `createServerClient()` para Server Components/Actions
+  - **Banco:** PostgreSQL com Row Level Security (RLS)
+  - **Auth:** Supabase Auth (convite admin, não auto-registro)
+- **Hospedagem:** Vercel (GitHub integration)
 
-## Ferramentas & Bibliotecas
-- **Busca de Dados:** TanStack Query v5 (React Query) para cache e Sincronização Offline.
-- **Gráficos (Planejado):** TanStack Charts ou Recharts para evolução do aluno.
-- **Notificações (Planejado):** Web Push API.
-- **Ícones:** Lucide React ou Phosphor Icons.
-- **Qualidade de Código:** 
-  - **Linting:** ESLint (Google Style Guide).
-  - **Tipagem:** Sistema de Tipos Compartilhados (`src/lib/types.ts`).
-  - **Testes:** Vitest + React Testing Library.
+## Bibliotecas
+- **Estado:** TanStack Query v5 ^5.100.10
+- **Gráficos:** Recharts ^3.8.1
+- **Validação:** Zod ^4.4.3
+- **Ícones:** Lucide React ^1.16.0
+- **Notificações:** Web Push API + web-push ^3.6.7
 
+## Qualidade de Código
+- **Testes:** Vitest + React Testing Library
+- **Linting:** ESLint (next/core-web-vitals, custom rules)
+- **Tipagem:** `src/lib/types.ts` centralizado
+
+## Versões Atuais (package.json)
+```json
+{
+  "next": "15.5.18",
+  "react": "^19.0.0",
+  "typescript": "^5.0.0",
+  "@supabase/supabase-js": "^2.105.4",
+  "@tanstack/react-query": "^5.100.10",
+  "zod": "^4.4.3"
+}
+```

@@ -8,113 +8,105 @@
 ## Tables
 
 ### 1. profiles
-User profiles with roles (trainer/student).
 ```sql
-- id (uuid, PK, references auth.users)
-- updated_at (timestamp)
-- full_name (text)
-- role (text, check: 'trainer' | 'student')
+id (uuid, PK, FK -> auth.users)
+updated_at (timestamp)
+full_name (text)
+role (text) -- 'trainer' | 'student'
+trainer_id (uuid, FK -> profiles) -- para alunos
 ```
+RLS: Public read, users manage own.
 
 ### 2. workouts
-Training programs created by trainers for students.
 ```sql
-- id (uuid, PK)
-- trainer_id (uuid, FK -> profiles)
-- student_id (uuid, FK -> profiles)
-- title (text)
-- description (text)
-- created_at (timestamp)
+id (uuid, PK)
+trainer_id (uuid, FK -> profiles)
+student_id (uuid, FK -> profiles)
+title (text)
+description (text)
+created_at (timestamp)
 ```
+RLS: Trainers manage, students view own.
 
 ### 3. exercises
-Exercise library.
 ```sql
-- id (uuid, PK)
-- name (text)
-- description (text)
-- video_url (text)
-- thumbnail_url (text)
+id (uuid, PK)
+name (text)
+description (text)
+video_url (text)
+thumbnail_url (text)
 ```
+RLS: Public read.
 
 ### 4. workout_exercises
-Exercises assigned to workouts.
 ```sql
-- id (uuid, PK)
-- workout_id (uuid, FK -> workouts)
-- exercise_id (uuid, FK -> exercises)
-- sets (int)
-- reps (text)
-- weight_kg (numeric)
-- order_index (int)
+id (uuid, PK)
+workout_id (uuid, FK -> workouts)
+exercise_id (uuid, FK -> exercises)
+sets (int)
+reps (text)
+weight_kg (numeric)
+rest_seconds (int)
+order_index (int)
 ```
+RLS: Trainers manage.
 
 ### 5. assessments
-Student anamnesis/initial assessment.
 ```sql
-- id (uuid, PK)
-- student_id (uuid, FK -> profiles)
-- trainer_id (uuid, FK -> profiles)
-- objective (text)
-- experience_level (text)
-- limitations (text)
-- weight_kg (numeric)
-- height_cm (numeric)
-- created_at (timestamp)
+id (uuid, PK)
+student_id (uuid, FK -> profiles)
+trainer_id (uuid, FK -> profiles)
+objective (text)
+experience_level (text)
+limitations (text)
+weight_kg (numeric)
+height_cm (numeric)
+created_at (timestamp)
 ```
+RLS: Trainers manage, students view own.
 
 ### 6. physical_metrics
-Periodic physical measurements.
 ```sql
-- id (uuid, PK)
-- student_id (uuid, FK -> profiles)
-- trainer_id (uuid, FK -> profiles)
-- weight_kg (numeric)
-- neck_cm, chest_cm, waist_cm, abdomen_cm, hip_cm
-- biceps_r_cm, biceps_l_cm, thigh_r_cm, thigh_l_cm, calf_r_cm, calf_l_cm
-- skinfold_* (multiple measurements in mm)
-- created_at (timestamp)
+id (uuid, PK)
+student_id (uuid, FK -> profiles)
+trainer_id (uuid, FK -> profiles)
+weight_kg (numeric)
+neck_cm, chest_cm, waist_cm, abdomen_cm, hip_cm
+biceps_r_cm, biceps_l_cm, thigh_r_cm, thigh_l_cm, calf_r_cm, calf_l_cm
+skinfold_chest_mm, skinfold_axillary_mm, skinfold_triceps_mm
+skinfold_subscapular_mm, skinfold_abdominal_mm, skinfold_suprailiac_mm, skinfold_thigh_mm
+created_at (timestamp)
 ```
+RLS: Trainers manage, students view own.
 
 ### 7. messages
-Real-time chat between trainers and students.
 ```sql
-- id (uuid, PK)
-- sender_id (uuid, FK -> auth.users)
-- receiver_id (uuid, FK -> auth.users)
-- content (text)
-- is_read (boolean)
-- created_at (timestamp)
+id (uuid, PK)
+sender_id (uuid, FK -> auth.users)
+receiver_id (uuid, FK -> auth.users)
+content (text)
+is_read (boolean)
+created_at (timestamp)
 ```
+RLS: Users view/send own. Realtime enabled.
 
 ### 8. push_subscriptions
-Web push notification subscriptions.
 ```sql
-- id (uuid, PK)
-- user_id (uuid, FK -> auth.users)
-- subscription_json (text)
-- created_at (timestamp)
+id (uuid, PK)
+user_id (uuid, FK -> auth.users)
+subscription_json (text)
+created_at (timestamp)
 ```
 
-## Row Level Security (RLS)
-
-All tables have RLS enabled with policies:
-- **profiles**: Public read, user insert/update own
-- **workouts**: Trainers manage, students view own
-- **exercises**: Public read
-- **workout_exercises**: Trainers manage
-- **assessments**: Trainers manage, students view own
-- **physical_metrics**: Trainers manage, students view own
-- **messages**: Users view/send own messages
-- **push_subscriptions**: User manages own
-
-## Auth Configuration
-- Sign up: Admin invite only (trainers invite students)
-- Authentication: Supabase Auth (email/password)
-- Trigger: `handle_new_user()` creates profile on signup
+## Auth Trigger
+```sql
+-- Function: handle_new_user()
+-- Trigger: on_auth_user_created
+Creates profile automatically on signup.
+```
 
 ## Migrations
-All migrations are in `supabase/migrations/`:
+Local: `supabase/migrations/`
 - 20260516_create_profiles.sql
 - 20260516_create_workouts.sql
 - 20260516_create_assessments.sql
