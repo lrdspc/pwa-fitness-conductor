@@ -42,24 +42,11 @@ export default function LoginPage() {
     await doLogin(email, password);
   };
 
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage('');
-    const { error } = await supabase.auth.signUp({ email, password });
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage('Verifique seu e-mail para confirmação!');
-    }
-    setLoading(false);
-  };
-
   return (
     <main className={styles.main}>
       <h1 className={styles.title}>ACESSO</h1>
       <p style={{marginBottom: '2rem', fontWeight: 'bold'}}>Entre com seu email e senha.</p>
-      <form className={styles.form}>
+      <form className={styles.form} onSubmit={handleSignIn}>
         <input
           type="email"
           placeholder="E-MAIL"
@@ -75,26 +62,12 @@ export default function LoginPage() {
           className={styles.input}
         />
         <div className={styles.actions}>
-          <button onClick={handleSignIn} disabled={loading} className={styles.button}>
+          <button type="submit" disabled={loading} className={styles.button}>
             {loading ? '...' : 'ENTRAR'}
-          </button>
-          <button onClick={handleSignUp} disabled={loading} className={styles.buttonSecondary}>
-            {loading ? '...' : 'CADASTRAR'}
           </button>
         </div>
         {message && <p className={styles.message}>{message}</p>}
       </form>
-
-      {process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_DEV_TRAINER_EMAIL && process.env.NEXT_PUBLIC_DEV_TRAINER_PASSWORD && (
-        <button
-          type="button"
-          onClick={() => doLogin(process.env.NEXT_PUBLIC_DEV_TRAINER_EMAIL!, process.env.NEXT_PUBLIC_DEV_TRAINER_PASSWORD!)}
-          disabled={loading}
-          style={{ width: '100%', padding: '0.6rem', border: '1px solid #39FF14', borderRadius: '4px', background: '#111', color: '#39FF14', cursor: 'pointer', fontSize: '0.85rem', marginTop: '1rem' }}
-        >
-          {loading ? 'ENTRANDO...' : '⚡ LOGIN RÁPIDO - PERSONAL'}
-        </button>
-      )}
 
       <div style={{marginTop: '3rem', textAlign: 'center'}}>
         <Link href="/" style={{color: 'var(--border)', fontWeight: 'bold', textDecoration: 'none', borderBottom: '2px solid transparent'}}>

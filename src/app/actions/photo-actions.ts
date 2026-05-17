@@ -20,6 +20,16 @@ export async function createProgressPhoto(data: unknown) {
 
     if (profile?.role !== 'trainer') throw new Error('Acesso negado: Apenas treinadores podem adicionar fotos');
 
+    const { data: studentProfile } = await supabase
+      .from('profiles')
+      .select('trainer_id')
+      .eq('id', validated.student_id)
+      .single();
+
+    if (studentProfile?.trainer_id !== user.id) {
+      throw new Error('Acesso negado');
+    }
+
     const { data: photo, error } = await supabase
       .from('progress_photos')
       .insert({
@@ -109,14 +119,39 @@ export async function deleteProgressPhoto(photoId: string) {
   }
 }
 
-export async function getUploadUrl(fileName: string) {
+export async function getUploadUrl(studentId: string, fileName: string) {
   try {
     const supabase = await createServerClient();
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Não autorizado');
 
-    const filePath = `${user.id}/${Date.now()}-${fileName}`;
+    const safeFileName = fileName.replaceAll('/', '_').replaceAll('\\', '_');
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role, trainer_id')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role === 'student') {
+      if (studentId !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    } else if (profile?.role === 'trainer') {
+      const { data: studentProfile } = await supabase
+        .from('profiles')
+        .select('trainer_id')
+        .eq('id', studentId)
+        .single();
+
+      if (studentProfile?.trainer_id !== user.id) {
+        throw new Error('Acesso negado');
+      }
+    } else {
+      throw new Error('Acesso negado');
+    }
+
+    const filePath = `${studentId}/${Date.now()}-${safeFileName}`;
 
     const { data, error } = await supabase.storage
       .from('progress-photos')
