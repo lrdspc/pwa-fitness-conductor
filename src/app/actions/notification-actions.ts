@@ -1,6 +1,7 @@
 'use server';
 
 import { z } from 'zod';
+import { createClient } from '@supabase/supabase-js';
 import { createServerClient } from '@/lib/supabase/supabase-server';
 import { PushSubscriptionSchema, NotificationSchema } from '@/lib/validations';
 import webpush from 'web-push';
@@ -72,7 +73,50 @@ export async function createNotification(data: unknown) {
     const validated = NotificationSchema.parse(data);
     const supabase = await createServerClient();
 
-    const { data: notification, error } = await supabase
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      return { success: false, error: 'Não autorizado' };
+    }
+
+    const { data: senderProfile, error: senderProfileError } = await supabase
+      .from('profiles')
+      .select('role, trainer_id')
+      .eq('id', user.id)
+      .single();
+
+    if (senderProfileError || !senderProfile) {
+      return { success: false, error: 'Falha ao carregar perfil' };
+    }
+
+    const isSelf = validated.user_id === user.id;
+    const isStudentToTrainer = senderProfile.role === 'student' && senderProfile.trainer_id === validated.user_id;
+    let isTrainerToStudent = false;
+
+    if (senderProfile.role === 'trainer' && validated.user_id !== user.id) {
+      const { data: receiverProfile } = await supabase
+        .from('profiles')
+        .select('role, trainer_id')
+        .eq('id', validated.user_id)
+        .single();
+
+      isTrainerToStudent = receiverProfile?.role === 'student' && receiverProfile.trainer_id === user.id;
+    }
+
+    if (!isSelf && !isStudentToTrainer && !isTrainerToStudent) {
+      return { success: false, error: 'Acesso negado' };
+    }
+
+    const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!adminUrl || !adminKey) {
+      return { success: false, error: 'Erro de configuração do servidor' };
+    }
+
+    const supabaseAdmin = createClient(adminUrl, adminKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+
+    const { data: notification, error } = await supabaseAdmin
       .from('notifications')
       .insert({
         user_id: validated.user_id,
