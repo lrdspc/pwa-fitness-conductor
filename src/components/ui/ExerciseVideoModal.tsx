@@ -90,7 +90,7 @@ export function ExerciseVideoModal({
         padding: '1rem',
         position: 'relative'
       }}
-        onClick={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
       >
         <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, marginBottom: '1rem', border: '4px solid black' }}>
           <iframe
