@@ -1,0 +1,3 @@
+## 2024-05-24 - High-contrast focus state for Brutalist design
+**Learning:** The Brutalist design theme removes the default browser focus outlines (`outline: none`), which introduces accessibility issues specifically for keyboard navigation because interactive elements don't show a visual change on focus.
+**Action:** When adding or updating custom components (e.g. inputs, buttons, cards), always explicitly provide a high-contrast `:focus-visible` alternative (such as `outline: 4px solid var(--color-accent)`) to maintain keyboard accessibility, especially when they disable the default focus style.

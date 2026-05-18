@@ -35,6 +35,11 @@
   color: white;
 }
 
+.input:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -56,6 +61,11 @@
   transform: scale(0.95);
 }
 
+.button:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .buttonSecondary {
   background: var(--background);
   color: var(--foreground);
@@ -64,6 +74,11 @@
   font-weight: bold;
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+.buttonSecondary:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .message {
