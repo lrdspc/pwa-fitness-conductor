@@ -36,6 +36,11 @@
   background: rgba(57, 255, 20, 0.1);
 }
 
+.navItem:focus-visible {
+  outline: 4px solid #39FF14;
+  outline-offset: -4px;
+}
+
 .label {
   font-size: 0.65rem;
   font-family: var(--font-display);

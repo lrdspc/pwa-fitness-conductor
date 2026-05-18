@@ -46,6 +46,11 @@
   color: white;
 }
 
+.input:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .button {
   background: var(--foreground);
   color: var(--background);
@@ -60,6 +65,11 @@
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .successMessage {
