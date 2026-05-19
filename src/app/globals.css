@@ -92,6 +92,11 @@ input:focus, select:focus, textarea:focus {
   box-shadow: inset 4px 4px 0px rgba(0,0,0,0.05);
 }
 
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 4px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 label {
   display: block;
   font-weight: 900;
@@ -143,6 +148,12 @@ label {
   cursor: pointer;
   transition: all 0.1s ease;
   width: auto;
+  outline: none;
+}
+
+.brutalist-button:focus-visible {
+  outline: 4px solid var(--color-black);
+  outline-offset: 2px;
 }
 
 .brutalist-button:active {
