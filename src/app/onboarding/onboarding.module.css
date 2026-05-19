@@ -47,6 +47,11 @@
   color: white;
 }
 
+.input:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .roles {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -87,6 +92,12 @@
   font-size: 1.5rem;
   cursor: pointer;
   text-transform: uppercase;
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 4px solid var(--foreground);
+  outline-offset: 4px;
 }
 
 .button:disabled {
