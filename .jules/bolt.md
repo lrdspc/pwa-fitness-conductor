@@ -1,0 +1,3 @@
+## 2024-05-19 - Avoid O(n) array lookups in relation rendering
+**Learning:** In React relation-heavy views (e.g., mapping over workoutExercises and looking up thumbnail_url from exercises array using `.find()`), doing an O(n) `.find()` lookup inside a `.map()` loop leads to poor rendering performance, especially when `m` (items being mapped) or `n` (the lookup array) is large.
+**Action:** Always pre-compute a Map or Dictionary from the target array (e.g., mapping IDs to items) using `useMemo` when looking up reference data inside a render loop, reducing lookup time to O(1) and overall render complexity from O(n * m) to O(m).
