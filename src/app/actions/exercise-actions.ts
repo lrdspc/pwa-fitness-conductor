@@ -18,6 +18,16 @@ export async function updateExerciseMedia(formData: FormData) {
     throw new Error('Unauthorized');
   }
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (profile?.role !== 'trainer') {
+    throw new Error('Forbidden: Only trainers can modify exercises.');
+  }
+
   const rawData = {
     exercise_id: formData.get('exercise_id'),
     video_url: formData.get('video_url'),
