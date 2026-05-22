@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { createWorkout, addExerciseToWorkout } from '@/app/actions/workout-actions';
 import { Profile, ExerciseMetadata } from '@/lib/types';
 
@@ -12,6 +12,15 @@ export type WorkoutExerciseInput = {
 };
 
 export default function WorkoutBuilder({ students, exercises, trainerId }: { students: Profile[], exercises: ExerciseMetadata[], trainerId: string }) {
+  // ⚡ Bolt: Performance Optimization
+  // Pre-compute a lookup dictionary to avoid O(n) array lookups (exercises.find)
+  // inside the rendering .map() loop, ensuring O(1) lookups during re-renders.
+  const exerciseMap = useMemo(() => {
+    const map = new Map<string, ExerciseMetadata>();
+    exercises.forEach(ex => map.set(ex.id, ex));
+    return map;
+  }, [exercises]);
+
   const [studentId, setStudentId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -87,11 +96,13 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
       </div>
 
       <h3>Exercícios</h3>
-      {workoutExercises.map((we, index) => (
+      {workoutExercises.map((we, index) => {
+        const selectedExercise = exerciseMap.get(we.exercise_id);
+        return (
           <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
-            {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
+            {we.exercise_id && selectedExercise?.thumbnail_url && (
               <img 
-                src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url} 
+                src={selectedExercise.thumbnail_url}
                 alt="Preview" 
                 style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }} 
               />
@@ -105,7 +116,8 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
           <input type="number" placeholder="Carga (kg)" value={we.weight_kg} onChange={e => handleExerciseChange(index, 'weight_kg', e.target.value)} />
           <input type="number" placeholder="Descanso (s)" value={we.rest_seconds} onChange={e => handleExerciseChange(index, 'rest_seconds', e.target.value)} required min="0" />
         </div>
-      ))}
+        );
+      })}
       <button type="button" onClick={handleAddExercise} className="brutalist-button secondary">+ Adicionar Exercício</button>
       
       <div style={{ marginTop: '2rem' }}>
