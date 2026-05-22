@@ -126,6 +126,13 @@ label {
   }
 }
 
+/* Accessibility - High-contrast focus states */
+*:focus-visible {
+  outline: 4px solid var(--color-accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px var(--color-black);
+}
+
 /* Utility Components */
 .brutalist-button {
   display: inline-flex;
