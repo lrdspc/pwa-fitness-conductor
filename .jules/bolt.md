@@ -1,0 +1,3 @@
+## 2025-02-23 - Avoid O(N) array lookups in rendering loops
+**Learning:** React components that render related data lists (like exercises within a workout) often fall into the trap of using `Array.prototype.find()` inside the `.map()` loop to look up relational data (e.g., getting an exercise's thumbnail from its ID). This causes an O(N*M) operation on every render, where N is the number of items being mapped and M is the size of the relation array.
+**Action:** Always pre-compute a lookup Map or Dictionary via `useMemo` for relation arrays. This guarantees O(1) lookups during re-renders. I have applied this pattern to `WorkoutBuilder.tsx`.
