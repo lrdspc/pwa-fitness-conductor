@@ -59,13 +59,17 @@ describe('Physical Assessment Actions', () => {
   describe('getStudentPhysicalHistory', () => {
     it('fetches history successfully', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({
-            eq: vi.fn(() => ({
-              order: vi.fn().mockResolvedValue({ data: [{ weight_kg: 75 }], error: null })
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        from: vi.fn((table) => {
+          if (table === 'profiles') return { select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })) };
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn(() => ({
+                order: vi.fn().mockResolvedValue({ data: [{ weight_kg: 75 }], error: null })
+              }))
             }))
-          }))
-        }))
+          };
+        })
       });
 
       const res = await getStudentPhysicalHistory(OTHER_UUID);
@@ -75,13 +79,17 @@ describe('Physical Assessment Actions', () => {
 
     it('throws error if fetch fails', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
-        from: vi.fn(() => ({
-          select: vi.fn(() => ({
-            eq: vi.fn(() => ({
-              order: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Error') })
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        from: vi.fn((table) => {
+          if (table === 'profiles') return { select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) })) };
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn(() => ({
+                order: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Error') })
+              }))
             }))
-          }))
-        }))
+          };
+        })
       });
 
       await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('DB Error');
