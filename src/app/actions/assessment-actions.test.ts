@@ -59,6 +59,7 @@ describe('Physical Assessment Actions', () => {
   describe('getStudentPhysicalHistory', () => {
     it('fetches history successfully', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
         from: vi.fn(() => ({
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
@@ -73,8 +74,17 @@ describe('Physical Assessment Actions', () => {
       expect(res[0].weight_kg).toBe(75);
     });
 
+    it('throws error if unauthorized', async () => {
+      (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: null } }) }
+      });
+
+      await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('Não autorizado');
+    });
+
     it('throws error if fetch fails', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
         from: vi.fn(() => ({
           select: vi.fn(() => ({
             eq: vi.fn(() => ({

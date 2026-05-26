@@ -76,6 +76,12 @@ export async function savePhysicalMetrics(data: unknown) {
 export async function getStudentPhysicalHistory(studentId: string) {
   try {
     const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      throw new Error('Não autorizado');
+    }
+
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .select('*')
@@ -135,6 +141,10 @@ export async function uploadEvolutionPhoto(formData: FormData) {
 
 export async function getStudentPhotos(studentId: string) {
   const supabase = await createServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) throw new Error('Não autorizado');
+
   const { data, error } = await supabase
     .from('evolution_photos')
     .select('*')
