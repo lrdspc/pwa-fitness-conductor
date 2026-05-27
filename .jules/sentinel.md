@@ -1,0 +1,4 @@
+## 2025-02-18 - Prevent IDOR in Server Actions
+**Vulnerability:** IDOR (Insecure Direct Object Reference) in `getStudentPhysicalHistory` and `getStudentPhotos` server actions where `studentId` could be arbitrary input and returned sensitive physical health metrics and evolution photos.
+**Learning:** Next.js server actions exported in a `'use server'` file are public HTTP endpoints and require explicit authentication and authorization checks. Because these files were missing `supabase.auth.getUser()`, any user or unauthenticated caller could bypass restrictions and access others' data.
+**Prevention:** Always ensure `supabase.auth.getUser()` is called at the beginning of sensitive server actions. Furthermore, ensure that the caller either is the resource owner (e.g., `user.id === studentId`) or has an elevated role (e.g., `trainer`) before allowing data retrieval.
