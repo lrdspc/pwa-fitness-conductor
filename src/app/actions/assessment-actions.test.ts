@@ -59,6 +59,7 @@ describe('Physical Assessment Actions', () => {
   describe('getStudentPhysicalHistory', () => {
     it('fetches history successfully', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: OTHER_UUID } } }) },
         from: vi.fn(() => ({
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
