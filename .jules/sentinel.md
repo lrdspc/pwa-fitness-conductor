@@ -1,0 +1,4 @@
+## 2024-05-30 - Fix authorization bypass in exercise media updates
+**Vulnerability:** The server action `updateExerciseMedia` only checked if a user was authenticated (had an active session), but failed to authorize that the user actually possessed the "trainer" role required to modify the common `exercises` table. A regular student user could modify exercise videos and thumbnails.
+**Learning:** In Supabase applications, RLS policies are the first line of defense, but when relying on server actions, explicit authorization checks (`profile?.role === 'trainer'`) must always complement authentication checks, especially on tables where updates impact all users.
+**Prevention:** Always verify the caller's role via the `profiles` table before performing any write operations in server actions, rather than relying exclusively on `auth.getUser()`.
