@@ -1,0 +1,4 @@
+## 2025-02-27 - Server Actions Missing Authorization Checks
+**Vulnerability:** Authorization Bypass (Insecure Direct Object Reference / Privilege Escalation)
+**Learning:** In Supabase, relying solely on Row Level Security (RLS) is an anti-pattern. While RLS might block unauthorized data access, the server action function (`updateExerciseMedia`) can still be called, potentially leaking information or allowing a user to perform an action they shouldn't. Server actions must explicitly query the `profiles` table to check if `profile.role === 'trainer'` after authenticating `!user`.
+**Prevention:** Always verify both authentication (`supabase.auth.getUser()`) and authorization (query `profiles` for role) at the top of every server action that performs sensitive operations before executing logic.
