@@ -1,0 +1,3 @@
+## 2024-06-05 - Avoid O(N) array lookups inside rendering loops
+**Learning:** In React components like `WorkoutBuilder`, using `.find()` inside a `.map()` render loop to associate relational data (e.g., finding an exercise by ID for each row in a form) results in O(M * N) complexity, leading to performance bottlenecks during re-renders, especially with large datasets or many rows.
+**Action:** Always pre-compute a lookup dictionary (`Map` or `Record<string, T>`) using `useMemo` before the render loop. This ensures lookups inside the loop are O(1), improving re-render performance and adhering to Bolt's speed principles.
