@@ -58,7 +58,7 @@ export default async function StudentAssessmentsPage() {
                   
                   <details>
                     <summary style={{ cursor: 'pointer', fontWeight: 'bold', borderBottom: '2px solid black', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
-                      Ver Medidas Completas
+                      Ver Medidas Completas de {new Date(entry.created_at).toLocaleDateString('pt-BR')}
                     </summary>
                     <div style={{ padding: '0.5rem' }}>
                       <h4>Circunferências (cm)</h4>
