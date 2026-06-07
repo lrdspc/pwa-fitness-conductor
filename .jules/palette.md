@@ -1,0 +1,3 @@
+## 2024-06-07 - Dynamic Aria Labels for Repetitive Buttons
+**Learning:** Repetitive action buttons/links in mapped lists/tables (e.g., "EDITAR MÍDIA", "AVALIAÇÕES & PROGRESSO", "DETALHES") lack context for screen reader users. The codebase pattern involves generating unique `aria-label` attributes derived from item-specific data (like names or dates) while preserving the visible text in the label to comply with the 'Label in Name' WCAG rule.
+**Action:** Always check `.map()` loops rendering interactive elements. Ensure dynamically generated items have distinct `aria-label` attributes incorporating item-specific context alongside the visible text.
