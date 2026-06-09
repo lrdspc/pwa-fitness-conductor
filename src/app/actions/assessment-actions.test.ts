@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { savePhysicalMetrics, getStudentPhysicalHistory } from './assessment-actions';
+import { savePhysicalMetrics, getStudentPhysicalHistory, uploadEvolutionPhoto } from './assessment-actions';
 import * as supabaseServer from '@/lib/supabase/supabase-server';
 
 const MOCK_UUID = '550e8400-e29b-41d4-a716-446655440000';
@@ -85,6 +85,41 @@ describe('Physical Assessment Actions', () => {
       });
 
       await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('DB Error');
+    });
+  });
+
+  describe('uploadEvolutionPhoto', () => {
+    it('sanitizes file name to prevent path traversal', async () => {
+      const mockUpload = vi.fn().mockResolvedValue({ data: { path: 'mock/path' }, error: null });
+      const mockGetPublicUrl = vi.fn().mockReturnValue({ data: { publicUrl: 'mock/url' } });
+      const mockInsert = vi.fn().mockReturnValue({ select: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: { id: 'photo-id' }, error: null }) }) });
+
+      (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        storage: {
+          from: vi.fn(() => ({
+            upload: mockUpload,
+            getPublicUrl: mockGetPublicUrl
+          }))
+        },
+        from: vi.fn(() => ({
+          insert: mockInsert
+        }))
+      });
+
+      const formData = new FormData();
+      const mockFile = new File([''], '../../../etc/passwd.png', { type: 'image/png' });
+      formData.append('photo', mockFile);
+      formData.append('label', 'Test');
+
+      await uploadEvolutionPhoto(formData);
+
+      expect(mockUpload).toHaveBeenCalled();
+      const uploadArgs = mockUpload.mock.calls[0];
+      const uploadedFileName = uploadArgs[0];
+
+      expect(uploadedFileName).not.toContain('../');
+      expect(uploadedFileName).toMatch(new RegExp(`^${MOCK_UUID}/\\d+_\\.\\._\\.\\._\\.\\._etc_passwd\\.png$`));
     });
   });
 });
