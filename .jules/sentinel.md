@@ -1,0 +1,4 @@
+## 2024-05-24 - Path Traversal in File Uploads
+**Vulnerability:** Found a path traversal vulnerability in `uploadEvolutionPhoto` where the `file.name` parameter from a multipart form data upload was directly concatenated into the Supabase storage path (`${user.id}/${Date.now()}_${file.name}`) without sanitization. An attacker could potentially upload files like `../../../etc/passwd.png` to manipulate file storage paths.
+**Learning:** External user input, such as file names (`file.name`), must never be implicitly trusted when constructing backend system paths (like Supabase Storage locations).
+**Prevention:** Always sanitize filenames using a strict allowlist regex (e.g., `replace(/[^a-zA-Z0-9.-]/g, '_')`) before using them in storage paths or file system operations to prevent arbitrary file overwrite and path traversal vulnerabilities.
