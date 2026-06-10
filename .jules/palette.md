@@ -1,0 +1,3 @@
+## 2024-06-10 - Repetitive Action Buttons and WCAG "Label in Name"
+**Learning:** In maps where rows generate repetitive buttons (e.g. table actions like "DETALHES"), ARIA labels must be dynamically generated to be unique based on item data (e.g., date or ID). Crucially, the WCAG 'Label in Name' rule dictates that any visible text ("DETALHES") must also be included inside the `aria-label` string to ensure speech-recognition users can activate it using the visible name.
+**Action:** When adding ARIA labels to repetitive action buttons, construct labels using template strings to embed unique row data, and always ensure the visible text is present within the `aria-label`.
