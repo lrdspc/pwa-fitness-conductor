@@ -1,0 +1,3 @@
+## 2024-03-21 - Unique ARIA Labels for Repetitive Actions
+**Learning:** Repetitive action buttons (like "Details", "Edit", "Delete") inside mapped lists or tables create accessibility barriers when they all share the same visible text without additional context. Screen reader users will hear multiple identical buttons without knowing which item they apply to.
+**Action:** When creating repetitive action buttons in mapped elements, dynamically generate unique `aria-label` attributes derived from item-specific data (e.g., ID, date, or name). Ensure compliance with the WCAG "Label in Name" rule by including the visible text within the `aria-label` (e.g., "Details for [Item Name]").
