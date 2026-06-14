@@ -92,7 +92,13 @@ export default async function StudentDetailPage({ params }: PageProps) {
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
                       <td style={{ padding: '0.5rem', border: '2px solid black' }}>
-                        <button className="brutalist-button secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>DETALHES</button>
+                        <button
+                          className="brutalist-button secondary"
+                          style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                          aria-label={`DETALHES da avaliação de ${new Date(entry.created_at).toLocaleDateString('pt-BR')}`}
+                        >
+                          DETALHES
+                        </button>
                       </td>
                     </tr>
                   ))}
