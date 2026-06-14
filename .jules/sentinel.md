@@ -1,0 +1,4 @@
+## 2024-05-28 - Path Traversal via Unsanitized File Name in Supabase Storage Upload
+**Vulnerability:** In `src/app/actions/assessment-actions.ts`, the original file name (`file.name`) from a FormData upload was directly concatenated into the Supabase storage path (`${user.id}/${Date.now()}_${file.name}`). This could allow path traversal or arbitrary file overwrite if a malicious user provided a crafted file name like `../../../malicious.js` or `index.html`.
+**Learning:** External user input, such as file names, must never be implicitly trusted when constructing backend system paths (like Supabase Storage locations).
+**Prevention:** Always sanitize file names (e.g., using a regex like `replace(/[^a-zA-Z0-9.-]/g, '_')`) before using them in file paths to prevent path traversal vulnerabilities.
