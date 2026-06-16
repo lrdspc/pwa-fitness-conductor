@@ -1,0 +1,4 @@
+## 2026-06-16 - Missing Role-Based Authorization in Server Actions
+**Vulnerability:** The `updateExerciseMedia` server action lacked an explicit role check. Although the action verified that a user was authenticated (`supabase.auth.getUser()`), it did not check if the user had the `trainer` role, potentially allowing any authenticated user (such as a student) to modify exercise media.
+**Learning:** Relying solely on authentication (or assuming RLS handles everything) in server actions can lead to authorization bypasses. In Next.js Server Actions with Supabase, explicit authorization checks against the user's role in the database (e.g., querying the `profiles` table) are essential before executing sensitive operations.
+**Prevention:** Always implement explicit role verification (e.g., `profile?.role === 'trainer'`) for any server action that modifies data or performs administrative tasks, and enforce this pattern in code reviews.
