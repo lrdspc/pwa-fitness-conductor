@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { createWorkout, addExerciseToWorkout } from '@/app/actions/workout-actions';
 import { Profile, ExerciseMetadata } from '@/lib/types';
 
@@ -12,6 +12,15 @@ export type WorkoutExerciseInput = {
 };
 
 export default function WorkoutBuilder({ students, exercises, trainerId }: { students: Profile[], exercises: ExerciseMetadata[], trainerId: string }) {
+  // O(1) lookup Map for exercises to avoid O(N) Array.find() during re-renders
+  const exerciseMap = useMemo(() => {
+    const map = new Map<string, ExerciseMetadata>();
+    for (const ex of exercises) {
+      map.set(ex.id, ex);
+    }
+    return map;
+  }, [exercises]);
+
   const [studentId, setStudentId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -89,9 +98,9 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
       <h3>Exercícios</h3>
       {workoutExercises.map((we, index) => (
           <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
-            {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
+            {we.exercise_id && exerciseMap.get(we.exercise_id)?.thumbnail_url && (
               <img 
-                src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url} 
+                src={exerciseMap.get(we.exercise_id)?.thumbnail_url}
                 alt="Preview" 
                 style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }} 
               />
