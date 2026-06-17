@@ -59,6 +59,7 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseMetadata[] }
                 onClick={() => setEditingId(ex.id)} 
                 variant="secondary" 
                 style={{ marginTop: '0.5rem', padding: '0.5rem', fontSize: '0.75rem' }}
+                aria-label={`EDITAR MÍDIA de ${ex.name}`}
               >
                 EDITAR MÍDIA
               </BrutalistButton>
