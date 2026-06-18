@@ -1,0 +1,4 @@
+## 2025-01-20 - [Path Traversal in Supabase Storage Upload]
+**Vulnerability:** Client-provided `file.name` was directly interpolated into the Supabase storage path (`${user.id}/${Date.now()}_${file.name}`) without sanitization. An attacker could provide a malicious `file.name` (e.g., `../../../etc/passwd` or `../other_user/malicious.jpg`) potentially allowing path traversal to access or overwrite arbitrary files outside the intended directory.
+**Learning:** External inputs like file names must never be trusted. The server action environment did not implicitly sanitize the metadata coming from FormData before it was used to construct an internal file path on Supabase Storage.
+**Prevention:** Always sanitize file names (e.g., using a restrictive regex like `replace(/[^a-zA-Z0-9.-]/g, '_')`) before using them to construct backend paths.
