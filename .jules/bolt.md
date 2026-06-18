@@ -1,0 +1,3 @@
+## 2024-06-18 - WorkoutBuilder Render Optimization
+**Learning:** In React components rendering arrays of related data (like `workoutExercises` selecting from `exercises`), performing `O(N)` lookups via `.find()` within the `.map()` block creates an `O(N*M)` complexity during render. This leads to noticeable input lag on every keystroke in large forms, especially for repetitive data.
+**Action:** Always pre-compute a lookup Map or Dictionary via `useMemo` for static reference data (like the `exercises` catalog) to ensure `O(1)` lookups during fast re-renders, preventing input lag and performance bottlenecks.
