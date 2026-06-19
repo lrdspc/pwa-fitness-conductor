@@ -1,0 +1,3 @@
+## 2024-06-19 - Screen Reader Context in Data Tables
+**Learning:** Repetitive action buttons within mapped lists or tables (like the 'DETALHES' button in the trainer's student view) create an accessibility issue where screen reader users hear identical button labels without context. When adding `aria-label` to fix this, it's crucial to strictly follow the WCAG 'Label in Name' rule by ensuring the new ARIA label includes the exact original visible text (e.g., 'DETALHES da avaliação...').
+**Action:** Always dynamically generate `aria-label` attributes derived from item-specific data (like dates) for repetitive list/table buttons, and always embed the visible text within that label.
