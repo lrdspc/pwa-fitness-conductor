@@ -57,8 +57,9 @@ describe('Physical Assessment Actions', () => {
   });
 
   describe('getStudentPhysicalHistory', () => {
-    it('fetches history successfully', async () => {
+    it('fetches history successfully when user is the student', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: OTHER_UUID } } }) },
         from: vi.fn(() => ({
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
@@ -75,6 +76,7 @@ describe('Physical Assessment Actions', () => {
 
     it('throws error if fetch fails', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: OTHER_UUID } } }) },
         from: vi.fn(() => ({
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
@@ -85,6 +87,54 @@ describe('Physical Assessment Actions', () => {
       });
 
       await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('DB Error');
+    });
+
+    it('fetches history successfully when user is a trainer', async () => {
+      (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        from: vi.fn((table) => {
+          if (table === 'profiles') {
+            return {
+              select: vi.fn(() => ({
+                eq: vi.fn(() => ({
+                  single: vi.fn().mockResolvedValue({ data: { role: 'trainer' }, error: null })
+                }))
+              }))
+            };
+          }
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn(() => ({
+                order: vi.fn().mockResolvedValue({ data: [{ weight_kg: 75 }], error: null })
+              }))
+            }))
+          };
+        })
+      });
+
+      const res = await getStudentPhysicalHistory(OTHER_UUID);
+      expect(res).toHaveLength(1);
+      expect(res[0].weight_kg).toBe(75);
+    });
+
+    it('throws error if user is not student and not trainer', async () => {
+      (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        from: vi.fn((table) => {
+          if (table === 'profiles') {
+            return {
+              select: vi.fn(() => ({
+                eq: vi.fn(() => ({
+                  single: vi.fn().mockResolvedValue({ data: { role: 'student' }, error: null })
+                }))
+              }))
+            };
+          }
+          return {};
+        })
+      });
+
+      await expect(getStudentPhysicalHistory(OTHER_UUID)).rejects.toThrow('Acesso negado');
     });
   });
 });

@@ -76,6 +76,24 @@ export async function savePhysicalMetrics(data: unknown) {
 export async function getStudentPhysicalHistory(studentId: string) {
   try {
     const supabase = await createServerClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      throw new Error('Não autorizado');
+    }
+
+    if (user.id !== studentId) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single();
+
+      if (profile?.role !== 'trainer') {
+        throw new Error('Acesso negado');
+      }
+    }
+
     const { data: metrics, error } = await supabase
       .from('physical_metrics')
       .select('*')
@@ -104,7 +122,8 @@ export async function uploadEvolutionPhoto(formData: FormData) {
     
     if (!file) throw new Error('Arquivo não encontrado');
 
-    const fileName = `${user.id}/${Date.now()}_${file.name}`;
+    const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const fileName = `${user.id}/${Date.now()}_${sanitizedName}`;
     const { data: uploadData, error: uploadError } = await supabase.storage
       .from('evolution-photos')
       .upload(fileName, file);
@@ -135,6 +154,24 @@ export async function uploadEvolutionPhoto(formData: FormData) {
 
 export async function getStudentPhotos(studentId: string) {
   const supabase = await createServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error('Não autorizado');
+  }
+
+  if (user.id !== studentId) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'trainer') {
+      throw new Error('Acesso negado');
+    }
+  }
+
   const { data, error } = await supabase
     .from('evolution_photos')
     .select('*')
