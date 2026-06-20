@@ -18,13 +18,24 @@ describe('Physical Assessment Actions', () => {
     it('saves metrics successfully', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
         auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({
-          insert: vi.fn(() => ({
-            select: vi.fn(() => ({
-              single: vi.fn().mockResolvedValue({ data: { id: 'new-id' }, error: null })
+        from: vi.fn((table: string) => {
+          if (table === 'profiles') {
+            return {
+              select: vi.fn(() => ({
+                eq: vi.fn(() => ({
+                  single: vi.fn().mockResolvedValue({ data: { role: 'trainer' }, error: null })
+                }))
+              }))
+            };
+          }
+          return {
+            insert: vi.fn(() => ({
+              select: vi.fn(() => ({
+                single: vi.fn().mockResolvedValue({ data: { id: 'new-id' }, error: null })
+              }))
             }))
-          }))
-        }))
+          };
+        })
       });
 
       const res = await savePhysicalMetrics({
@@ -53,6 +64,29 @@ describe('Physical Assessment Actions', () => {
         student_id: OTHER_UUID,
         weight_kg: 75.5
       })).rejects.toThrow('Não autorizado');
+    });
+
+    it('throws error if user is not a trainer', async () => {
+      (supabaseServer.createServerClient as any).mockResolvedValue({
+        auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
+        from: vi.fn((table: string) => {
+          if (table === 'profiles') {
+            return {
+              select: vi.fn(() => ({
+                eq: vi.fn(() => ({
+                  single: vi.fn().mockResolvedValue({ data: { role: 'student' }, error: null })
+                }))
+              }))
+            };
+          }
+          return {};
+        })
+      });
+
+      await expect(savePhysicalMetrics({
+        student_id: OTHER_UUID,
+        weight_kg: 75.5
+      })).rejects.toThrow('Não autorizado: Apenas treinadores podem salvar métricas');
     });
   });
 
