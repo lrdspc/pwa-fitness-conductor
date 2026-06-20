@@ -14,6 +14,16 @@ export async function createAssessment(data: unknown) {
       throw new Error('Não autorizado');
     }
 
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'trainer') {
+      throw new Error('Não autorizado: Apenas treinadores podem criar avaliações');
+    }
+
     const { data: assessment, error } = await supabase
       .from('assessments')
       .insert([{ 
@@ -49,6 +59,16 @@ export async function savePhysicalMetrics(data: unknown) {
 
     if (!user) {
       throw new Error('Não autorizado');
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.role !== 'trainer') {
+      throw new Error('Não autorizado: Apenas treinadores podem salvar métricas');
     }
 
     const { data: metrics, error } = await supabase

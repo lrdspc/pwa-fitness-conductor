@@ -167,7 +167,16 @@ describe('Server Actions Audit', () => {
     it('creates assessment successfully', async () => {
       (supabaseServer.createServerClient as any).mockResolvedValue({
         auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-        from: vi.fn(() => ({ insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { id: MOCK_UUID }, error: null }) })) })) }))
+        from: vi.fn((table: string) => {
+          if (table === 'profiles') {
+            return {
+              select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) }))
+            };
+          }
+          return {
+            insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { id: MOCK_UUID }, error: null }) })) }))
+          };
+        })
       });
       const res = await createAssessment({ student_id: OTHER_UUID, objective: 'O', experience_level: 'B', limitations: 'L', weight: 80, height: 180 });
       expect(res.id).toBe(MOCK_UUID);
@@ -183,7 +192,16 @@ describe('Server Actions Audit', () => {
     it('throws error if assessment creation fails', async () => {
         (supabaseServer.createServerClient as any).mockResolvedValue({
           auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: MOCK_UUID } } }) },
-          from: vi.fn(() => ({ insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Fail') }) })) })) }))
+          from: vi.fn((table: string) => {
+            if (table === 'profiles') {
+              return {
+                select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: { role: 'trainer' } }) })) }))
+              };
+            }
+            return {
+              insert: vi.fn(() => ({ select: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: null, error: new Error('DB Fail') }) })) }))
+            };
+          })
         });
         await expect(createAssessment({ student_id: OTHER_UUID, objective: 'O', experience_level: 'B', limitations: 'L', weight: 80, height: 180 })).rejects.toThrow('DB Fail');
     });
