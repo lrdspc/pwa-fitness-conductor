@@ -1,0 +1,4 @@
+## 2025-03-08 - Fix Path Traversal in File Uploads
+**Vulnerability:** The application was directly using user-provided `file.name` to construct file paths for Supabase storage uploads, creating a path traversal vulnerability.
+**Learning:** External user input, such as file names, must never be implicitly trusted when constructing backend system paths. In a Next.js action, failing to sanitize input before appending it to a structured file path can allow an attacker to upload files to arbitrary locations or overwrite existing files by including directory traversal sequences (like `../`).
+**Prevention:** Always sanitize user-provided file names before using them in storage paths using a strict regex (e.g., `replace(/[^a-zA-Z0-9.-]/g, '_')`) or generate secure, random file names (e.g., using UUIDs) on the backend.
