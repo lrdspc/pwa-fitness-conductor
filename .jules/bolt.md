@@ -1,0 +1,3 @@
+## 2024-03-24 - Avoid O(n) lookups in render loops
+**Learning:** Found a specific anti-pattern in `WorkoutBuilder.tsx` where an O(n) `Array.prototype.find` was used inside an O(m) `Array.prototype.map` render loop to match relational data (`exercises` to `workoutExercises`), creating O(n*m) complexity.
+**Action:** Replace this pattern across the codebase by pre-computing a lookup `Map` with `useMemo` to convert O(n) lookups into O(1), improving render performance, especially as relational lists grow.
