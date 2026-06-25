@@ -87,15 +87,24 @@ export default async function StudentDetailPage({ params }: PageProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {history.map((entry: any) => (
-                    <tr key={entry.id}>
-                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{new Date(entry.created_at).toLocaleDateString('pt-BR')}</td>
-                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
-                      <td style={{ padding: '0.5rem', border: '2px solid black' }}>
-                        <button className="brutalist-button secondary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}>DETALHES</button>
-                      </td>
-                    </tr>
-                  ))}
+                  {history.map((entry: any) => {
+                    const formattedDate = new Date(entry.created_at).toLocaleDateString('pt-BR');
+                    return (
+                      <tr key={entry.id}>
+                        <td style={{ padding: '0.5rem', border: '2px solid black' }}>{formattedDate}</td>
+                        <td style={{ padding: '0.5rem', border: '2px solid black' }}>{entry.weight_kg}</td>
+                        <td style={{ padding: '0.5rem', border: '2px solid black' }}>
+                          <button
+                            className="brutalist-button secondary"
+                            style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            aria-label={`DETALHES da avaliação de ${formattedDate}`}
+                          >
+                            DETALHES
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
