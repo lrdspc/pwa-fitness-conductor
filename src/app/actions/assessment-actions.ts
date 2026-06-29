@@ -104,7 +104,9 @@ export async function uploadEvolutionPhoto(formData: FormData) {
     
     if (!file) throw new Error('Arquivo não encontrado');
 
-    const fileName = `${user.id}/${Date.now()}_${file.name}`;
+    // Security: sanitize file name to prevent path traversal
+    const safeFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const fileName = `${user.id}/${Date.now()}_${safeFileName}`;
     const { data: uploadData, error: uploadError } = await supabase.storage
       .from('evolution-photos')
       .upload(fileName, file);
