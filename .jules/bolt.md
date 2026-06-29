@@ -1,0 +1,3 @@
+## 2025-05-15 - Optimize Time to First Byte (TTFB) in Dashboards
+**Learning:** Sequential, independent database queries to Supabase (via `.select()`) created a waterfall effect, increasing TTFB unnecessarily in `src/app/dashboard/student/page.tsx` and `src/app/dashboard/trainer/page.tsx`. Because these queries do not depend on each other, they can be batched safely.
+**Action:** Used `Promise.all()` to batch `.select()` calls into a single await, which resolves all concurrent queries and returns them. This is a crucial codebase pattern for Server Components making Supabase queries that don't depend on one another.
