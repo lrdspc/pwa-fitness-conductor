@@ -1,0 +1,3 @@
+## 2024-06-30 - Batching Supabase Queries with Promise.all
+**Learning:** When batching Supabase queries with `Promise.all`, `.select()` natively returns `{ data, error }` objects rather than throwing exceptions. Unless `.throwOnError()` is explicitly called, `Promise.all` will safely resolve the array without short-circuiting on individual query errors, making it safe to use without extra try/catch wrappers for independent queries.
+**Action:** Always batch independent, sequential database queries (e.g., Supabase `.select()` calls in dashboards) using `Promise.all` in server components and actions to improve Time to First Byte (TTFB).
