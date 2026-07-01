@@ -6,17 +6,20 @@ export default async function TrainerDashboard() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  // Fetch trainer's students (only those assigned to this trainer)
-  const { data: students } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('role', 'student')
-    .eq('trainer_id', user!.id);
-
-  // Fetch available exercises
-  const { data: exercises } = await supabase
-    .from('exercises')
-    .select('*');
+  // ⚡ Bolt: Batch independent queries
+  const [
+    { data: students },
+    { data: exercises }
+  ] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('*')
+      .eq('role', 'student')
+      .eq('trainer_id', user!.id),
+    supabase
+      .from('exercises')
+      .select('*')
+  ]);
 
   // Fetch latest workout logs for each student
   const { data: latestLogs } = await supabase
