@@ -10,23 +10,19 @@ export default async function StudentDashboard() {
 
   if (!user) return null;
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single();
-
-  const { data: workouts } = await supabase
-    .from('workouts')
-    .select('*')
-    .eq('student_id', user.id)
-    .order('created_at', { ascending: false });
-
-  const { data: assessment } = await supabase
-    .from('assessments')
-    .select('*')
-    .eq('student_id', user.id)
-    .single();
+  // ⚡ BOLT OPTIMIZATION:
+  // Batch independent, sequential database queries using Promise.all to improve Time to First Byte (TTFB).
+  // Note: Supabase .select() natively returns { data, error } objects rather than throwing exceptions,
+  // so Promise.all will safely resolve without short-circuiting on individual query errors.
+  const [
+    { data: profile },
+    { data: workouts },
+    { data: assessment }
+  ] = await Promise.all([
+    supabase.from('profiles').select('*').eq('id', user.id).single(),
+    supabase.from('workouts').select('*').eq('student_id', user.id).order('created_at', { ascending: false }),
+    supabase.from('assessments').select('*').eq('student_id', user.id).single()
+  ]);
 
   return (
     <div className="brutalist-container">
