@@ -1,0 +1,3 @@
+## 2024-07-02 - Batched Supabase queries
+**Learning:** When batching Supabase queries with Promise.all in server components, .select() natively returns { data, error } objects rather than throwing exceptions. Because of this, Promise.all safely resolves the array of promises without short-circuiting even if individual query errors occur, eliminating the need for try/catch wrapping around the Promise.all for standard data fetching.
+**Action:** Consistently use Promise.all to parallelize independent Supabase .select() calls in Next.js Server Components to improve TTFB without fear of early Promise rejection.
