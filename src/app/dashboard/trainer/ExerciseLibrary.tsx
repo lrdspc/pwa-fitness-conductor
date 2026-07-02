@@ -50,8 +50,8 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseMetadata[] }
                 </div>
                 
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <BrutalistButton type="submit" style={{ flex: 1, padding: '0.5rem', fontSize: '0.75rem' }}>SALVAR</BrutalistButton>
-                  <BrutalistButton type="button" variant="secondary" onClick={() => setEditingId(null)} style={{ flex: 1, padding: '0.5rem', fontSize: '0.75rem' }}>CANCELAR</BrutalistButton>
+                  <BrutalistButton type="submit" style={{ flex: 1, padding: '0.5rem', fontSize: '0.75rem' }} aria-label={`SALVAR mídia de ${ex.name}`}>SALVAR</BrutalistButton>
+                  <BrutalistButton type="button" variant="secondary" onClick={() => setEditingId(null)} style={{ flex: 1, padding: '0.5rem', fontSize: '0.75rem' }} aria-label={`CANCELAR edição de ${ex.name}`}>CANCELAR</BrutalistButton>
                 </div>
               </form>
             ) : (
@@ -59,6 +59,7 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseMetadata[] }
                 onClick={() => setEditingId(ex.id)} 
                 variant="secondary" 
                 style={{ marginTop: '0.5rem', padding: '0.5rem', fontSize: '0.75rem' }}
+                aria-label={`EDITAR MÍDIA de ${ex.name}`}
               >
                 EDITAR MÍDIA
               </BrutalistButton>
