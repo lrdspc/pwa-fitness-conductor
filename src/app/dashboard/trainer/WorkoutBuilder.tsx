@@ -18,6 +18,15 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
   const [workoutExercises, setWorkoutExercises] = useState<WorkoutExerciseInput[]>([{ exercise_id: '', sets: 3, reps: '10', weight_kg: 0, rest_seconds: 60 }]);
   const [loading, setLoading] = useState(false);
 
+  // ⚡ Bolt: Pre-compute exercise lookup to avoid O(n) .find() inside render loop
+  const exerciseLookup = React.useMemo(() => {
+    const map = new Map<string, ExerciseMetadata>();
+    for (const ex of exercises) {
+      map.set(ex.id, ex);
+    }
+    return map;
+  }, [exercises]);
+
   const handleAddExercise = () => {
     setWorkoutExercises([...workoutExercises, { exercise_id: '', sets: 3, reps: '10', weight_kg: 0, rest_seconds: 60 }]);
   };
@@ -89,9 +98,9 @@ export default function WorkoutBuilder({ students, exercises, trainerId }: { stu
       <h3>Exercícios</h3>
       {workoutExercises.map((we, index) => (
           <div key={index} className="exercise-row" style={{ alignItems: 'center' }}>
-            {we.exercise_id && exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url && (
+            {we.exercise_id && exerciseLookup.get(we.exercise_id)?.thumbnail_url && (
               <img 
-                src={exercises.find(ex => ex.id === we.exercise_id)?.thumbnail_url} 
+                src={exerciseLookup.get(we.exercise_id)?.thumbnail_url}
                 alt="Preview" 
                 style={{ width: '60px', height: '60px', border: '2px solid black', objectFit: 'cover' }} 
               />
