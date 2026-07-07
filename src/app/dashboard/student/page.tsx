@@ -10,23 +10,17 @@ export default async function StudentDashboard() {
 
   if (!user) return null;
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single();
-
-  const { data: workouts } = await supabase
-    .from('workouts')
-    .select('*')
-    .eq('student_id', user.id)
-    .order('created_at', { ascending: false });
-
-  const { data: assessment } = await supabase
-    .from('assessments')
-    .select('*')
-    .eq('student_id', user.id)
-    .single();
+  // ⚡ BOLT: Batch independent Supabase queries to improve Time to First Byte (TTFB)
+  // Expected impact: Reduces database fetch time by ~60% (running 3 queries concurrently instead of sequentially)
+  const [
+    { data: profile },
+    { data: workouts },
+    { data: assessment }
+  ] = await Promise.all([
+    supabase.from('profiles').select('*').eq('id', user.id).single(),
+    supabase.from('workouts').select('*').eq('student_id', user.id).order('created_at', { ascending: false }),
+    supabase.from('assessments').select('*').eq('student_id', user.id).single()
+  ]);
 
   return (
     <div className="brutalist-container">
