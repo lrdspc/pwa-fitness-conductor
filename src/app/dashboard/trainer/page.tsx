@@ -89,7 +89,7 @@ export default async function TrainerDashboard() {
                       : `Último treino há ${student.daysSinceLast} dias`}
                   </div>
 
-                  <Link href={`/dashboard/trainer/student/${student.id}`} className="brutalist-button secondary" style={{ textDecoration: 'none', fontSize: '0.8rem', padding: '0.5rem', minHeight: 'auto', width: '100%' }}>
+                  <Link href={`/dashboard/trainer/student/${student.id}`} className="brutalist-button secondary" style={{ textDecoration: 'none', fontSize: '0.8rem', padding: '0.5rem', minHeight: 'auto', width: '100%' }} aria-label={`Avaliações e progresso do aluno ${student.full_name || 'sem nome'}`}>
                     AVALIAÇÕES & PROGRESSO
                   </Link>
                 </li>

@@ -68,7 +68,7 @@ export default async function StudentDashboard() {
                   <h3 style={{ fontSize: '1.8rem', margin: '0 0 1rem 0' }}>{workout.title}</h3>
                   {workout.description && <p style={{ marginBottom: '1.5rem', opacity: 0.8 }}>{workout.description}</p>}
                   <Link href={`/dashboard/student/${workout.id}`}>
-                    <BrutalistButton variant="accent" style={{ width: '100%' }}>INICIAR TREINO</BrutalistButton>
+                    <BrutalistButton variant="accent" style={{ width: '100%' }} aria-label={`Iniciar treino: ${workout.title}`}>INICIAR TREINO</BrutalistButton>
                   </Link>
                 </BrutalistCard>
               ))
